@@ -1,0 +1,32 @@
+{
+  "case_id": "bio_sar_flat_phantom",
+  "error": {
+    "code": -32009,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32009,
+          "file_rel_path": "04_Mesh_Solver/solver.json",
+          "json_pointer": "",
+          "message": "The solver process was killed by the operating system for exceeding available memory.",
+          "node_id": null,
+          "quick_fix": null,
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "The solver process was killed by the operating system for exceeding available memory."
+  },
+  "id": "errors-0009",
+  "kind": "request",
+  "method": "emengine/results/load",
+  "params": {
+    "component": null,
+    "freq_hz": null,
+    "offset_si": null,
+    "plane": null,
+    "project_dir": "/emengine-fixtures/bio_sar_flat_phantom",
+    "query": "sparam",
+    "run_id": "01a271d9-5c00-7f17-a5b6-a6106bf5b691"
+  }
+}

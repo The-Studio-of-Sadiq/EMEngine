@@ -1,0 +1,270 @@
+{
+  "benchmark_id": 2,
+  "boundaries": [
+    {
+      "applies_to": "Four side walls of wr90_vacuum_core (x = +/-0.01143 m, y = +/-0.00508 m)",
+      "kind": "pec",
+      "name": "wg_pec_walls",
+      "pml_layers": 0
+    }
+  ],
+  "case_id": "rf3d_wr90_waveguide",
+  "constants": {
+    "c0_m_s": 299792458.0,
+    "eta0_ohm": 376.73031341203
+  },
+  "convergence": {
+    "limits": [
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 0.0025,
+        "quantity_id": "te10_cutoff_hz",
+        "unit": "relative"
+      },
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 0.05,
+        "quantity_id": "s21_min_db",
+        "unit": "dB"
+      }
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "deck_format": "emengine.benchmark_deck/1",
+  "deck_hash": "94f04718adae903c865af676bf97af6655af46db6a184837973d621d1594f860",
+  "domain_profile": "rf_3d",
+  "geometry": [
+    {
+      "kind": "primitive",
+      "material": "vacuum",
+      "name": "wr90_vacuum_core",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.025,
+        "size_x_m": 0.02286,
+        "size_y_m": 0.01016,
+        "size_z_m": 0.05
+      },
+      "primitive_type": "box",
+      "priority": 0
+    }
+  ],
+  "known_risks": [
+    "S-parameter reference impedance in FEM waveports is the frequency-dependent TE10 modal impedance (Z_TE10(f)), not the nominal 50.0 ohm port field value.",
+    "With 100 MHz steps over a 0.05 m waveguide, phase step per 100 MHz is well below pi, so unwrap succeeds cleanly provided the 8.2 GHz starting branch is fixed to (pi, 2*pi)."
+  ],
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    }
+  ],
+  "measured_quantities": [
+    {
+      "description": "Extracted TE10 cutoff frequency from unwrapped S21 transmission phase",
+      "id": "te10_cutoff_hz",
+      "method": "Compute beta(f) = -unwrap(arg(S21(f))) / 0.05 across the 43-point sweep, fixing the 2*pi branch so beta(8.2e9)*0.05 lies in (pi, 2*pi) (analytical 5.159772 rad). Compute fc(f) = sqrt(f^2 - (beta(f)*c0/(2*pi))^2) and report median(fc(f)).",
+      "result_query": "sparam",
+      "unit": "Hz"
+    },
+    {
+      "description": "Minimum passband transmission magnitude across 8.2-12.4 GHz",
+      "id": "s21_min_db",
+      "method": "Report min over all 43 frequencies in [8.2e9, 12.4e9] Hz of 20 * log10(|S21(f)|).",
+      "result_query": "sparam",
+      "unit": "dB"
+    }
+  ],
+  "parameters": {
+    "expected_beta_l_8g2_rad": 5.159771888998,
+    "f_points": 43,
+    "f_start_hz": 8200000000.0,
+    "f_stop_hz": 12400000000.0,
+    "mode_count": 1,
+    "port1_z_m": 0.0,
+    "port2_z_m": 0.05,
+    "wg_height_b_m": 0.01016,
+    "wg_length_m": 0.05,
+    "wg_width_a_m": 0.02286,
+    "z0_target_ohm": 50.0
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "id": "pass_te10_cutoff",
+      "normative_source": "TE10 cutoff within ±0.5% of 6.557 GHz; passband |S21| > -0.1 dB",
+      "quantity_id": "te10_cutoff_hz",
+      "reference_id": "ref_fc10",
+      "rule": "|te10_cutoff_hz - ref_fc10| / ref_fc10 <= 0.005",
+      "tolerance": 0.005,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_s21_min",
+      "normative_source": "TE10 cutoff within ±0.5% of 6.557 GHz; passband |S21| > -0.1 dB",
+      "quantity_id": "s21_min_db",
+      "reference_id": null,
+      "rule": "s21_min_db > -0.1",
+      "tolerance": -0.1,
+      "tolerance_unit": "dB"
+    }
+  ],
+  "ports": [
+    {
+      "kind": "waveport",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.01143,
+            0.00508,
+            0.0
+          ],
+          "min_m": [
+            -0.01143,
+            -0.00508,
+            0.0
+          ]
+        },
+        "description": "TE10 waveport at z = 0.0 m; S-parameters are referred to the TE10 modal impedance (z0_target_ohm = 50.0 is nominal only).",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "waveport_1",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "kind": "waveport",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.01143,
+            0.00508,
+            0.05
+          ],
+          "min_m": [
+            -0.01143,
+            -0.00508,
+            0.05
+          ]
+        },
+        "description": "TE10 waveport at z = 0.05 m; S-parameters are referred to the TE10 modal impedance (z0_target_ohm = 50.0 is nominal only).",
+        "direction_si": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "waveport_2",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "post": {
+    "emc_limit_mask": null,
+    "measurement_distance_m": 3.0,
+    "nf2ff_3d_pattern": false,
+    "sar_averaging": null,
+    "smith_chart": true,
+    "touchstone_export": true
+  },
+  "probes": [],
+  "references": [
+    {
+      "formula": "fc10 = c0 / (2 * a)",
+      "id": "ref_fc10",
+      "inputs": {
+        "a_m": 0.02286,
+        "c0_m_s": 299792458.0
+      },
+      "kind": "analytical",
+      "note": "Frozen benchmark text quotes 6.557 GHz; exact value for a = 0.02286 m is 6557140376.203 Hz. Next modes: fc20 = 13.114281 GHz, fc01 = 14.753566 GHz.",
+      "quantity_id": "te10_cutoff_hz",
+      "source": "Analytical rectangular waveguide TE10 mode cutoff frequency (vacuum fill)",
+      "unit": "Hz",
+      "value": 6557140376.202975,
+      "verification_status": "computed"
+    }
+  ],
+  "runs": [
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "wg_pec_walls"
+      ],
+      "engine": "emerge",
+      "f_points": 43,
+      "f_start_hz": 8200000000.0,
+      "f_stop_hz": 12400000000.0,
+      "geometry_refs": [
+        "wr90_vacuum_core"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.004
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.00267
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.00178
+          }
+        }
+      ],
+      "port_refs": [
+        "waveport_1",
+        "waveport_2"
+      ],
+      "probe_refs": [],
+      "purpose": "X-band driven-frequency FEM sweep on 100 MHz steps to extract TE10 propagation constant, cutoff frequency, and passband insertion loss.",
+      "run_id": "emerge_wr90",
+      "solver_version": "pending 1R-08"
+    }
+  ],
+  "schema_version": "1.0.1",
+  "title": "WR-90 Rectangular Waveguide (X-Band 8.2-12.4 GHz)",
+  "units": "SI"
+}

@@ -1,0 +1,13 @@
+{
+  "active_solver": "openems",
+  "created_at": "2026-12-14T00:00:00Z",
+  "domain_profile": "bio_sar",
+  "name": "bio_sar_flat_phantom",
+  "project_id": "01a271d9-5c00-7b66-8d28-2f3e1f0f35af",
+  "schema_version": "1.0.1",
+  "units_display": {
+    "angle": "deg",
+    "frequency": "GHz",
+    "length": "mm"
+  }
+}

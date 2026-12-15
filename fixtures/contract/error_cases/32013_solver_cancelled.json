@@ -1,0 +1,32 @@
+{
+  "case_id": "emc_slotted_enclosure",
+  "error": {
+    "code": -32013,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32013,
+          "file_rel_path": "04_Mesh_Solver/solver.json",
+          "json_pointer": "",
+          "message": "The run was cancelled before results were written.",
+          "node_id": null,
+          "quick_fix": null,
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "The run was cancelled before results were written."
+  },
+  "id": "errors-0013",
+  "kind": "request",
+  "method": "emengine/results/load",
+  "params": {
+    "component": null,
+    "freq_hz": null,
+    "offset_si": null,
+    "plane": null,
+    "project_dir": "/emengine-fixtures/emc_slotted_enclosure",
+    "query": "emc",
+    "run_id": "01a271d9-5c00-7835-9282-ad00a515346a"
+  }
+}

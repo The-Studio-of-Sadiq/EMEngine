@@ -1,0 +1,55 @@
+{
+  "engine": "emerge",
+  "expected_artifacts": [
+    {
+      "kind": "field_slice",
+      "rel_path": "outputs/field_slice.f32",
+      "required": true
+    },
+    {
+      "kind": "field_slice",
+      "rel_path": "outputs/field_slice.json",
+      "required": true
+    },
+    {
+      "kind": "sparam",
+      "rel_path": "outputs/sparam.json",
+      "required": true
+    },
+    {
+      "kind": "touchstone",
+      "rel_path": "outputs/sparam.s2p",
+      "required": true
+    }
+  ],
+  "paths": {
+    "events_file": "progress.jsonl",
+    "input_snapshot_dir": "input_snapshot",
+    "metadata_file": "metadata.json",
+    "output_dir": "outputs",
+    "raw_log_file": "solver_raw.log"
+  },
+  "run_id": "01a271d9-5c00-775a-a537-e5ffba214513",
+  "runner": "emerge",
+  "schema_version": "1.0.1",
+  "solver": {
+    "adaptive_sweep": false,
+    "analysis_type": "driven_frequency",
+    "engine": "emerge",
+    "f_points": 43,
+    "f_start_hz": 8200000000.0,
+    "f_stop_hz": 12400000000.0,
+    "hardware": {
+      "gpu_backend": "auto",
+      "ssh_profile_id": null,
+      "threads": 0
+    },
+    "mesh_settings": {
+      "amr_max_passes": 0,
+      "element_order": 2,
+      "elements_per_wavelength": 10.0,
+      "max_element_size_m": 0.004
+    },
+    "schema_version": "1.0.1"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {
+    "MaterialSpec": {
+      "additionalProperties": false,
+      "description": "Electromagnetic and thermal material definition in SI units.\n\nMeaning of the shared fields per ``kind`` (CD-031, CD-051):\n- ``dispersive_debye`` / ``dispersive_cole_cole``: ``eps_r`` is the\n  high-frequency limit (eps_infinity) and ``sigma_s_m`` the static ionic\n  conductivity; ``eps(w) = eps_r + sum(delta_eps / (1 + (j w tau_s)^(1 - alpha)))\n  - j sigma_s_m / (w eps0)``.\n- ``sheet_impedance``: ``sigma_s_m`` is the bulk conductivity of the sheet\n  metal; the sheet resistance is ``1 / (sigma_s_m * t)`` with the thickness\n  ``t`` taken from ``ImportEdaNode.sheet_thickness_override_m`` or, when\n  that is null, from the stackup conductor layer the sheet belongs to; a\n  sheet with no thickness from either source is ``UNSUPPORTED_FEATURE``\n  in ``project/validate``.\n- A frequency table for dispersion (master plan 4.1, emerge) has no field\n  in 1.0.1; it is deferred (CD-051).",
+      "properties": {
+        "density_kg_m3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Density Kg M3"
+        },
+        "dispersive_poles": {
+          "items": {
+            "$ref": "#/$defs/PoleSpec"
+          },
+          "title": "Dispersive Poles",
+          "type": "array"
+        },
+        "eps_r": {
+          "default": 1.0,
+          "title": "Eps R",
+          "type": "number"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pec",
+            "pmc",
+            "isotropic",
+            "dispersive_debye",
+            "dispersive_cole_cole",
+            "sheet_impedance"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "mu_r": {
+          "default": 1.0,
+          "title": "Mu R",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sigma_s_m": {
+          "default": 0.0,
+          "title": "Sigma S M",
+          "type": "number"
+        },
+        "tan_d": {
+          "default": 0.0,
+          "title": "Tan D",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "title": "MaterialSpec",
+      "type": "object"
+    },
+    "PoleSpec": {
+      "additionalProperties": false,
+      "description": "Single Debye or Cole-Cole dispersive relaxation pole.",
+      "properties": {
+        "alpha": {
+          "default": 0.0,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "delta_eps": {
+          "title": "Delta Eps",
+          "type": "number"
+        },
+        "tau_s": {
+          "title": "Tau S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "delta_eps",
+        "tau_s"
+      ],
+      "title": "PoleSpec",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root container for ``02_Materials/materials.json``.",
+  "properties": {
+    "materials": {
+      "items": {
+        "$ref": "#/$defs/MaterialSpec"
+      },
+      "title": "Materials",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.1",
+      "default": "1.0.1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "title": "MaterialLibrary",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

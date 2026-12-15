@@ -1,0 +1,511 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {
+    "BoundarySpec": {
+      "additionalProperties": false,
+      "description": "Boundary condition specification assigned to topological faces.\n\n``impedance`` and ``periodic`` carry no data in 1.0.1 (no surface impedance,\nno paired faces or phase shift). They are deferred (CD-050): a boundary of\neither kind with at least one assigned face is ``UNSUPPORTED_FEATURE`` in\n``project/validate``; one with no assigned face has no effect.",
+      "properties": {
+        "assigned_faces": {
+          "items": {
+            "$ref": "#/$defs/TopologicalRef"
+          },
+          "title": "Assigned Faces",
+          "type": "array"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pml",
+            "mur_abc",
+            "pec",
+            "pmc",
+            "impedance",
+            "periodic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "pml_layers": {
+          "default": 8,
+          "title": "Pml Layers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "title": "BoundarySpec",
+      "type": "object"
+    },
+    "BoundingBoxSI": {
+      "additionalProperties": false,
+      "description": "Axis-aligned 3D bounding box in SI metres (``min_m <= max_m`` on every axis).",
+      "properties": {
+        "max_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Max M",
+          "type": "array"
+        },
+        "min_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Min M",
+          "type": "array"
+        }
+      },
+      "required": [
+        "min_m",
+        "max_m"
+      ],
+      "title": "BoundingBoxSI",
+      "type": "object"
+    },
+    "PortSpec": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "plane_wave"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "incidence_direction_si": {
+                "type": "array"
+              },
+              "polarization_si": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "incidence_direction_si",
+              "polarization_si"
+            ]
+          }
+        }
+      ],
+      "description": "Electromagnetic excitation port or plane-wave source.\n\nA ``plane_wave`` is described by ``incidence_direction_si`` (direction of\ntravel) and ``polarization_si`` (direction of the electric field), both\nrequired for that kind (CD-006). Its ``target`` is still required by the\nfrozen model and names a face of the outer domain node (the air box); no\nother data is taken from it, and ``z0_target_ohm`` and ``mode_count`` are\nnot used (CD-052).",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "incidence_direction_si": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incidence Direction Si"
+        },
+        "kind": {
+          "enum": [
+            "waveport",
+            "lumped_port",
+            "voltage_gap_wire",
+            "plane_wave"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "mode_count": {
+          "default": 1,
+          "title": "Mode Count",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "phase_deg": {
+          "default": 0.0,
+          "title": "Phase Deg",
+          "type": "number"
+        },
+        "polarization_si": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Polarization Si"
+        },
+        "target": {
+          "$ref": "#/$defs/TopologicalRef"
+        },
+        "voltage_v": {
+          "default": 1.0,
+          "title": "Voltage V",
+          "type": "number"
+        },
+        "z0_target_ohm": {
+          "default": 50.0,
+          "title": "Z0 Target Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "target"
+      ],
+      "title": "PortSpec",
+      "type": "object"
+    },
+    "ProbeSpec": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "e_field_point",
+                  "h_field_point"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "position_si": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "position_si"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "field_box_3d",
+                  "nf2ff_box",
+                  "sar_box"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bbox_si": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "bbox_si"
+            ]
+          }
+        }
+      ],
+      "description": "Field, radiation, or SAR probe specification.\n\nA point kind (``e_field_point``, ``h_field_point``) needs ``position_si``;\na box kind (``field_box_3d``, ``nf2ff_box``, ``sar_box``) needs ``bbox_si``\n(CD-052). ``sar_mass_g`` null on a ``sar_box`` means the averaging mass of\n``post.sar_averaging`` applies.",
+      "properties": {
+        "bbox_si": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoundingBoxSI"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "e_field_point",
+            "h_field_point",
+            "field_box_3d",
+            "nf2ff_box",
+            "sar_box"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "position_si": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position Si"
+        },
+        "sar_mass_g": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                10
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sar Mass G"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "title": "ProbeSpec",
+      "type": "object"
+    },
+    "TopologicalRef": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "selector_kind": {
+                "const": "semantic_tag"
+              }
+            },
+            "required": [
+              "selector_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "semantic_tag": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "semantic_tag"
+            ]
+          }
+        }
+      ],
+      "description": "Persistent reference to a topological entity on a geometry node.",
+      "properties": {
+        "area_si": {
+          "title": "Area Si",
+          "type": "number"
+        },
+        "centroid_si": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Centroid Si",
+          "type": "array"
+        },
+        "node_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "normal_si": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Normal Si",
+          "type": "array"
+        },
+        "selector_kind": {
+          "enum": [
+            "semantic_tag",
+            "geometric_signature"
+          ],
+          "title": "Selector Kind",
+          "type": "string"
+        },
+        "semantic_tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Tag"
+        }
+      },
+      "required": [
+        "node_id",
+        "selector_kind",
+        "centroid_si",
+        "normal_si",
+        "area_si"
+      ],
+      "title": "TopologicalRef",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root container for ``03_Boundaries_Ports/setup.json``.",
+  "properties": {
+    "boundaries": {
+      "items": {
+        "$ref": "#/$defs/BoundarySpec"
+      },
+      "title": "Boundaries",
+      "type": "array"
+    },
+    "ports": {
+      "items": {
+        "$ref": "#/$defs/PortSpec"
+      },
+      "title": "Ports",
+      "type": "array"
+    },
+    "probes": {
+      "items": {
+        "$ref": "#/$defs/ProbeSpec"
+      },
+      "title": "Probes",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.1",
+      "default": "1.0.1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "title": "ExcitationBoundarySetup",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

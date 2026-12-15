@@ -1,0 +1,88 @@
+# EMEngine CI - Stage 1R (contract re-baseline).
+#
+# Runs the Stage 1R gate checks from the repository root on every push and
+# pull request: install, pytest, schema export determinism, TypeScript codegen
+# drift, contract fixture validation, and the import-isolation / wheel-license
+# audit. Jobs for later stages (fork compile, runners, packaging, benchmarks)
+# are added by the tasks that create those stages (2-17 onward).
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    name: Stage 1R contract (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PYTHONUTF8: "1"
+    steps:
+      # Generated schemas, TypeScript and fixtures are compared byte for byte,
+      # so the Windows checkout must not rewrite LF to CRLF.
+      - name: Disable line-ending conversion
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: Check out
+        uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: python/pyproject.toml
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install Python package (editable, dev extras)
+        run: python -m pip install -e "python[dev]"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Pytest
+        run: python -m pytest tests/python --import-mode=importlib -q
+
+      - name: Schema export determinism
+        run: python -m emengine.schema.export --check
+
+      - name: TypeScript codegen drift
+        run: npm run codegen:check
+
+      - name: TypeScript codegen typecheck
+        run: npm run codegen:typecheck
+
+      - name: Contract fixture drift
+        run: python tools/fixtures/generate_contract.py --check
+
+      - name: Contract fixture validation
+        run: python -m pytest tests/python/fixtures/test_contract.py --import-mode=importlib -q
+
+      - name: Isolation audit
+        run: python tools/ci/check_isolation.py

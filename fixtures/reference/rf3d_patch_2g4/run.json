@@ -1,0 +1,307 @@
+{
+  "case_id": "rf3d_patch_2g4",
+  "comparison": {
+    "all_engines_at_deck_reported_level": false,
+    "deck_reported_level": "finer_2",
+    "engines_with_deck_deviations": [
+      "emerge"
+    ],
+    "reported_level_by_engine": {
+      "emerge": "finer_1",
+      "openems": "finer_2"
+    }
+  },
+  "convergence": {
+    "checks": [
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": 0.000829982275,
+        "finer_1": 2387965611.667589,
+        "finer_2": 2389949227.1649146,
+        "max_change": 0.0075,
+        "passed": true,
+        "quantity_id": "f0_openems_hz",
+        "status": "evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.0075,
+        "passed": null,
+        "quantity_id": "f0_emerge_hz",
+        "status": "not_evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": 0.004092856125,
+        "finer_1": 7.750696596409,
+        "finer_2": 7.754789452534,
+        "max_change": 0.25,
+        "passed": true,
+        "quantity_id": "peak_gain_openems_dbi",
+        "status": "evaluated",
+        "unit": "dB"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.25,
+        "passed": null,
+        "quantity_id": "peak_gain_emerge_dbi",
+        "status": "not_evaluated",
+        "unit": "dB"
+      }
+    ],
+    "levels": [
+      "finer_1",
+      "finer_2"
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "date": "2026-12-14",
+  "deck_file": "benchmarks/decks/03_patch.json",
+  "deck_hash": "04d5f3cfba7df0c749726c72616e352ec368f1ac4e8cbbb22e5b47c400394906",
+  "derived_quantities": {
+    "f0_parity_rel_diff": 0.017040275695,
+    "peak_gain_parity_diff_db": 0.079890574958
+  },
+  "engines_expected": [
+    "emerge",
+    "openems"
+  ],
+  "engines_present": [
+    "emerge",
+    "openems"
+  ],
+  "generator": "tools/reference/generate.py",
+  "measured_quantities": {
+    "f0_emerge_hz": 2349567888.0126405,
+    "f0_openems_hz": 2389949227.1649146,
+    "peak_gain_emerge_dbi": 7.834680027492,
+    "peak_gain_openems_dbi": 7.754789452534
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_parity",
+      "measured": null,
+      "missing": [],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "f0_parity_rel_diff",
+      "quantity_mesh_levels": {
+        "f0_emerge_hz": "finer_1",
+        "f0_openems_hz": "finer_2"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "|f0_openems_hz - f0_emerge_hz| / (0.5 * (f0_openems_hz + f0_emerge_hz)) <= 0.015",
+      "rule_holds_at_evaluated_levels": false,
+      "status": "evaluated_below_reported_level",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": 0.017040275695
+    },
+    {
+      "blocking": true,
+      "bound": 0.5,
+      "id": "pass_gain_parity",
+      "measured": null,
+      "missing": [],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "peak_gain_parity_diff_db",
+      "quantity_mesh_levels": {
+        "peak_gain_emerge_dbi": "finer_1",
+        "peak_gain_openems_dbi": "finer_2"
+      },
+      "reference_id": "ref_peak_gain",
+      "reference_value": null,
+      "rule": "|peak_gain_openems_dbi - peak_gain_emerge_dbi| <= 0.5",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated_below_reported_level",
+      "tolerance": 0.5,
+      "tolerance_unit": "dB",
+      "value": 0.079890574958
+    },
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_openems_vs_ref",
+      "measured": 2389949227.1649146,
+      "missing": [],
+      "operator": "<=",
+      "passed": true,
+      "quantity_id": "f0_openems_hz",
+      "quantity_mesh_levels": {
+        "f0_openems_hz": "finer_2"
+      },
+      "reference_id": "ref_f0",
+      "reference_value": 2400216600.264658,
+      "rule": "|f0_openems_hz - ref_f0| / ref_f0 <= 0.015",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": 0.004277686063
+    },
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_emerge_vs_ref",
+      "measured": 2349567888.0126405,
+      "missing": [],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "f0_emerge_hz",
+      "quantity_mesh_levels": {
+        "f0_emerge_hz": "finer_1"
+      },
+      "reference_id": "ref_f0",
+      "reference_value": 2400216600.264658,
+      "rule": "|f0_emerge_hz - ref_f0| / ref_f0 <= 0.015",
+      "rule_holds_at_evaluated_levels": false,
+      "status": "evaluated_below_reported_level",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": 0.021101725672
+    }
+  ],
+  "provenance": "reference",
+  "record_format": "emengine.reference_case/1",
+  "references": [
+    {
+      "formula": "f0 = c0 / (2 * (L + 2 * dL) * sqrt(eps_reff)) with Hammerstad length extension dL",
+      "id": "ref_f0",
+      "inputs": {
+        "dl_m": 0.000830308472,
+        "eps_reff": 2.110246503025,
+        "er": 2.2,
+        "h_m": 0.001575,
+        "l_m": 0.04133,
+        "rin0_ohm": 244.736421431024,
+        "w50_exact_m": 0.004855393005,
+        "w_m": 0.04938,
+        "y0_exact_m": 0.014494915113
+      },
+      "kind": "analytical",
+      "note": "Computed directly for the deck dimensions and substrate er = 2.2; applies equally to both openEMS and EMerge.",
+      "quantity_id": "f0_openems_hz",
+      "source": "C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed., Wiley, 2016, ch. 14 (transmission-line model)",
+      "unit": "Hz",
+      "value": 2400216600.264658,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "openEMS vs EMerge cross-solver parity check",
+      "id": "ref_peak_gain",
+      "inputs": {},
+      "kind": "parity",
+      "note": "No independently confirmed published measurement or commercial run matches this deck; openEMS-vs-EMerge parity is the only anchor until the human signs the register; Gate 4 limitation.",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Cross-solver parity anchor (pending human sign-off in benchmark-reference-register.md)",
+      "unit": "dBi",
+      "value": null,
+      "verification_status": "PENDING_HUMAN_SIGNOFF"
+    },
+    {
+      "formula": "D2 = 10 * log10(((2*pi*W/lambda0)^2 / (120*pi^2*G1)) * 2 / (1 + G12/G1))",
+      "id": "ref_balanis_directivity_info",
+      "inputs": {
+        "f0_hz": 2400216600.264658,
+        "g12_s": 0.000470119315,
+        "g1_s": 0.001572894949
+      },
+      "kind": "analytical",
+      "note": "Information-only reference: directivity is not gain (excludes dielectric loss and finite-ground diffraction).",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Balanis ch. 14 two-slot array directivity model",
+      "unit": "dBi",
+      "value": 7.075989775148,
+      "verification_status": "computed"
+    }
+  ],
+  "schema_version": "1.0.1",
+  "sub_runs": {
+    "emerge": {
+      "date": "2026-12-14",
+      "deck_deviations": [
+        {
+          "deck": {
+            "kind": "pml",
+            "pml_layers": 8
+          },
+          "effect_measured": false,
+          "id": "radiation_boundary"
+        }
+      ],
+      "measured_quantities": {
+        "f0_emerge_hz": 2349567888.0126405,
+        "peak_gain_emerge_dbi": 7.834680027492
+      },
+      "mesh_level": "finer_1",
+      "mesh_levels_not_completed": {
+        "finer_2": "not solved: the solver memory estimated for this level, 32145 MB, is above the 12964 MB ceiling of 80 % of the installed RAM and above the installed RAM of 16205 MB. The estimate scales the 9737 MB the solver process held at finer_1 (520146 unknowns) in proportion to the 1717172 unknowns of this level, which is a low estimate for a sparse direct solver. It is an estimate: the level was not run, so its memory was not measured"
+      },
+      "mesh_levels_run": [
+        "base",
+        "finer_1"
+      ],
+      "path": "runs/emerge/run.json",
+      "platform": "Windows-11-10.0.26300-SP0 (AMD64)",
+      "sha256": "0fcdb6280fdea66b58e7b60a79aaa03c32dfecb3d27d9981be50d3f8f8334f6a",
+      "solver": "emerge",
+      "solver_version": "EMerge 3.0.10 (gmsh 4.15.2, sparta-solver 0.3.9)",
+      "status": "completed",
+      "wall_time_s": 1074.108548399992
+    },
+    "openems": {
+      "date": "2026-12-14",
+      "deck_deviations": [],
+      "measured_quantities": {
+        "f0_openems_hz": 2389949227.1649146,
+        "peak_gain_openems_dbi": 7.754789452534
+      },
+      "mesh_level": "finer_2",
+      "mesh_levels_not_completed": {},
+      "mesh_levels_run": [
+        "finer_1",
+        "finer_2"
+      ],
+      "path": "runs/openems/run.json",
+      "platform": "Windows-11-10.0.26300-SP0 (AMD64)",
+      "sha256": "efd51199c58259b60ab64b81e5499c9ac070402c02d28f7a8014530d86dbefd3",
+      "solver": "openems",
+      "solver_version": "openEMS v0.37.0 (CSXCAD v0.7.0)",
+      "status": "completed",
+      "wall_time_s": 3371.213842799945
+    }
+  },
+  "verdict": {
+    "blocking_criteria_passed": null,
+    "convergence_failed": [],
+    "convergence_not_evaluated": [
+      "f0_emerge_hz",
+      "peak_gain_emerge_dbi"
+    ],
+    "convergence_passed": null,
+    "criteria_evaluated_below_reported_level": [
+      "pass_f0_emerge_vs_ref",
+      "pass_f0_parity",
+      "pass_gain_parity"
+    ],
+    "criteria_failed": [],
+    "criteria_not_evaluated": [
+      "pass_f0_emerge_vs_ref",
+      "pass_f0_parity",
+      "pass_gain_parity"
+    ]
+  }
+}

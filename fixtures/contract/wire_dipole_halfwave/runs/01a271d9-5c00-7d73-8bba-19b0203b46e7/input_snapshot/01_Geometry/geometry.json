@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {
+      "id": "01a271d9-5c00-7a15-9317-a2e7a91aa1f0",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-79ce-9ded-7aac3104b84a",
+      "name": "dipole_wire",
+      "params": {
+        "end_x_m": 0.0,
+        "end_y_m": 0.0,
+        "end_z_m": "dipole_length / 2",
+        "radius_m": "wire_radius",
+        "start_x_m": 0.0,
+        "start_y_m": 0.0,
+        "start_z_m": "-dipole_length / 2"
+      },
+      "primitive_type": "wire_segment",
+      "priority": 0,
+      "visible": true
+    }
+  ],
+  "schema_version": "1.0.1"
+}

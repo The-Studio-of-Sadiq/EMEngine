@@ -1,0 +1,326 @@
+{
+  "benchmark_id": 1,
+  "boundaries": [],
+  "case_id": "wire_dipole_halfwave",
+  "constants": {
+    "c0_m_s": 299792458.0,
+    "eta0_ohm": 376.73031341203
+  },
+  "convergence": {
+    "limits": [
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.015,
+        "quantity_id": "zin_re_ohm",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.015,
+        "quantity_id": "zin_im_ohm",
+        "unit": "relative"
+      }
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "deck_format": "emengine.benchmark_deck/1",
+  "deck_hash": "a20999c28e785719cf6d9b6e181cd2ec119b9cb9d3b8f4a770590294346089e8",
+  "domain_profile": "rf_3d",
+  "geometry": [
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "dipole_wire",
+      "params": {
+        "end_x_m": 0.0,
+        "end_y_m": 0.0,
+        "end_z_m": 0.25,
+        "radius_m": 1e-06,
+        "start_x_m": 0.0,
+        "start_y_m": 0.0,
+        "start_z_m": -0.25
+      },
+      "primitive_type": "wire_segment",
+      "priority": 0
+    }
+  ],
+  "known_risks": [
+    "The 73.08 + j42.52 ohm reference is the induced-EMF value for an infinitely thin wire with an assumed sinusoidal current. A converged thin-wire MoM solution for a finite radius gives a larger resistance (an independent Hallen-equation estimate gave about 76.8 + j43.4 ohm at radius 1e-6 lambda and about 78.0 + j43.8 ohm at 1e-5 lambda), so the +/-3 % resistance criterion may not be reachable by nec2c; see plan/design/contract-decisions.md CD-028.",
+    "The four quantitative pattern thresholds (phi variation <= 0.05 dB, theta asymmetry <= 0.05 dB, null depth >= 30 dB, peak within 1 deg of theta = pi/2) are deck-defined interpretations of 'symmetric doughnut pattern'."
+  ],
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    }
+  ],
+  "measured_quantities": [
+    {
+      "description": "Real part of dipole input impedance at 299.792458 MHz",
+      "id": "zin_re_ohm",
+      "method": "From sparam payload at f = 299792458.0 Hz, compute Z_in = z0_ohm[0] * (1 + S11) / (1 - S11); report Re(Z_in).",
+      "result_query": "sparam",
+      "unit": "ohm"
+    },
+    {
+      "description": "Imaginary part of dipole input impedance at 299.792458 MHz",
+      "id": "zin_im_ohm",
+      "method": "From sparam payload at f = 299792458.0 Hz, compute Z_in = z0_ohm[0] * (1 + S11) / (1 - S11); report Im(Z_in).",
+      "result_query": "sparam",
+      "unit": "ohm"
+    },
+    {
+      "description": "Maximum azimuthal gain variation across phi at fixed theta",
+      "id": "pattern_phi_variation_db",
+      "method": "From radiation payload gain_dbi[theta_idx][phi_idx], compute max_{theta in (0, pi)} (max_phi gain_dbi - min_phi gain_dbi).",
+      "result_query": "radiation",
+      "unit": "dB"
+    },
+    {
+      "description": "Maximum mirror asymmetry of radiation pattern about the equatorial plane theta = pi/2",
+      "id": "pattern_theta_asymmetry_db",
+      "method": "From radiation payload, compute max_{theta in [0, pi/2], phi} |gain_dbi(theta, phi) - gain_dbi(pi - theta, phi)|.",
+      "result_query": "radiation",
+      "unit": "dB"
+    },
+    {
+      "description": "Polar null depth at theta = 0 and theta = pi relative to peak gain",
+      "id": "pattern_null_depth_db",
+      "method": "From radiation payload, compute peak_gain_dbi - max(mean_phi gain_dbi(theta=0, phi), mean_phi gain_dbi(theta=pi, phi)).",
+      "result_query": "radiation",
+      "unit": "dB"
+    },
+    {
+      "description": "Angular offset of radiation pattern peak from theta = pi/2",
+      "id": "pattern_peak_theta_offset_deg",
+      "method": "Let theta_peak_rad be the theta maximizing mean_phi gain_dbi(theta, phi); report |theta_peak_rad - pi/2| * 180 / pi.",
+      "result_query": "radiation",
+      "unit": "deg"
+    },
+    {
+      "description": "Peak 3D realized gain (information only)",
+      "id": "peak_gain_dbi",
+      "method": "Read peak_gain_dbi directly from radiation payload at f = 299792458.0 Hz.",
+      "result_query": "radiation",
+      "unit": "dBi"
+    }
+  ],
+  "parameters": {
+    "dipole_length_m": 0.5,
+    "feed_phase_deg": 0.0,
+    "feed_voltage_v": 1.0,
+    "freq_hz": 299792458.0,
+    "segment_count_base": 21,
+    "segment_count_finer_1": 41,
+    "segment_count_finer_2": 81,
+    "segments_per_wavelength_base": 42.0,
+    "segments_per_wavelength_finer_1": 82.0,
+    "segments_per_wavelength_finer_2": 162.0,
+    "wavelength_m": 1.0,
+    "wire_radius_m": 1e-06,
+    "wire_z_max_m": 0.25,
+    "wire_z_min_m": -0.25,
+    "z0_target_ohm": 50.0
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "id": "pass_zin_re",
+      "normative_source": "Resonant Z_in ≈ 73 + j42.5 Ω within ±3%; symmetric doughnut pattern",
+      "quantity_id": "zin_re_ohm",
+      "reference_id": "ref_zin_re",
+      "rule": "|zin_re_ohm - ref_zin_re| / ref_zin_re <= 0.03",
+      "tolerance": 0.03,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_zin_im",
+      "normative_source": "Resonant Z_in ≈ 73 + j42.5 Ω within ±3%; symmetric doughnut pattern",
+      "quantity_id": "zin_im_ohm",
+      "reference_id": "ref_zin_im",
+      "rule": "|zin_im_ohm - ref_zin_im| / ref_zin_im <= 0.03",
+      "tolerance": 0.03,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_pattern_phi_uniformity",
+      "normative_source": "Resonant Z_in ≈ 73 + j42.5 Ω within ±3%; symmetric doughnut pattern [deck-defined interpretation of symmetric doughnut]",
+      "quantity_id": "pattern_phi_variation_db",
+      "reference_id": null,
+      "rule": "pattern_phi_variation_db <= 0.05",
+      "tolerance": 0.05,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_pattern_theta_symmetry",
+      "normative_source": "Resonant Z_in ≈ 73 + j42.5 Ω within ±3%; symmetric doughnut pattern [deck-defined interpretation of symmetric doughnut]",
+      "quantity_id": "pattern_theta_asymmetry_db",
+      "reference_id": null,
+      "rule": "pattern_theta_asymmetry_db <= 0.05",
+      "tolerance": 0.05,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_pattern_null_depth",
+      "normative_source": "Resonant Z_in ≈ 73 + j42.5 Ω within ±3%; symmetric doughnut pattern [deck-defined interpretation of symmetric doughnut]",
+      "quantity_id": "pattern_null_depth_db",
+      "reference_id": null,
+      "rule": "pattern_null_depth_db >= 30.0",
+      "tolerance": 30.0,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_pattern_peak_theta",
+      "normative_source": "Resonant Z_in ≈ 73 + j42.5 Ω within ±3%; symmetric doughnut pattern [deck-defined interpretation of symmetric doughnut]",
+      "quantity_id": "pattern_peak_theta_offset_deg",
+      "reference_id": null,
+      "rule": "pattern_peak_theta_offset_deg <= 1.0",
+      "tolerance": 1.0,
+      "tolerance_unit": "deg"
+    }
+  ],
+  "ports": [
+    {
+      "kind": "voltage_gap_wire",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "description": "Centre segment of dipole_wire at z = 0.0 m (odd segment count centres the excitation segment on z = 0)",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "feed_gap",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "post": {
+    "emc_limit_mask": null,
+    "measurement_distance_m": 3.0,
+    "nf2ff_3d_pattern": true,
+    "sar_averaging": null,
+    "smith_chart": true,
+    "touchstone_export": true
+  },
+  "probes": [],
+  "references": [
+    {
+      "formula": "R = (eta0 / (4 * pi)) * (gamma + ln(2 * pi) - Ci(2 * pi))",
+      "id": "ref_zin_re",
+      "inputs": {
+        "dipole_length_wavelengths": 0.5,
+        "eta0_ohm": 376.73031341203
+      },
+      "kind": "analytical",
+      "note": "Applies only to exact half-wavelength length L = lambda/2 (0.5 m at 299.792458 MHz), NOT to the shorter resonant length where X_in = 0.",
+      "quantity_id": "zin_re_ohm",
+      "source": "Induced-EMF method for infinitely thin sinusoidal-current dipole of exact length L = lambda/2",
+      "unit": "ohm",
+      "value": 73.079010236018,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "X = (eta0 / (4 * pi)) * Si(2 * pi)",
+      "id": "ref_zin_im",
+      "inputs": {
+        "dipole_length_wavelengths": 0.5,
+        "eta0_ohm": 376.73031341203
+      },
+      "kind": "analytical",
+      "note": "Applies only to exact half-wavelength length L = lambda/2 (0.5 m at 299.792458 MHz), NOT to the shorter resonant length where X_in = 0.",
+      "quantity_id": "zin_im_ohm",
+      "source": "Induced-EMF method for infinitely thin sinusoidal-current dipole of exact length L = lambda/2",
+      "unit": "ohm",
+      "value": 42.515114676924,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "D = 10 * log10(eta0 / (pi * R))",
+      "id": "ref_peak_directivity",
+      "inputs": {
+        "eta0_ohm": 376.73031341203,
+        "r_ohm": 73.079010236018
+      },
+      "kind": "analytical",
+      "note": "Information-only reference (lossless PEC dipole gain equals directivity).",
+      "quantity_id": "peak_gain_dbi",
+      "source": "Induced-EMF directivity of exact half-wave dipole",
+      "unit": "dBi",
+      "value": 2.150880374549,
+      "verification_status": "computed"
+    }
+  ],
+  "runs": [
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [],
+      "engine": "nec2c",
+      "f_points": 1,
+      "f_start_hz": 299792458.0,
+      "f_stop_hz": 299792458.0,
+      "geometry_refs": [
+        "dipole_wire"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "min_segments_per_wire": 21,
+            "segments_per_wavelength": 42.0
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "min_segments_per_wire": 41,
+            "segments_per_wavelength": 82.0
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "min_segments_per_wire": 81,
+            "segments_per_wavelength": 162.0
+          }
+        }
+      ],
+      "port_refs": [
+        "feed_gap"
+      ],
+      "probe_refs": [],
+      "purpose": "Single-frequency NEC-2 MoM impedance and far-field radiation check at exact lambda/2 length.",
+      "run_id": "nec2c_halfwave_dipole",
+      "solver_version": "pending 1R-08"
+    }
+  ],
+  "schema_version": "1.0.1",
+  "title": "Half-Wave Wire Dipole (299.792458 MHz)",
+  "units": "SI"
+}

@@ -1,0 +1,871 @@
+{
+  "case_id": "rf3d_patch_2g4",
+  "command_lines": [
+    "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level base --workdir <external>/base --out <external>/raw_result.json",
+    "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_1 --workdir <external>/mesh_only --out <external>/raw_result.json --mesh-only",
+    "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_1 --workdir <external>/finer_1 --out <external>/raw_result.json",
+    "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_2 --workdir <external>/mesh_only --out <external>/raw_result.json --mesh-only"
+  ],
+  "convergence": {
+    "checks": [
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.0075,
+        "passed": null,
+        "quantity_id": "f0_openems_hz",
+        "status": "not_evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.0075,
+        "passed": null,
+        "quantity_id": "f0_emerge_hz",
+        "status": "not_evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.25,
+        "passed": null,
+        "quantity_id": "peak_gain_openems_dbi",
+        "status": "not_evaluated",
+        "unit": "dB"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.25,
+        "passed": null,
+        "quantity_id": "peak_gain_emerge_dbi",
+        "status": "not_evaluated",
+        "unit": "dB"
+      }
+    ],
+    "levels": [
+      "finer_1",
+      "finer_2"
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "date": "2026-12-14",
+  "deck_file": "benchmarks/decks/03_patch.json",
+  "deck_hash": "04d5f3cfba7df0c749726c72616e352ec368f1ac4e8cbbb22e5b47c400394906",
+  "deck_run_id": "emerge_patch_2g4",
+  "details": {
+    "deck_deviations": [
+      {
+        "deck": {
+          "kind": "pml",
+          "pml_layers": 8
+        },
+        "effect_measured": false,
+        "id": "radiation_boundary",
+        "reason": "EMerge builds a PML as extra volumes (em.geo.pmlbox) that need a thickness, grading exponent and strength the deck does not define, and the deck's layer count is an FDTD cell count. The air box is closed with EMerge's second-order absorbing boundary condition instead. No PML variant was run; the effect of the substitution is not measured.",
+        "used": {
+          "abctype": "B",
+          "emerge_bc": "AbsorbingBoundary",
+          "face_tags": [
+            22,
+            27,
+            23,
+            25,
+            26,
+            24
+          ],
+          "order": 2,
+          "origin": null
+        }
+      }
+    ],
+    "fallbacks": [
+      {
+        "deck": null,
+        "id": "linear_solver",
+        "reason": "The deck does not name a linear solver. MKL PARDISO is selected instead of EMerge's automatic choice (SPARTA) because it needs less memory; both are sparse direct solvers of the same system. One frequency per assembly group keeps one matrix in memory.",
+        "used": {
+          "em.solvers": "Pardiso",
+          "frequency_groups": 1
+        }
+      },
+      {
+        "deck": {
+          "kind": "pml",
+          "pml_layers": 8
+        },
+        "effect_measured": false,
+        "id": "radiation_boundary",
+        "physical_deviation_from_deck": true,
+        "reason": "EMerge builds a PML as extra volumes (em.geo.pmlbox) that need a thickness, grading exponent and strength the deck does not define, and the deck's layer count is an FDTD cell count. The air box is closed with EMerge's second-order absorbing boundary condition instead. No PML variant was run; the effect of the substitution is not measured.",
+        "used": {
+          "abctype": "B",
+          "emerge_bc": "AbsorbingBoundary",
+          "face_tags": [
+            22,
+            27,
+            23,
+            25,
+            26,
+            24
+          ],
+          "order": 2,
+          "origin": null
+        }
+      },
+      {
+        "deck": {
+          "phase_deg": 0.0,
+          "voltage_v": 1.0
+        },
+        "id": "port_drive",
+        "reason": "EMerge drives a lumped port by available power; all extracted quantities are ratios.",
+        "used": {
+          "power_w": 1.0
+        }
+      },
+      {
+        "deck": {
+          "element_order": 2
+        },
+        "id": "basis_space",
+        "reason": "The deck gives the order only; EMerge's default (mixed order) second-order space is used.",
+        "used": {
+          "complete": false
+        }
+      },
+      {
+        "deck": {
+          "adaptive_sweep": true
+        },
+        "id": "adaptive_sweep_settings",
+        "reason": "The deck does not define the sampler; EMerge's defaults are used.",
+        "used": {
+          "max_samples": 100,
+          "n_initial": 5,
+          "tol": 0.005
+        }
+      },
+      {
+        "deck": {
+          "nf2ff_3d_pattern": true
+        },
+        "id": "pattern_grid",
+        "reason": "The deck does not define the angular sampling of the pattern.",
+        "used": {
+          "phi_count": 73,
+          "phi_start_deg": 0.0,
+          "phi_step_deg": 5.0,
+          "theta_count": 181,
+          "theta_start_deg": 0.0,
+          "theta_step_deg": 1.0
+        }
+      }
+    ],
+    "geometry": {
+      "domain_max_m": [
+        0.095,
+        0.095,
+        0.08
+      ],
+      "domain_min_m": [
+        -0.095,
+        -0.095,
+        -0.04
+      ],
+      "domain_volume": "air_box",
+      "nf2ff_box": {
+        "faces": {
+          "x_max": {
+            "area_m2": 0.017,
+            "face_tags": [
+              33
+            ]
+          },
+          "x_min": {
+            "area_m2": 0.017,
+            "face_tags": [
+              28
+            ]
+          },
+          "y_max": {
+            "area_m2": 0.017,
+            "face_tags": [
+              31
+            ]
+          },
+          "y_min": {
+            "area_m2": 0.017,
+            "face_tags": [
+              29
+            ]
+          },
+          "z_max": {
+            "area_m2": 0.0289,
+            "face_tags": [
+              30
+            ]
+          },
+          "z_min": {
+            "area_m2": 0.0289,
+            "face_tags": [
+              32
+            ]
+          }
+        },
+        "max_m": [
+          0.085,
+          0.085,
+          0.07
+        ],
+        "min_m": [
+          -0.085,
+          -0.085,
+          -0.03
+        ],
+        "name": "nf2ff_box"
+      },
+      "outer_faces": {
+        "x_max": {
+          "area_m2": 0.0228,
+          "face_tags": [
+            27
+          ]
+        },
+        "x_min": {
+          "area_m2": 0.0228,
+          "face_tags": [
+            22
+          ]
+        },
+        "y_max": {
+          "area_m2": 0.0228,
+          "face_tags": [
+            25
+          ]
+        },
+        "y_min": {
+          "area_m2": 0.0228,
+          "face_tags": [
+            23
+          ]
+        },
+        "z_max": {
+          "area_m2": 0.0361,
+          "face_tags": [
+            24
+          ]
+        },
+        "z_min": {
+          "area_m2": 0.0361,
+          "face_tags": [
+            26
+          ]
+        }
+      }
+    },
+    "levels_completed": [
+      "base",
+      "finer_1"
+    ],
+    "memory_guard": {
+      "installed_ram_mb": 16205.1875,
+      "ram_ceiling_fraction": 0.8,
+      "ram_ceiling_mb": 12964.150000000001,
+      "source": "plan/design/execution-plan.md, 80 % RAM guard; enforced inside the solver script",
+      "stop_conditions": [
+        "process memory (larger of working set and private bytes) above ram_ceiling_mb",
+        "machine-wide available memory below system_available_floor_mb for 4 samples (depends on the other programs running)"
+      ],
+      "system_available_floor_mb": 300.0
+    },
+    "port": {
+      "area_m2": 7.6545e-06,
+      "emerge_bc": "LumpedPort",
+      "face_tags": [
+        21
+      ],
+      "height_m": 0.001575,
+      "max_m": [
+        0.00243,
+        -0.05,
+        0.001575
+      ],
+      "min_m": [
+        -0.00243,
+        -0.05,
+        0.0
+      ],
+      "name": "feed_port",
+      "port_number": 1,
+      "power_w": 1.0,
+      "sheet_impedance_ohm_per_square": 154.285714285714,
+      "voltage_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_m": 0.00486,
+      "z0_ohm": 50.0
+    },
+    "radiation_definition": {
+      "efficiency": "P_radiated / P_accepted",
+      "freq_hz": 2349567888.01262,
+      "gain": "IEEE gain = 4*pi*U / P_accepted",
+      "p_accepted": "P_incident * (1 - |S11(f0)|^2)",
+      "surface": "nf2ff_box"
+    }
+  },
+  "dropped_raw": [
+    "EMerge keeps the FEM solution (field vectors per solved frequency) in memory only; nothing is written. The volume mesh is not stored either: raw_result.json holds the mesh counts and the surface triangles used for mesh.glb.",
+    "Scratch files of EMerge and gmsh in the work directory (outside the fixture tree)."
+  ],
+  "generator": "tools/reference/generate.py",
+  "host": {
+    "logical_cpus": 8,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "ram_gb": 15.8
+  },
+  "measured_quantities": {
+    "f0_emerge_hz": 2349567888.0126405,
+    "peak_gain_emerge_dbi": 7.834680027492
+  },
+  "mesh_level": "finer_1",
+  "mesh_levels": {
+    "base": {
+      "command_line": "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level base --workdir <external>/base --out <external>/raw_result.json",
+      "cross_checks": {
+        "f0_stored_payload_minus_solver_script_hz": 0.000228404999,
+        "p_radiated_pattern_integral_over_surface_flux": 1.014329789016,
+        "s11_db_at_f0_solved_minus_model": -0.003771441949
+      },
+      "exit_code": 0,
+      "farfield": {
+        "freq_hz": 2328779760.117351,
+        "gain_floor_dbi": -200.0,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "p_accepted_w": 0.941764161148,
+        "p_incident_w": 1.0,
+        "p_radiated_from_pattern_w": 0.916239006224,
+        "p_radiated_w": 0.903294979746,
+        "peak_directivity_dbi": 8.032569645593,
+        "peak_gain_dbi": 7.851444017776,
+        "peak_phi_rad": 4.799655442984,
+        "peak_realized_gain_dbi": 7.590865611143,
+        "peak_theta_rad": 0.03490658504,
+        "radiation_efficiency": 0.959152001118,
+        "s11_at_f0_db": -12.348096643954,
+        "s11_at_f0_im": 0.046580040958,
+        "s11_at_f0_re": 0.236782893463,
+        "surface": "nf2ff_box",
+        "total_efficiency": 0.903294979746
+      },
+      "measured_quantities": {
+        "f0_emerge_hz": 2328779760.1175795,
+        "peak_gain_emerge_dbi": 7.851444017776
+      },
+      "memory_measured_by_solver_script": {
+        "ceiling_measure": "max(working set, private bytes) of the solver process",
+        "installed_ram_mb": 16205.1875,
+        "min_system_available_mb": 2100.94140625,
+        "peak_private_mb": 3066.5703125,
+        "peak_rss_mb": 2822.53515625,
+        "ram_ceiling_fraction": 0.8,
+        "ram_ceiling_mb": 12964.150000000001,
+        "sample_period_s": 0.5,
+        "system_available_floor_mb": 300.0
+      },
+      "mesh": {
+        "dof": 191682,
+        "dof_from_mesh_counts": 191682,
+        "dof_solved": 188262,
+        "domain_volume": "air_box",
+        "edges": 36273,
+        "linear_solver": "SolverPardiso",
+        "matrix_nnz_solved": 7786196,
+        "max_element_size_air_m": 0.0107068735,
+        "nodes": 5629,
+        "tets": 28923,
+        "tris": 59568
+      },
+      "mesh_settings": {
+        "amr_max_passes": 0,
+        "element_order": 2,
+        "elements_per_wavelength": 10.0
+      },
+      "mesh_settings_hash": "1109314234038c079e77c9bfe367a0fb034a8f8d2700a803f9fbadf699bd34dc",
+      "peak_commit_mb": 3117.12890625,
+      "peak_rss_mb": 2898.9921875,
+      "raw_files": [
+        "raw/base/raw_result.json",
+        "raw/base/solver.log"
+      ],
+      "resonance": {
+        "discrete_min_freq_hz": 2328000000.0,
+        "discrete_min_index": 164,
+        "discrete_min_s11_db": -12.328578706749,
+        "f0_hz": 2328779760.117351,
+        "interpolated": true,
+        "minimum_at_sweep_edge": false,
+        "offset_grid_steps": 0.389880058675,
+        "s11_min_db": -12.344325202005
+      },
+      "sweep": {
+        "method": "run_adaptive_sweep, AAA rational model evaluated on the deck grid (model_S)",
+        "model_max_abs_error_at_solved_samples": 0.000295027784,
+        "solved_freqs_hz": [
+          1999999999.9999998,
+          2043750000.0,
+          2200000000.0,
+          2249218750.0,
+          2312500000.0,
+          2331640625.0,
+          2357275390.6249995,
+          2400000000.0,
+          2600000000.0,
+          2800000000.0
+        ],
+        "solved_frequency_count": 10
+      },
+      "timings_s": {
+        "f0_solve_s": 12.298971300013,
+        "farfield_s": 0.654201700003,
+        "geometry_s": 0.42079449998,
+        "mesh_s": 0.469677799963,
+        "sweep_s": 111.636111999978,
+        "total_s": 127.127635699988
+      },
+      "wall_time_s": 127.63094090001
+    },
+    "finer_1": {
+      "command_line": "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_1 --workdir <external>/finer_1 --out <external>/raw_result.json",
+      "cross_checks": {
+        "f0_stored_payload_minus_solver_script_hz": 2.0503998e-05,
+        "p_radiated_pattern_integral_over_surface_flux": 1.013674508034,
+        "s11_db_at_f0_solved_minus_model": -0.002785806828
+      },
+      "exit_code": 0,
+      "farfield": {
+        "freq_hz": 2349567888.01262,
+        "gain_floor_dbi": -200.0,
+        "origin_m": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "p_accepted_w": 0.984498346002,
+        "p_incident_w": 1.0,
+        "p_radiated_from_pattern_w": 0.951929489984,
+        "p_radiated_w": 0.939087924614,
+        "peak_directivity_dbi": 8.039767374412,
+        "peak_gain_dbi": 7.834680027492,
+        "peak_phi_rad": 4.712388980385,
+        "peak_realized_gain_dbi": 7.766829935913,
+        "peak_theta_rad": 0.03490658504,
+        "radiation_efficiency": 0.953874557969,
+        "s11_at_f0_db": -18.096219609383,
+        "s11_at_f0_im": 0.004465563642,
+        "s11_at_f0_re": 0.124425530898,
+        "surface": "nf2ff_box",
+        "total_efficiency": 0.939087924614
+      },
+      "measured_quantities": {
+        "f0_emerge_hz": 2349567888.0126405,
+        "peak_gain_emerge_dbi": 7.834680027492
+      },
+      "memory_estimate": {
+        "above_installed_ram": false,
+        "above_ram_ceiling": false,
+        "basis_level": "base",
+        "basis_memory_mb": 3066.5703125,
+        "basis_unknowns": 191682,
+        "estimated_memory_mb": 8321.408800855714,
+        "installed_ram_mb": 16205.1875,
+        "method": "basis_memory_mb * unknowns / basis_unknowns; basis_memory_mb = max(peak working set, peak private bytes) of the solver process at the basis level; a low estimate, because the factors of a sparse direct solver grow faster than the number of unknowns",
+        "ram_ceiling_fraction": 0.8,
+        "ram_ceiling_mb": 12964.150000000001,
+        "unknowns": 520146
+      },
+      "memory_measured_by_solver_script": {
+        "ceiling_measure": "max(working set, private bytes) of the solver process",
+        "installed_ram_mb": 16205.1875,
+        "min_system_available_mb": 14.546875,
+        "peak_private_mb": 9737.01171875,
+        "peak_rss_mb": 8318.12109375,
+        "ram_ceiling_fraction": 0.8,
+        "ram_ceiling_mb": 12964.150000000001,
+        "sample_period_s": 0.5,
+        "system_available_floor_mb": 300.0
+      },
+      "mesh": {
+        "dof": 520146,
+        "dof_from_mesh_counts": 520146,
+        "dof_solved": 513140,
+        "domain_volume": "air_box",
+        "edges": 97843,
+        "linear_solver": "SolverPardiso",
+        "matrix_nnz_solved": 21486568,
+        "max_element_size_air_m": 0.007137915667,
+        "nodes": 14818,
+        "tets": 79204,
+        "tris": 162230
+      },
+      "mesh_settings": {
+        "amr_max_passes": 0,
+        "element_order": 2,
+        "elements_per_wavelength": 15.0
+      },
+      "mesh_settings_hash": "e433b112b57d1a12b2ebbc61ceee094149719b6c7bcd629c18f6f87730543408",
+      "peak_commit_mb": 9737.04296875,
+      "peak_rss_mb": 8471.74609375,
+      "raw_files": [
+        "raw/finer_1/mesh_only_result.json",
+        "raw/finer_1/mesh_only.log",
+        "raw/finer_1/raw_result.json",
+        "raw/finer_1/solver.log"
+      ],
+      "resonance": {
+        "discrete_min_freq_hz": 2350000000.0,
+        "discrete_min_index": 175,
+        "discrete_min_s11_db": -18.070642749891,
+        "f0_hz": 2349567888.01262,
+        "interpolated": true,
+        "minimum_at_sweep_edge": false,
+        "offset_grid_steps": -0.21605599369,
+        "s11_min_db": -18.093433802555
+      },
+      "setup_command_line": "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_1 --workdir <external>/mesh_only --out <external>/raw_result.json --mesh-only",
+      "setup_peak_rss_mb": 328.7734375,
+      "setup_wall_time_s": 4.420529900002,
+      "sweep": {
+        "method": "run_adaptive_sweep, AAA rational model evaluated on the deck grid (model_S)",
+        "model_max_abs_error_at_solved_samples": 0.000149722818,
+        "solved_freqs_hz": [
+          1999999999.9999998,
+          2043750000.0,
+          2200000000.0,
+          2297656250.0,
+          2325000000.0,
+          2330639648.4375,
+          2341406250.0,
+          2400000000.0,
+          2600000000.0,
+          2800000000.0
+        ],
+        "solved_frequency_count": 10
+      },
+      "timings_s": {
+        "f0_solve_s": 93.448898900009,
+        "farfield_s": 2.137203099963,
+        "geometry_s": 0.756327500043,
+        "mesh_s": 2.139357800013,
+        "sweep_s": 828.645851000038,
+        "total_s": 929.458717399975
+      },
+      "wall_time_s": 930.649579199962
+    }
+  },
+  "mesh_levels_not_completed": {
+    "finer_2": {
+      "memory_estimate": {
+        "above_installed_ram": true,
+        "above_ram_ceiling": true,
+        "basis_level": "finer_1",
+        "basis_memory_mb": 9737.01171875,
+        "basis_unknowns": 520146,
+        "estimated_memory_mb": 32145.059054783418,
+        "installed_ram_mb": 16205.1875,
+        "method": "basis_memory_mb * unknowns / basis_unknowns; basis_memory_mb = max(peak working set, peak private bytes) of the solver process at the basis level; a low estimate, because the factors of a sparse direct solver grow faster than the number of unknowns",
+        "ram_ceiling_fraction": 0.8,
+        "ram_ceiling_mb": 12964.150000000001,
+        "unknowns": 1717172
+      },
+      "mesh": {
+        "dof_from_mesh_counts": 1717172,
+        "domain_volume": "air_box",
+        "edges": 320214,
+        "max_element_size_air_m": 0.004758610444,
+        "nodes": 46842,
+        "tets": 264999,
+        "tris": 538372
+      },
+      "mesh_settings": {
+        "amr_max_passes": 0,
+        "element_order": 2,
+        "elements_per_wavelength": 22.5
+      },
+      "raw_files": [
+        "raw/finer_2/mesh_only_result.json",
+        "raw/finer_2/mesh_only.log"
+      ],
+      "reason": "not solved: the solver memory estimated for this level, 32145 MB, is above the 12964 MB ceiling of 80 % of the installed RAM and above the installed RAM of 16205 MB. The estimate scales the 9737 MB the solver process held at finer_1 (520146 unknowns) in proportion to the 1717172 unknowns of this level, which is a low estimate for a sparse direct solver. It is an estimate: the level was not run, so its memory was not measured",
+      "setup_command_line": "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_2 --workdir <external>/mesh_only --out <external>/raw_result.json --mesh-only",
+      "setup_peak_rss_mb": 574.625,
+      "setup_wall_time_s": 11.407498400018
+    }
+  },
+  "mesh_settings": {
+    "amr_max_passes": 0,
+    "element_order": 2,
+    "elements_per_wavelength": 15.0
+  },
+  "notes": [
+    "DEVIATION FROM THE DECK. Outer boundary: the deck asks for a PML (8 layers) on the six air-box faces; this run uses EMerge's second-order absorbing boundary condition on those faces instead (details.deck_deviations and details.fallbacks, id radiation_boundary). The openEMS run of the same case uses a PML, so the two engines do not share the same truncation. No PML variant was run: the effect of the substitution on f0 and gain is not measured.",
+    "S11 is the reflection coefficient of EMerge's LumpedPort (uniform field across the port rectangle, source in series with Z0) referenced to the deck's z0_target_ohm = 50.0 ohm. With adaptive_sweep the deck grid is filled from EMerge's rational (AAA) model of the solved frequencies.",
+    "gain_dbi is IEEE gain (4*pi*U / accepted power, no mismatch loss), computed from EMerge's Stratton-Chu far field of the deck's nf2ff_box surface at f0 (one extra solve exactly at f0); efficiency is the radiation efficiency (flux through that surface / accepted power). The deck text says 'realized/IEEE gain'; realized gain is recorded per level under mesh_levels.<level>.farfield.",
+    "f0_emerge_hz is recomputed from the stored 12-decimal S11; radiation.freq_hz is the solver script's f0 from the unrounded S11 (difference per level under cross_checks).",
+    "The far-field angular grid is not defined by the deck; a fixed fallback grid is used (details.fallbacks, id pattern_grid).",
+    "Linear solver: MKL PARDISO (sparse direct, mkl 2026.2.2) is selected instead of EMerge's automatic choice because it needs less memory (details.fallbacks, id linear_solver). Element sizes: EMerge sizes elements as wavelength / elements_per_wavelength in each material at the highest sweep frequency, and refines the port face to a quarter of its smaller side.",
+    "The deck's reported level finer_2 was not solved; the payloads are those of finer_1, the finest level that completed. See mesh_levels_not_completed for the measured memory and mesh sizes. The deck's convergence check needs finer_1 and finer_2, and the pass criteria are computed for information only (status evaluated_below_reported_level, passed null).",
+    "Mesh level finer_2: not solved: the solver memory estimated for this level, 32145 MB, is above the 12964 MB ceiling of 80 % of the installed RAM and above the installed RAM of 16205 MB. The estimate scales the 9737 MB the solver process held at finer_1 (520146 unknowns) in proportion to the 1717172 unknowns of this level, which is a low estimate for a sparse direct solver. It is an estimate: the level was not run, so its memory was not measured."
+  ],
+  "outputs": {
+    "mesh": "mesh.glb",
+    "radiation": "outputs/radiation.json",
+    "sparam": "outputs/sparam.json",
+    "touchstone": "outputs/sparam.s1p"
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_parity",
+      "measured": null,
+      "missing": [
+        "f0_openems_hz"
+      ],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "f0_parity_rel_diff",
+      "quantity_mesh_levels": {
+        "f0_emerge_hz": "finer_1"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "|f0_openems_hz - f0_emerge_hz| / (0.5 * (f0_openems_hz + f0_emerge_hz)) <= 0.015",
+      "rule_holds_at_evaluated_levels": null,
+      "status": "not_evaluated",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": null
+    },
+    {
+      "blocking": true,
+      "bound": 0.5,
+      "id": "pass_gain_parity",
+      "measured": null,
+      "missing": [
+        "peak_gain_openems_dbi"
+      ],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "peak_gain_parity_diff_db",
+      "quantity_mesh_levels": {
+        "peak_gain_emerge_dbi": "finer_1"
+      },
+      "reference_id": "ref_peak_gain",
+      "reference_value": null,
+      "rule": "|peak_gain_openems_dbi - peak_gain_emerge_dbi| <= 0.5",
+      "rule_holds_at_evaluated_levels": null,
+      "status": "not_evaluated",
+      "tolerance": 0.5,
+      "tolerance_unit": "dB",
+      "value": null
+    },
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_openems_vs_ref",
+      "measured": null,
+      "missing": [
+        "f0_openems_hz"
+      ],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "f0_openems_hz",
+      "quantity_mesh_levels": {},
+      "reference_id": "ref_f0",
+      "reference_value": 2400216600.264658,
+      "rule": "|f0_openems_hz - ref_f0| / ref_f0 <= 0.015",
+      "rule_holds_at_evaluated_levels": null,
+      "status": "not_evaluated",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": null
+    },
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_emerge_vs_ref",
+      "measured": 2349567888.0126405,
+      "missing": [],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "f0_emerge_hz",
+      "quantity_mesh_levels": {
+        "f0_emerge_hz": "finer_1"
+      },
+      "reference_id": "ref_f0",
+      "reference_value": 2400216600.264658,
+      "rule": "|f0_emerge_hz - ref_f0| / ref_f0 <= 0.015",
+      "rule_holds_at_evaluated_levels": false,
+      "status": "evaluated_below_reported_level",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": 0.021101725672
+    }
+  ],
+  "peak_rss_completed_levels_mb": 8471.74609375,
+  "peak_rss_mb": 8471.74609375,
+  "platform": "Windows-11-10.0.26300-SP0 (AMD64)",
+  "provenance": "reference",
+  "record_format": "emengine.reference_run/1",
+  "references": [
+    {
+      "formula": "f0 = c0 / (2 * (L + 2 * dL) * sqrt(eps_reff)) with Hammerstad length extension dL",
+      "id": "ref_f0",
+      "inputs": {
+        "dl_m": 0.000830308472,
+        "eps_reff": 2.110246503025,
+        "er": 2.2,
+        "h_m": 0.001575,
+        "l_m": 0.04133,
+        "rin0_ohm": 244.736421431024,
+        "w50_exact_m": 0.004855393005,
+        "w_m": 0.04938,
+        "y0_exact_m": 0.014494915113
+      },
+      "kind": "analytical",
+      "note": "Computed directly for the deck dimensions and substrate er = 2.2; applies equally to both openEMS and EMerge.",
+      "quantity_id": "f0_openems_hz",
+      "source": "C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed., Wiley, 2016, ch. 14 (transmission-line model)",
+      "unit": "Hz",
+      "value": 2400216600.264658,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "openEMS vs EMerge cross-solver parity check",
+      "id": "ref_peak_gain",
+      "inputs": {},
+      "kind": "parity",
+      "note": "No independently confirmed published measurement or commercial run matches this deck; openEMS-vs-EMerge parity is the only anchor until the human signs the register; Gate 4 limitation.",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Cross-solver parity anchor (pending human sign-off in benchmark-reference-register.md)",
+      "unit": "dBi",
+      "value": null,
+      "verification_status": "PENDING_HUMAN_SIGNOFF"
+    },
+    {
+      "formula": "D2 = 10 * log10(((2*pi*W/lambda0)^2 / (120*pi^2*G1)) * 2 / (1 + G12/G1))",
+      "id": "ref_balanis_directivity_info",
+      "inputs": {
+        "f0_hz": 2400216600.264658,
+        "g12_s": 0.000470119315,
+        "g1_s": 0.001572894949
+      },
+      "kind": "analytical",
+      "note": "Information-only reference: directivity is not gain (excludes dielectric loss and finite-ground diffraction).",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Balanis ch. 14 two-slot array directivity model",
+      "unit": "dBi",
+      "value": 7.075989775148,
+      "verification_status": "computed"
+    }
+  ],
+  "reported_level_is_deck_reported_level": false,
+  "runtime": {
+    "distribution_record_files": {
+      "emerge": "<repo>/runtimes/emerge/venv/Lib/site-packages/emerge-3.0.10.dist-info/RECORD",
+      "gmsh": "<repo>/runtimes/emerge/venv/Lib/site-packages/gmsh-4.15.2.dist-info/RECORD",
+      "sparta_solver": "<repo>/runtimes/emerge/venv/Lib/site-packages/sparta_solver-0.3.9.dist-info/RECORD"
+    },
+    "distribution_record_sha256": {
+      "emerge": "41bf740ecb0aac13ed3c6a28836db25680027ae6140742720f2ac16c50c935ac",
+      "gmsh": "55a5dea422acbf6c87e2f71ee8f3f3163ae5e9b055225694d3f7fee1b57156a2",
+      "sparta_solver": "92a5ee3ab157b17ee04043fe0232e506f2f1636882effefcca535728487a92cc"
+    },
+    "distribution_record_sha256_matches_pinned": true,
+    "distribution_record_sha256_note": "SHA-256 of each distribution's installed-files list (RECORD), computed before the first launch and compared with the pinned value; a mismatch stops the run.",
+    "distribution_record_sha256_pinned": {
+      "emerge": "41bf740ecb0aac13ed3c6a28836db25680027ae6140742720f2ac16c50c935ac",
+      "gmsh": "55a5dea422acbf6c87e2f71ee8f3f3163ae5e9b055225694d3f7fee1b57156a2",
+      "sparta_solver": "92a5ee3ab157b17ee04043fe0232e506f2f1636882effefcca535728487a92cc"
+    },
+    "interpreter": "<repo>/runtimes/emerge/venv/Scripts/python.exe",
+    "interpreter_sha256": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14",
+    "linear_solver": {
+      "em.solvers": "Pardiso",
+      "intel_openmp_distribution": "2026.2.1",
+      "library": "Intel MKL PARDISO",
+      "mkl_distribution": "2026.2.2"
+    },
+    "solver_script": "<repo>/tools/reference/solver_scripts/rf3d_patch_2g4_emerge.py",
+    "solver_script_sha256": "7c7f9cd85e5c8af4e056b496e7d8c1f2ad9eccc400530cf10e14243151398901",
+    "source": "PyPI wheels in an isolated Python 3.12 virtual environment",
+    "versions_match_pinned": true,
+    "versions_pinned": {
+      "emerge_distribution": "3.0.10",
+      "gmsh_distribution": "4.15.2",
+      "sparta_solver_distribution": "0.3.9"
+    },
+    "versions_reported_at_run_time": {
+      "emerge": "3.0.10",
+      "emerge_distribution": "3.0.10",
+      "gmsh_api": "4.15.2",
+      "gmsh_distribution": "4.15.2",
+      "gmsh_library": "4.15.2",
+      "intel_openmp_distribution": "2026.2.1",
+      "mkl_distribution": "2026.2.2",
+      "numpy": "2.2.6",
+      "python": "3.12.10",
+      "scipy_distribution": "1.18.1",
+      "sparta_solver_distribution": "0.3.9"
+    }
+  },
+  "schema_version": "1.0.1",
+  "solver": "emerge",
+  "solver_version": "EMerge 3.0.10 (gmsh 4.15.2, sparta-solver 0.3.9)",
+  "solver_version_source": "emerge.__version__ read by the solver script inside the EMerge runtime during this run (raw/<level>/raw_result.json, versions)",
+  "started": "2026-12-14T11:22:12Z",
+  "status": "completed",
+  "timestamp": "2026-12-14T11:40:07Z",
+  "verdict": {
+    "blocking_criteria_passed": null,
+    "convergence_failed": [],
+    "convergence_not_evaluated": [
+      "f0_emerge_hz",
+      "f0_openems_hz",
+      "peak_gain_emerge_dbi",
+      "peak_gain_openems_dbi"
+    ],
+    "convergence_passed": null,
+    "criteria_evaluated_below_reported_level": [
+      "pass_f0_emerge_vs_ref"
+    ],
+    "criteria_failed": [],
+    "criteria_not_evaluated": [
+      "pass_f0_emerge_vs_ref",
+      "pass_f0_openems_vs_ref",
+      "pass_f0_parity",
+      "pass_gain_parity"
+    ]
+  },
+  "wall_time_completed_levels_s": 1058.280520099972,
+  "wall_time_s": 1074.108548399992
+}

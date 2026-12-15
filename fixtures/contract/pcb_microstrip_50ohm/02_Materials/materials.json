@@ -1,0 +1,49 @@
+{
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "id": "01a271d9-5c00-70cc-8f3d-b0546f3c310f",
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 3.55,
+      "id": "01a271d9-5c00-755c-bcfe-262a2615d238",
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "substrate_er3p55",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0027
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "id": "01a271d9-5c00-7a5a-838b-45bf522b2dfe",
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "id": "01a271d9-5c00-7559-9caf-584ce895867d",
+      "kind": "sheet_impedance",
+      "mu_r": 1.0,
+      "name": "copper_sheet",
+      "sigma_s_m": 58000000.0,
+      "tan_d": 0.0
+    }
+  ],
+  "schema_version": "1.0.1"
+}

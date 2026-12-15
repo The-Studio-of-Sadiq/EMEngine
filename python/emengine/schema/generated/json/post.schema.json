@@ -1,0 +1,71 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {},
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root container for ``05_PostProcessing/post.json``.",
+  "properties": {
+    "emc_limit_mask": {
+      "anyOf": [
+        {
+          "enum": [
+            "cispr32_class_a",
+            "cispr32_class_b",
+            "fcc_part15_class_b"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Emc Limit Mask"
+    },
+    "measurement_distance_m": {
+      "default": 3.0,
+      "title": "Measurement Distance M",
+      "type": "number"
+    },
+    "nf2ff_3d_pattern": {
+      "default": false,
+      "title": "Nf2Ff 3D Pattern",
+      "type": "boolean"
+    },
+    "sar_averaging": {
+      "anyOf": [
+        {
+          "enum": [
+            "ieee_1528_1g",
+            "ieee_1528_10g"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sar Averaging"
+    },
+    "schema_version": {
+      "const": "1.0.1",
+      "default": "1.0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "smith_chart": {
+      "default": true,
+      "title": "Smith Chart",
+      "type": "boolean"
+    },
+    "touchstone_export": {
+      "default": true,
+      "title": "Touchstone Export",
+      "type": "boolean"
+    }
+  },
+  "title": "PostProcessConfig",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

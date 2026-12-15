@@ -1,0 +1,1584 @@
+{
+  "files": [
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "678c81128d3950adf62f62dc5f969106c7b414bd0a6e42cc414a7597bf1d64fc",
+      "size_bytes": 4388
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "fb4bfed31d309bc7efd554cc8b949a17122f5901dd25864597a0d9d7466d3719",
+      "size_bytes": 2631
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f20e30b1dd1c0a3876d3bd54c6ab1b7ffb9ff2a8770084d1f0e796fda3b91531",
+      "size_bytes": 1609
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "1ca8a55c7b76a90854b85f8ace639656a2a6f2ef37bd30ce66abe85ff9c4eb13",
+      "size_bytes": 3995
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "dbb2fd96b65266497e1952cec66121e9c13268f944f4b028b943cc55a342a3cc",
+      "size_bytes": 468
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f16b1f02c7c29fd2d2837a8c705b55a9e7b370afaba3709fb9e8c712811a60ee",
+      "size_bytes": 207
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/bio_sar_flat_phantom.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "85543dd2984cd4bead478e853827d681b677a1161913624ed9d9c1473a9bf490",
+      "size_bytes": 312
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/expected/geometry_build.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "55b87d753d7c130812432f3bdf3bb882ca44c2daa36c8f8d51f2f2bcf9cfaa32",
+      "size_bytes": 7817
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/expected/mesh.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7adb9a54578b05e134173d201a0c30bfdc180f461110960583cfd37e1de05dc9",
+      "size_bytes": 14804
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/expected/mesh_preview.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "3a331c46f39ad443885272c17e633c35c2d135cc9b9a6fbd3748256d817a71d7",
+      "size_bytes": 122
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/expected/preview.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "dfdb0d6a34bcbd0c0ab2947fdf92ff5fb4419811bf25a9f1bd2058f6180e683c",
+      "size_bytes": 19904
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/expected/validate.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "df6e27006c9bea11c783617dc96f8eef4b301bb6e409a78156af3d139e06b229",
+      "size_bytes": 593
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/input_snapshot/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "678c81128d3950adf62f62dc5f969106c7b414bd0a6e42cc414a7597bf1d64fc",
+      "size_bytes": 4388
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/input_snapshot/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "fb4bfed31d309bc7efd554cc8b949a17122f5901dd25864597a0d9d7466d3719",
+      "size_bytes": 2631
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/input_snapshot/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f20e30b1dd1c0a3876d3bd54c6ab1b7ffb9ff2a8770084d1f0e796fda3b91531",
+      "size_bytes": 1609
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/input_snapshot/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "1ca8a55c7b76a90854b85f8ace639656a2a6f2ef37bd30ce66abe85ff9c4eb13",
+      "size_bytes": 3995
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/input_snapshot/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "dbb2fd96b65266497e1952cec66121e9c13268f944f4b028b943cc55a342a3cc",
+      "size_bytes": 468
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/input_snapshot/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f16b1f02c7c29fd2d2837a8c705b55a9e7b370afaba3709fb9e8c712811a60ee",
+      "size_bytes": 207
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/input_snapshot/bio_sar_flat_phantom.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "85543dd2984cd4bead478e853827d681b677a1161913624ed9d9c1473a9bf490",
+      "size_bytes": 312
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/metadata.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "9ec582630acc7e689f2a57512171da22a2d62d64ef091cfdf3c28c784828473b",
+      "size_bytes": 413
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/outputs/field_slice.f32",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e2cb41b7d07a27fc2b8965c039251f489541deee9d2e4ce9d34f97461934b344",
+      "size_bytes": 12288
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/outputs/field_slice.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "06f1f22037af95036d78def43cabe4c34079d26cbc435c6b981cf6945c6e1c33",
+      "size_bytes": 364
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/outputs/sar.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "807ad177b8bb92c8e5f774bbddd1faca4258d27ea4def7d641fa7c7d1e97527b",
+      "size_bytes": 384
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/outputs/sar_volume.f32",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "119c58384b2caa32858fca97bd6dea093482075bbfb212db131a7540e5ff41f3",
+      "size_bytes": 112000
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/outputs/sparam.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "9c611eae524d8ccf647db4d7749e690878b1c73e35a38b5a6885ecb85e5f5f84",
+      "size_bytes": 201
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/outputs/sparam.s1p",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "3bd0f6187d6fa9651f66a4493dcef48f96ef4067847bb222028bad7ec48c1a78",
+      "size_bytes": 96
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/progress.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f83e7aabd63e20f183408bf8c8960888dbc8d7ca14bfac4c5d1edcd9e4c84f36",
+      "size_bytes": 6179
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/run_spec.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "603fccede7380a9b4d5289a356e46477bbb63263a4f17655128dff48f0d9c911",
+      "size_bytes": 1506
+    },
+    {
+      "case_id": "bio_sar_flat_phantom",
+      "path": "bio_sar_flat_phantom/runs/01a271d9-5c00-7f8b-a4b5-435167f051c4/solver_raw.log",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "65959efc4a42c14c17b06f878c51d470cbbc1879be9de52baa2b93d516e0f7ae",
+      "size_bytes": 196
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "01fca8c8ca57a3addf23bd10746d5043f18a004349af0d73fb64d5e47f5ab0b3",
+      "size_bytes": 5178
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "9c97a613788ccfe4da6bf9a9f936d58a0787021d68d2cd5e149783ccf5bc04fa",
+      "size_bytes": 2334
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "2930402f0ef56cc897370db4de59af468b5b0e5ebe83bb2c922c39bfd8a532ce",
+      "size_bytes": 558
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4fbc935fef002ed33ef149b6517da306667c3bb75b785b191ab001f361308899",
+      "size_bytes": 4469
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "60ad8dac44ca96e99a050f4b26b203a45d5b86d881a6a81d517d3bc93c32d485",
+      "size_bytes": 475
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "92b186ecc65d10e03b073771f095c4ffeccede998b28f4711e879166af447b7f",
+      "size_bytes": 210
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/emc_slotted_enclosure.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "b8953e6aa5f35149c9520f5d10be8f0a66c800e7dedf959fe55fad9b933da172",
+      "size_bytes": 313
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/expected/geometry_build.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "317cee5f970ed5c943f988bc8a56dc693c87581776103e20e276875f53688074",
+      "size_bytes": 9963
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/expected/mesh.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4c2586f923035cff50fd4d0ced4e9b2c14a24b4a59458864270e256fc6afe974",
+      "size_bytes": 14604
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/expected/mesh_preview.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f9d62887b3cee629f50512ee8c6a87e7bc21f49b240d1f40fd0a19a0ee739697",
+      "size_bytes": 122
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/expected/preview.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "c1129de39efeeaad81013034f293dafea75b73cc885f0eeffa02a1c6ce4df5ba",
+      "size_bytes": 19916
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/expected/validate.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "2ad423e0dba54104fda1edc289229514fc841e046ec8a114bc1b499388644a7f",
+      "size_bytes": 89
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/input_snapshot/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "01fca8c8ca57a3addf23bd10746d5043f18a004349af0d73fb64d5e47f5ab0b3",
+      "size_bytes": 5178
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/input_snapshot/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "9c97a613788ccfe4da6bf9a9f936d58a0787021d68d2cd5e149783ccf5bc04fa",
+      "size_bytes": 2334
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/input_snapshot/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "2930402f0ef56cc897370db4de59af468b5b0e5ebe83bb2c922c39bfd8a532ce",
+      "size_bytes": 558
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/input_snapshot/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4fbc935fef002ed33ef149b6517da306667c3bb75b785b191ab001f361308899",
+      "size_bytes": 4469
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/input_snapshot/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "60ad8dac44ca96e99a050f4b26b203a45d5b86d881a6a81d517d3bc93c32d485",
+      "size_bytes": 475
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/input_snapshot/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "92b186ecc65d10e03b073771f095c4ffeccede998b28f4711e879166af447b7f",
+      "size_bytes": 210
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/input_snapshot/emc_slotted_enclosure.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "b8953e6aa5f35149c9520f5d10be8f0a66c800e7dedf959fe55fad9b933da172",
+      "size_bytes": 313
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/metadata.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "1bfebdc037009897f5f37b2b7e60642f5f6fcecf5e4f922ad811a5ebe0d1225d",
+      "size_bytes": 413
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/outputs/emc.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0d2f36b60e491b4506909b1d3d1c251a783d5af2b5a4700043157604d82c36a3",
+      "size_bytes": 37915
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/outputs/field_slice.f32",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "686c8399e6a1caae27ecda3fbf6da460df758739124561177dbd16d2b795e761",
+      "size_bytes": 12288
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/outputs/field_slice.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "85469d506566707cc4571a92658a7bbdbe8220e19aa3c0490e1266e3c5011648",
+      "size_bytes": 365
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/outputs/sparam.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "6ba19cd027bde2da81eb80340fa0b378d6e531ef58e9902f17900411166e3c12",
+      "size_bytes": 104426
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/outputs/sparam.s1p",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "210a5b92773f3f575fe1a0c2cd6614f137e1e479361f62b9d864562a5f9a8e0e",
+      "size_bytes": 33221
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/progress.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "24aa8abd893a30e441fa8bbc1e7330434708120d12be25a922995d6804f76bd0",
+      "size_bytes": 5896
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/run_spec.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "cb4e475d87f9910c4dd0dcf0f844db48fc21525c0f8cb82a6f536e94ed4f0503",
+      "size_bytes": 1412
+    },
+    {
+      "case_id": "emc_slotted_enclosure",
+      "path": "emc_slotted_enclosure/runs/01a271d9-5c00-7592-b229-a7d312e41c68/solver_raw.log",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7e3db2dc8712e27aae234316d535c8eabd8ad86392f8c9bc60bd4194e59e9377",
+      "size_bytes": 197
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32001_schema_invalid.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5e62c41ea24ea5a50d1ed3e24ab85cbf33fc847ba3cb50eaafb8d87327fccf35",
+      "size_bytes": 801
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32002_param_syntax.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "cbe1ba137263cd126ba03b7d93be391264fc58746142105ad70beae93a5bcc9d",
+      "size_bytes": 897
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32003_param_cycle.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "fa1ded29dd153b6b24eb51e12a186268705af9a553a721059796baaa467e5022",
+      "size_bytes": 732
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32004_topo_ref_unresolved.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "3b0925ccab471ff7c267683ae01d40b192899c636ae81d22b6f438777dfb5cee",
+      "size_bytes": 920
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32005_unsupported_feature.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "dc8834366699050f82207492c2e14a470983f7e5ed8812a17f96ec646624cf35",
+      "size_bytes": 827
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32006_cad_build_failed.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "05d609fac1ffc43b204588d30319d2be3a5e9d8103321aa656652b71a312fa29",
+      "size_bytes": 740
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32007_mesh_failed.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "b822f4728596093f92a1d315f549881ed46b8dc30309d30da9232b36a50930c3",
+      "size_bytes": 862
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32008_oom_risk.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5ae770d5a8b4875a2ba13316dd8d8346a79a5d613598537616c3a4499edad1e0",
+      "size_bytes": 897
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32009_process_killed_oom.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "6130b5e6573cdaf22458bc577ba15b39ab4de7d27b3b84c93c82f839c80d297a",
+      "size_bytes": 886
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32010_process_crashed.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a3e36fcaf3aa054371532913534c78a9985fc8d9cd9705dcd1b3a980675bf311",
+      "size_bytes": 870
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32011_solver_not_found.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e5be065fab38f94ae623f5798c1f8ea7a2576ca4cb970b80c5cfdc1003c6dc74",
+      "size_bytes": 822
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32012_solver_diverged.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a7efbb701e19db46e4ec4da834e84f16779eea60c607f29227cb0b5ba2d69b08",
+      "size_bytes": 858
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32013_solver_cancelled.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "bddca8afccd317e984177a5ff16aae93cb6c6e6740f4b81d3d4feadc222bc143",
+      "size_bytes": 815
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32014_ssh_connection_failed.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "fb24bbbbbdb40de9b830cf5fb5e7675190c43d5ac5656a27ad6e419f68a0beba",
+      "size_bytes": 883
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32015_pkg_signature_invalid.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "45299ca6721b62fdfc5d0084a43fdda2977fb07babbd6d5114916b49ea8e2d1c",
+      "size_bytes": 503
+    },
+    {
+      "case_id": null,
+      "path": "error_cases/32016_write_conflict.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4b7686db907f3c0b9b9bd116e9034a05f2bc9bae5c350073bec4093129e26ac8",
+      "size_bytes": 4308
+    },
+    {
+      "case_id": null,
+      "path": "health.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f8dd358b00fcc9254c22c08afcf8a19fd267a492ba225ed0f10d3ed932291eeb",
+      "size_bytes": 204
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "193c18966db7ddf690e6131d6a53e7658d7a07706bf8962a3a9bf413189b8f68",
+      "size_bytes": 1440
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/01_Geometry/imports/microstrip_50ohm.kicad_pcb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5959751ed90b476a0901decf543506c512b476fcda7159dcd4026f1eb2ed7e1e",
+      "size_bytes": 432
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "878f29fcab28c614a9f1f25e28ef227276dc26e302baea29ef64c58bb32595a9",
+      "size_bytes": 2961
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/01_Geometry/stackup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "418839ce3b794a2fd1a212e26890745f13f20f556306a0114317995408f26f41",
+      "size_bytes": 871
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a289e673872b9e316018e71f6232704e774916fa6157384af9b6679e623ec7f7",
+      "size_bytes": 1105
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "90e8c0a1fbc16e24e0780037e0587447312b8e394ba73a9bbba3bdcce957f345",
+      "size_bytes": 4166
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "342d762182fbddd93239d153e1679330212bc482d7c771462abf723a6d39e2f3",
+      "size_bytes": 471
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "81f9bcf2c62b9912e85c40dd27325f48ce8f410174c964b30aac93e0de31f7b4",
+      "size_bytes": 197
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/expected/geometry_build.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "6dac4b95f5d3bb7c9f25fa14bb99ac638f7435a196b650bfbd354694caa93eab",
+      "size_bytes": 4629
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/expected/mesh.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "1f9338a68a6b3ae2a1d7d009ae9a7110d23d145df990dd4ffebd55c878dff22b",
+      "size_bytes": 5264
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/expected/mesh_preview.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "3f06209f9e761da034af575742635e50f2c5bb189075ac2b556d063dbd53df1b",
+      "size_bytes": 120
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/expected/preview.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "21d28e59d74f2b56dc5da449dd9591291d90e0bd83e8b19f0abde06ff50994b0",
+      "size_bytes": 6680
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/expected/validate.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e78e885f94f5b820532ebe77ff7e2953865d41d65b7913b9533010490a21d13d",
+      "size_bytes": 88
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/pcb_microstrip_50ohm.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "441ee4cbdffd0d266d5fa0c4947fe9e7dcbc330911460a4bdaa695f39ff4caa8",
+      "size_bytes": 313
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "193c18966db7ddf690e6131d6a53e7658d7a07706bf8962a3a9bf413189b8f68",
+      "size_bytes": 1440
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/01_Geometry/imports/microstrip_50ohm.kicad_pcb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5959751ed90b476a0901decf543506c512b476fcda7159dcd4026f1eb2ed7e1e",
+      "size_bytes": 432
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "878f29fcab28c614a9f1f25e28ef227276dc26e302baea29ef64c58bb32595a9",
+      "size_bytes": 2961
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/01_Geometry/stackup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "418839ce3b794a2fd1a212e26890745f13f20f556306a0114317995408f26f41",
+      "size_bytes": 871
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a289e673872b9e316018e71f6232704e774916fa6157384af9b6679e623ec7f7",
+      "size_bytes": 1105
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "90e8c0a1fbc16e24e0780037e0587447312b8e394ba73a9bbba3bdcce957f345",
+      "size_bytes": 4166
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "342d762182fbddd93239d153e1679330212bc482d7c771462abf723a6d39e2f3",
+      "size_bytes": 471
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "81f9bcf2c62b9912e85c40dd27325f48ce8f410174c964b30aac93e0de31f7b4",
+      "size_bytes": 197
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/input_snapshot/pcb_microstrip_50ohm.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "441ee4cbdffd0d266d5fa0c4947fe9e7dcbc330911460a4bdaa695f39ff4caa8",
+      "size_bytes": 313
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/metadata.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "18b656d407c16cb02a68524915e3281bfdc54b538ee27743cbdae7b0c35ee734",
+      "size_bytes": 411
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/outputs/field_slice.f32",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7e0d8688fb22966940af826504afae254fbadd88d06bf2956844df6ae38f3097",
+      "size_bytes": 12288
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/outputs/field_slice.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ee958b8b865e7eb85ef9e5ba55963a1d4a677a87dcb9dfd3a356f1b6bb897d23",
+      "size_bytes": 376
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/outputs/sparam.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "c6dc5375ef61c6beefb945eaccc3a7716d9cc843af7e46d07d7f44c31590159b",
+      "size_bytes": 69493
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/outputs/sparam.s2p",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "279afe248136af4c97f752c59bc0a4d0348368b290e76b8b47dbc559bed0ea6e",
+      "size_bytes": 28042
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/progress.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "602de6a86d9bb37e50ad1c254f6b2d8e06ce5758b02624655bf04532170d6d75",
+      "size_bytes": 5602
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/run_spec.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7e9f1d7be2af3d7141bf40b70e1b0acb6d43d66240f72f5308ed38baaf90b72c",
+      "size_bytes": 1313
+    },
+    {
+      "case_id": "pcb_microstrip_50ohm",
+      "path": "pcb_microstrip_50ohm/runs/01a271d9-5c00-7e6a-a78e-9bde6d5c9579/solver_raw.log",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "22ec9120ee8fc85a494b96525db60b6b7f20a92f6af829ae5985c08d3856d9d6",
+      "size_bytes": 196
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "26f1007b444a9b6d6db0430525de3cc396419cf102801a08998abacc3d288b07",
+      "size_bytes": 3917
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "133238f2e3277517a795196c04998e9c517f1177899722685e9de7faba21fdc0",
+      "size_bytes": 2385
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "98fb1bf75b0284f2be1defe10b1815f20d0655298e3c6c643a8b8480dae7e6de",
+      "size_bytes": 827
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e470626f87d7f3c9dc66164f848de7e0058fabc7969f27a6afe36a21545deb09",
+      "size_bytes": 3902
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7601a2731783ba46ad7ab18a9c2ff1788fcd75a949f366256251e5df3128533b",
+      "size_bytes": 472
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a855344c4296286644f4cc32322e4072b68d31eeec2c37ed9aa7eff2813bf52b",
+      "size_bytes": 196
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/expected/geometry_build.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "33a632e57f7cb143eccca87894eaec03c9025750770c7b17671302b98a2db870",
+      "size_bytes": 4921
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/expected/mesh.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0d70cb7583c1793a87db1c548e305d4a1665f6a52d97abdab9d18b6f3851dd95",
+      "size_bytes": 6444
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/expected/mesh_preview.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ad6d7e37f2fabe1b88571c91d0ca1517ad682838272e97c2ddd9751284a800c3",
+      "size_bytes": 121
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/expected/preview.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "8e5dd2641f3ef1c16aa4292ce66d232b5b9833c4675f98cad7b3fb87dab8eb52",
+      "size_bytes": 8096
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/expected/validate.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "385db254a2114c7a796be94f354285e5a2e7028e380a9c3de643db1fc3de5aaa",
+      "size_bytes": 89
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/rf3d_patch_2g4.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0e5d31d03006b5911d27e8217610ab387dce481c134d9c4898ec138a8d26a92b",
+      "size_bytes": 304
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/input_snapshot/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "26f1007b444a9b6d6db0430525de3cc396419cf102801a08998abacc3d288b07",
+      "size_bytes": 3917
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/input_snapshot/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "133238f2e3277517a795196c04998e9c517f1177899722685e9de7faba21fdc0",
+      "size_bytes": 2385
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/input_snapshot/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "98fb1bf75b0284f2be1defe10b1815f20d0655298e3c6c643a8b8480dae7e6de",
+      "size_bytes": 827
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/input_snapshot/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e470626f87d7f3c9dc66164f848de7e0058fabc7969f27a6afe36a21545deb09",
+      "size_bytes": 3902
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/input_snapshot/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7601a2731783ba46ad7ab18a9c2ff1788fcd75a949f366256251e5df3128533b",
+      "size_bytes": 472
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/input_snapshot/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a855344c4296286644f4cc32322e4072b68d31eeec2c37ed9aa7eff2813bf52b",
+      "size_bytes": 196
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/input_snapshot/rf3d_patch_2g4.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0e5d31d03006b5911d27e8217610ab387dce481c134d9c4898ec138a8d26a92b",
+      "size_bytes": 304
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/metadata.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "8e0631548dfab46fc3766d9a7ac4d1b97e0536ae23647515eb52976b0a123d1c",
+      "size_bytes": 412
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/outputs/field_slice.f32",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5a8fc3e353cde54e6eb7ea3df28e6dd93cce30707a3b04b241e321fcc12b845e",
+      "size_bytes": 12288
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/outputs/field_slice.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a05e99c8cadca273e41c752a7319db267d9b51061812cf644ad8945b1dffb54b",
+      "size_bytes": 375
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/outputs/radiation.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e16bad38dd2dac6453c5022afe7735b6342e1351febec28f750cfde5243cbd69",
+      "size_bytes": 41548
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/outputs/sparam.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "d14769e1032cce72a03cd2cf7bd4571c708067cce30d83fbd374143d8ae35704",
+      "size_bytes": 47098
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/outputs/sparam.s1p",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "44cf3e97ca757c131f4f285ac30ecd67e7a98dc0977293274843f20ff7933c70",
+      "size_bytes": 15393
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/progress.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "b5d09917fbcb0c030b4b791843363376e51f8089236941c9f5b9b0f0232df59d",
+      "size_bytes": 5904
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/run_spec.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0232d0fdc17bb4c95daee8265700631c73883d6b1f26795d4c8d81dbe577c014",
+      "size_bytes": 1421
+    },
+    {
+      "case_id": "rf3d_patch_2g4",
+      "path": "rf3d_patch_2g4/runs/01a271d9-5c00-7c5c-990a-2d54c9561cd6/solver_raw.log",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "c9d93e7cd3ba2340d7d9f62d5fb448eecf45aade369c6e1ed82f08fbbaf21987",
+      "size_bytes": 190
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "86fc2d3d4c4b70f87f8b8a16273ac03729c3aaff5897cf18c3991cb05ba8ddf2",
+      "size_bytes": 531
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "66c0bce72b2fc9936498f419a9ea492330e089546761fd3f52b4ea4b775d324b",
+      "size_bytes": 2042
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5a0898e04293e8cc41f62439444a9a332a185e3fc800fcde09216eedc10f5d16",
+      "size_bytes": 815
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f2a571a3c392cc2e61be3c86ac405f919d0d1b8f4c2390bb570dc92072748d15",
+      "size_bytes": 3815
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ca330f70caa0a97c2482e218a1e3a41c44a407c935537cd80346cf807f458ed8",
+      "size_bytes": 435
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "81f9bcf2c62b9912e85c40dd27325f48ce8f410174c964b30aac93e0de31f7b4",
+      "size_bytes": 197
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/expected/geometry_build.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "3c783b3e8867ef856201182bbbc4c340865e44df966080e36f6e0c6d73c20e26",
+      "size_bytes": 2106
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/expected/mesh.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ce0d443f1e209c3b50f1048e4bad1597852b44079e4e4cd21f81ee644733001f",
+      "size_bytes": 2088
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/expected/mesh_preview.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "1476ac01474fdf671489ffd3579fe5315fb10bd83c53938606489d8fb9f6ebb8",
+      "size_bytes": 119
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/expected/preview.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0d520e64c4de5b0ee771f35b6f5cb9b9ffb4a46ea71f884985f7405e9d220533",
+      "size_bytes": 2644
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/expected/validate.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "9657c03fdea57736f79cbce742594644963e0d1fe4e3717b86c619d1295003bf",
+      "size_bytes": 88
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/rf3d_wr90_waveguide.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5e1cdc6998e7747d2c6f6cef89c81dd577553b90bce0de2390725642ad678dce",
+      "size_bytes": 308
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/input_snapshot/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "86fc2d3d4c4b70f87f8b8a16273ac03729c3aaff5897cf18c3991cb05ba8ddf2",
+      "size_bytes": 531
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/input_snapshot/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "66c0bce72b2fc9936498f419a9ea492330e089546761fd3f52b4ea4b775d324b",
+      "size_bytes": 2042
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/input_snapshot/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5a0898e04293e8cc41f62439444a9a332a185e3fc800fcde09216eedc10f5d16",
+      "size_bytes": 815
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/input_snapshot/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f2a571a3c392cc2e61be3c86ac405f919d0d1b8f4c2390bb570dc92072748d15",
+      "size_bytes": 3815
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/input_snapshot/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ca330f70caa0a97c2482e218a1e3a41c44a407c935537cd80346cf807f458ed8",
+      "size_bytes": 435
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/input_snapshot/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "81f9bcf2c62b9912e85c40dd27325f48ce8f410174c964b30aac93e0de31f7b4",
+      "size_bytes": 197
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/input_snapshot/rf3d_wr90_waveguide.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "5e1cdc6998e7747d2c6f6cef89c81dd577553b90bce0de2390725642ad678dce",
+      "size_bytes": 308
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/metadata.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "b42eb30c85c4627196b84df7da63b09eb8c45d73e6093ca35a869a7c798b023f",
+      "size_bytes": 409
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/outputs/field_slice.f32",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "c05bbaf56461ad1346df554370e0d439a0f5adcd92d9b1293444d430d39670ba",
+      "size_bytes": 12288
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/outputs/field_slice.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0e5613e2879d7bcfd1ecb37e5d6a12f649c3f557e999fa7fc37177456c287c1e",
+      "size_bytes": 360
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/outputs/sparam.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ad0839df8aedd10b1092fd0c93dcb941418ac9dd57bf25b6bdceac062e97a8bf",
+      "size_bytes": 12054
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/outputs/sparam.s2p",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "1f8c08b9588441c4207a5bd19097fc85173ba2c51841e0554aa30a2899ba5732",
+      "size_bytes": 4923
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/progress.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "06e504c05001ab57a14cf547e8b2412e5d12bce5a9a4754bc6a96ae9db2c0ba2",
+      "size_bytes": 5598
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/run_spec.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "98a2a9a2cd0dce8fe480311317b196d9d6287b1fec8b70f4bc85eb0acbc54899",
+      "size_bytes": 1273
+    },
+    {
+      "case_id": "rf3d_wr90_waveguide",
+      "path": "rf3d_wr90_waveguide/runs/01a271d9-5c00-775a-a537-e5ffba214513/solver_raw.log",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "d15d6fd69652be7c40d490c1ed62418064ae2cb406fac3e331a1311642678d99",
+      "size_bytes": 194
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/bio_sar_flat_phantom.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "79cce23e7515470b6b8d8e4b072e7cb3db72a1d6f60a74987cacada933a75c9a",
+      "size_bytes": 47082
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/emc_slotted_enclosure.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "0f6e2a1bdd582ae771141b61855e8781fb79f2e35629dd474bb0a3076a868ce0",
+      "size_bytes": 114603
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/errors.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4b5452e17afe06aa0530022ce28a4e308a972061cdbc0ab2537ef02e58cbb9a0",
+      "size_bytes": 12211
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/global.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7621db45adadceb6a0e447573647d069d9d215aa018da913e0dad09a0e6c5cbb",
+      "size_bytes": 7150
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/pcb_microstrip_50ohm.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "966468ac07d47124e31ebef51d550ac52cfc3bd4ffb97840264be2c7fd9b0b8e",
+      "size_bytes": 71164
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/protocol_errors.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e27d3eb5d3169543b965e869cefb03962e5c75bdade83148ba66508af42b065c",
+      "size_bytes": 2944
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/rf3d_patch_2g4.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4eb9b30f71e109730fa32c2fd1c22b3c93c79f90f78af9ad421b392f0c68bc5f",
+      "size_bytes": 79869
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/rf3d_wr90_waveguide.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ff01b73bfd439a8605e21604786977ab2877e8c151f0e98951ad14f4eb65351d",
+      "size_bytes": 32266
+    },
+    {
+      "case_id": null,
+      "path": "rpc_transcript/wire_dipole_halfwave.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "65cd7c2c0efa0da5f9b688a7bc81340ae38df0142234370395ea107d291061f1",
+      "size_bytes": 51356
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "d04ea5e25006399b96a4b191c199f381c7fa362e91314f4e3b119e35df894156",
+      "size_bytes": 558
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4a708dae457ca329c4bf6f70414a8b101f11262e12195f647f7c1c9da27ac141",
+      "size_bytes": 1723
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "cb54b2ae799b00e1941a0720b702425a807f9f64a970e4ebf703ca2d2b654f2a",
+      "size_bytes": 301
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "66f3e6e6aad19216576ca8b7f3100b1575f9becc77f49d136be70a20d4af2020",
+      "size_bytes": 975
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "3b94f90c022630676fbb149c0b84280f6506daf89a0db2b5e10808f9a36b9714",
+      "size_bytes": 382
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a855344c4296286644f4cc32322e4072b68d31eeec2c37ed9aa7eff2813bf52b",
+      "size_bytes": 196
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/expected/geometry_build.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "b6e968b4f2a21a85774118cbd62fc67a62e215bcb9c87b82d77d242ae93239f0",
+      "size_bytes": 1152
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/expected/mesh.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7dde08e1ef0a93d2aedd171d97c05c1e0d743eb3bf16febfd057c9603b0f66e3",
+      "size_bytes": 2068
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/expected/mesh_preview.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f4273b86b9b61ecef7b7554b202ae1d95706ead82823c31aac39a5e051fd6f54",
+      "size_bytes": 115
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/expected/preview.glb",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "ea88410505523a1ff17afedb4075efed7e0e04b721d051097b3715c64e626025",
+      "size_bytes": 2624
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/expected/validate.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "b0ede297484aaa9a8719ad0dae189b3602020c47abee7dbff80fec66d1a333ed",
+      "size_bytes": 87
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/input_snapshot/01_Geometry/geometry.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "d04ea5e25006399b96a4b191c199f381c7fa362e91314f4e3b119e35df894156",
+      "size_bytes": 558
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/input_snapshot/01_Geometry/parameters.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "4a708dae457ca329c4bf6f70414a8b101f11262e12195f647f7c1c9da27ac141",
+      "size_bytes": 1723
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/input_snapshot/02_Materials/materials.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "cb54b2ae799b00e1941a0720b702425a807f9f64a970e4ebf703ca2d2b654f2a",
+      "size_bytes": 301
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/input_snapshot/03_Boundaries_Ports/setup.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "66f3e6e6aad19216576ca8b7f3100b1575f9becc77f49d136be70a20d4af2020",
+      "size_bytes": 975
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/input_snapshot/04_Mesh_Solver/solver.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "3b94f90c022630676fbb149c0b84280f6506daf89a0db2b5e10808f9a36b9714",
+      "size_bytes": 382
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/input_snapshot/05_PostProcessing/post.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a855344c4296286644f4cc32322e4072b68d31eeec2c37ed9aa7eff2813bf52b",
+      "size_bytes": 196
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/input_snapshot/wire_dipole_halfwave.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "732d405597f702840076af3976c13b2e10cb634b5e36a2f26ab672f31e0b4931",
+      "size_bytes": 308
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/metadata.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "7ebf095a5ffcae8596ed47aac5b0c844ab854e14a2000992ce311a17f1781cba",
+      "size_bytes": 406
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/outputs/field_slice.f32",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "8f10fef06ea136408700640a0258bf8fc378f59fd7c4e35967145f9f5c4f0159",
+      "size_bytes": 12288
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/outputs/field_slice.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "2764c4ec7fea724a0b4e64023ebdcbfc7c8110726777dca2e81c5dbce24475e2",
+      "size_bytes": 365
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/outputs/radiation.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "a796ceb555bb2771804dc33193eafe7b19f6c30b933abc3b067d64eea4d2ba6c",
+      "size_bytes": 47030
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/outputs/sparam.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "e3943838af3d8eb221963db798873fa54bff913e34294ce89eb564921cecebd8",
+      "size_bytes": 2528
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/outputs/sparam.s1p",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f8a9bd69eb21a698c1cf2073ca465e34873881b9357256bbddd0f2b33e0f314a",
+      "size_bytes": 843
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/progress.jsonl",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "13f3ebb1a2e5967a1262a405fd65a8b6387260e6d0e32901d665702f4aca67e0",
+      "size_bytes": 5853
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/run_spec.json",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "50adadc79bdc7c489f4671d4a127ada97b9ab5b75215f6ba7658845f686ff140",
+      "size_bytes": 1321
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/runs/01a271d9-5c00-7d73-8bba-19b0203b46e7/solver_raw.log",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "f4b4736abfa89827ed0650e6a9a1c89eadd37edc7f27fd0e60d91d38f68870cd",
+      "size_bytes": 194
+    },
+    {
+      "case_id": "wire_dipole_halfwave",
+      "path": "wire_dipole_halfwave/wire_dipole_halfwave.emengine",
+      "provenance": "synthetic",
+      "schema_version": "1.0.1",
+      "sha256": "732d405597f702840076af3976c13b2e10cb634b5e36a2f26ab672f31e0b4931",
+      "size_bytes": 308
+    }
+  ],
+  "generator": "tools/fixtures/generate_contract.py",
+  "provenance": "synthetic",
+  "schema_version": "1.0.1",
+  "tier": "contract"
+}

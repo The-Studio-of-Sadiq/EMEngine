@@ -1,0 +1,388 @@
+{
+  "case_id": "rf3d_wr90_waveguide",
+  "command_lines": [
+    "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_wr90_waveguide_emerge.py --deck <repo>/benchmarks/decks/02_wr90.json --mesh-level finer_1 --workdir <external>/finer_1 --out <external>/raw_result.json",
+    "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_wr90_waveguide_emerge.py --deck <repo>/benchmarks/decks/02_wr90.json --mesh-level finer_2 --workdir <external>/finer_2 --out <external>/raw_result.json"
+  ],
+  "convergence": {
+    "checks": [
+      {
+        "basis": "derived: half of tolerance",
+        "change": 5.350902e-06,
+        "finer_1": 6557184713.02223,
+        "finer_2": 6557149626.359809,
+        "max_change": 0.0025,
+        "passed": true,
+        "quantity_id": "te10_cutoff_hz",
+        "status": "evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "derived: half of tolerance",
+        "change": 5.81947e-06,
+        "finer_1": -7.325266e-06,
+        "finer_2": -1.505796e-06,
+        "max_change": 0.05,
+        "passed": true,
+        "quantity_id": "s21_min_db",
+        "status": "evaluated",
+        "unit": "dB"
+      }
+    ],
+    "levels": [
+      "finer_1",
+      "finer_2"
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "date": "2026-12-14",
+  "deck_file": "benchmarks/decks/02_wr90.json",
+  "deck_hash": "94f04718adae903c865af676bf97af6655af46db6a184837973d621d1594f860",
+  "deck_run_id": "emerge_wr90",
+  "details": {
+    "fallbacks": [
+      {
+        "deck_port_fields_not_used": [
+          {
+            "name": "waveport_1",
+            "phase_deg": 0.0,
+            "voltage_v": 1.0,
+            "z0_target_ohm": 50.0
+          },
+          {
+            "name": "waveport_2",
+            "phase_deg": 0.0,
+            "voltage_v": 1.0,
+            "z0_target_ohm": 50.0
+          }
+        ],
+        "name": "port_power_w",
+        "reason": "Deck waveports provide voltage_v and nominal z0_target_ohm rather than modal power; EMerge RectangularWaveguide uses power = 1.0 W modal normalization.",
+        "value": 1.0
+      },
+      {
+        "name": "port_polarization_axis",
+        "reason": "Deck waveports do not declare a TE10 E-field polarity vector; both ports are aligned along the positive shorter transverse axis of port 1 bbox_si for consistent S21 phase.",
+        "value": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "field_slice_grid",
+        "reason": "Deck probes is empty; |E| slice is sampled on y = center_y over [-a/2, a/2] x [0, L] on a 64 x 48 grid at the sweep point nearest the band centre with port 1 excited.",
+        "value": {
+          "excited_port": 1,
+          "nx": 64,
+          "ny": 48,
+          "plane": "y=center_y"
+        }
+      }
+    ],
+    "ports": [
+      {
+        "kind": "waveport",
+        "mode": "TE10",
+        "name": "waveport_1",
+        "z0_target_ohm": 50.0
+      },
+      {
+        "kind": "waveport",
+        "mode": "TE10",
+        "name": "waveport_2",
+        "z0_target_ohm": 50.0
+      }
+    ],
+    "s_parameter_reference": {
+      "normalisation": "TE10 modal wave impedance Z_TE10(f) of each waveport (frequency dependent)",
+      "z0_modal_first_sweep_point_ohm": 627.397937886231,
+      "z0_ohm_in_payload_and_touchstone": [
+        50.0,
+        50.0
+      ],
+      "z0_ohm_is_the_normalisation": false
+    },
+    "sweep_hz": {
+      "adaptive_sweep": false,
+      "f_points": 43,
+      "f_start_hz": 8200000000.0,
+      "f_stop_hz": 12400000000.0
+    }
+  },
+  "dropped_raw": [],
+  "generator": "tools/reference/generate.py",
+  "host": {
+    "logical_cpus": 8,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "ram_gb": 15.8
+  },
+  "measured_quantities": {
+    "s21_min_db": -1.505796e-06,
+    "te10_cutoff_hz": 6557149626.359809
+  },
+  "mesh_level": "finer_2",
+  "mesh_levels": {
+    "finer_1": {
+      "command_line": "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_wr90_waveguide_emerge.py --deck <repo>/benchmarks/decks/02_wr90.json --mesh-level finer_1 --workdir <external>/finer_1 --out <external>/raw_result.json",
+      "cross_checks": {
+        "max_abs_power_balance_error": 1.68664e-06,
+        "max_abs_s11": 7.965346e-06,
+        "max_abs_s21_minus_s12": 1.9e-11,
+        "max_abs_s22": 7.941429e-06
+      },
+      "exit_code": 0,
+      "linear_solvers_logged": [
+        "SPARTA Solver (CPU, 0.3.9)"
+      ],
+      "measured_quantities": {
+        "s21_min_db": -7.325266e-06,
+        "te10_cutoff_hz": 6557184713.02223
+      },
+      "mesh": {
+        "degrees_of_freedom": 95834,
+        "edges": 18694,
+        "element_size_target_m": 0.001611787409,
+        "nodes": 3176,
+        "surface_tris": 3630,
+        "tets": 13704,
+        "tris": 29223
+      },
+      "mesh_settings": {
+        "amr_max_passes": 0,
+        "element_order": 2,
+        "elements_per_wavelength": 15.0,
+        "max_element_size_m": 0.00267
+      },
+      "mesh_settings_hash": "6738d0dd309d8ccd3371b2c4e79875fc9e0d3fb3efa7968aa72634e22622081d",
+      "peak_commit_mb": 2565.65234375,
+      "peak_rss_mb": 1761.74609375,
+      "port_modes_reported": {
+        "beta_first_point_rad_m": 103.195437779967,
+        "first_sweep_point_hz": 8200000000.0,
+        "mode_type": "TE10",
+        "port_1_dims_m": [
+          0.02286,
+          0.01016
+        ],
+        "port_2_dims_m": [
+          0.02286,
+          0.01016
+        ],
+        "z0_modal_first_point_ohm": 627.397937886231
+      },
+      "raw_files": [
+        "raw/finer_1/solver.log",
+        "raw/finer_1/raw_result.json",
+        "raw/finer_1/mesh.msh"
+      ],
+      "wall_time_s": 29.730018700007
+    },
+    "finer_2": {
+      "command_line": "<repo>/runtimes/emerge/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_wr90_waveguide_emerge.py --deck <repo>/benchmarks/decks/02_wr90.json --mesh-level finer_2 --workdir <external>/finer_2 --out <external>/raw_result.json",
+      "cross_checks": {
+        "max_abs_power_balance_error": 3.46721e-07,
+        "max_abs_s11": 1.106269e-06,
+        "max_abs_s21_minus_s12": 1e-12,
+        "max_abs_s22": 1.108211e-06
+      },
+      "exit_code": 0,
+      "linear_solvers_logged": [
+        "SPARTA Solver (CPU, 0.3.9)"
+      ],
+      "measured_quantities": {
+        "s21_min_db": -1.505796e-06,
+        "te10_cutoff_hz": 6557149626.359809
+      },
+      "mesh": {
+        "degrees_of_freedom": 298676,
+        "edges": 57142,
+        "element_size_target_m": 0.001074524939,
+        "nodes": 9108,
+        "surface_tris": 7748,
+        "tets": 44161,
+        "tris": 92196
+      },
+      "mesh_settings": {
+        "amr_max_passes": 0,
+        "element_order": 2,
+        "elements_per_wavelength": 22.5,
+        "max_element_size_m": 0.00178
+      },
+      "mesh_settings_hash": "5b37baf355638917cc6e6048cbe6f722c0e6f2fdefd9472d3350aa6fa1b98608",
+      "peak_commit_mb": 8387.55078125,
+      "peak_rss_mb": 5209.23828125,
+      "port_modes_reported": {
+        "beta_first_point_rad_m": 103.195437779967,
+        "first_sweep_point_hz": 8200000000.0,
+        "mode_type": "TE10",
+        "port_1_dims_m": [
+          0.02286,
+          0.01016
+        ],
+        "port_2_dims_m": [
+          0.02286,
+          0.01016
+        ],
+        "z0_modal_first_point_ohm": 627.397937886231
+      },
+      "raw_files": [
+        "raw/finer_2/solver.log",
+        "raw/finer_2/raw_result.json",
+        "raw/finer_2/mesh.msh"
+      ],
+      "wall_time_s": 339.144099599973
+    }
+  },
+  "mesh_levels_not_completed": {},
+  "mesh_settings": {
+    "amr_max_passes": 0,
+    "element_order": 2,
+    "elements_per_wavelength": 22.5,
+    "max_element_size_m": 0.00178
+  },
+  "notes": [
+    "S-parameters are referred to the frequency-dependent TE10 modal wave impedance Z_TE10(f) of EMerge's RectangularWaveguide port; SparamPayload.z0_ohm and Touchstone R carry the deck's nominal z0_target_ohm = 50.0 ohm.",
+    "TE10 waveport excitation uses EMerge's default modal power normalization (power = 1.0 W) because the deck port fields voltage_v = 1.0 and z0_target_ohm = 50.0 are nominal only; both ports are aligned along the positive shorter transverse axis of port 1 bbox_si for consistent S21 phase.",
+    "te10_cutoff_hz is computed from the canonical stored SparamPayload by unwrapping arg(S21), fixing the 8.2 GHz branch so beta(8.2e9)*L lies in (pi, 2*pi), evaluating fc(f) = sqrt(f^2 - (beta*c0/(2*pi))^2), and taking the median across all 43 frequencies.",
+    "The 2D |E| field slice (nx=64 along x, ny=48 along z, y=0) is a fallback grid not specified by the deck, sampled at the sweep frequency nearest the band centre with port 1 excited. Values are peak |E| in V/m for 1 W of incident TE10 power; row-major with x fastest.",
+    "EMerge's RectangularWaveguide port is an analytic TE10 mode port: its propagation constant is the closed-form value for the face size measured on the geometry, with c0 = 299792458 m/s. te10_cutoff_hz is not read from the port; it comes from arg(S21) of the FEM solution.",
+    "mesh.glb is the boundary triangulation of the solved tetrahedral mesh; _FACE_ID uses the contract fixture's box-side numbering (-x 0, +x 1, -y 2, +y 3, -z 4, +z 5); the role of each side is in the node extras.",
+    "solver.log is the solver script's console output as written (it contains ANSI colour codes)."
+  ],
+  "outputs": {
+    "field_slice": "outputs/field_slice.json",
+    "field_slice_f32": "outputs/field_slice.f32",
+    "mesh": "mesh.glb",
+    "sparam": "outputs/sparam.json",
+    "touchstone": "outputs/sparam.s2p"
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "bound": 0.005,
+      "id": "pass_te10_cutoff",
+      "measured": 6557149626.359809,
+      "missing": [],
+      "operator": "<=",
+      "passed": true,
+      "quantity_id": "te10_cutoff_hz",
+      "quantity_mesh_levels": {
+        "te10_cutoff_hz": "finer_2"
+      },
+      "reference_id": "ref_fc10",
+      "reference_value": 6557140376.202975,
+      "rule": "|te10_cutoff_hz - ref_fc10| / ref_fc10 <= 0.005",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": 0.005,
+      "tolerance_unit": "relative",
+      "value": 1.4107e-06
+    },
+    {
+      "blocking": true,
+      "bound": -0.1,
+      "id": "pass_s21_min",
+      "measured": -1.505796e-06,
+      "missing": [],
+      "operator": ">",
+      "passed": true,
+      "quantity_id": "s21_min_db",
+      "quantity_mesh_levels": {
+        "s21_min_db": "finer_2"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "s21_min_db > -0.1",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": -0.1,
+      "tolerance_unit": "dB",
+      "value": -1.505796e-06
+    }
+  ],
+  "peak_rss_completed_levels_mb": 5209.23828125,
+  "peak_rss_mb": 5209.23828125,
+  "platform": "Windows-11-10.0.26300-SP0 (AMD64)",
+  "provenance": "reference",
+  "record_format": "emengine.reference_run/1",
+  "references": [
+    {
+      "formula": "fc10 = c0 / (2 * a)",
+      "id": "ref_fc10",
+      "inputs": {
+        "a_m": 0.02286,
+        "c0_m_s": 299792458.0
+      },
+      "kind": "analytical",
+      "note": "Frozen benchmark text quotes 6.557 GHz; exact value for a = 0.02286 m is 6557140376.203 Hz. Next modes: fc20 = 13.114281 GHz, fc01 = 14.753566 GHz.",
+      "quantity_id": "te10_cutoff_hz",
+      "source": "Analytical rectangular waveguide TE10 mode cutoff frequency (vacuum fill)",
+      "unit": "Hz",
+      "value": 6557140376.202975,
+      "verification_status": "computed"
+    }
+  ],
+  "reported_level_is_deck_reported_level": true,
+  "runtime": {
+    "distribution_record_files": {
+      "emerge": "<repo>/runtimes/emerge/venv/Lib/site-packages/emerge-3.0.10.dist-info/RECORD",
+      "gmsh": "<repo>/runtimes/emerge/venv/Lib/site-packages/gmsh-4.15.2.dist-info/RECORD",
+      "sparta_solver": "<repo>/runtimes/emerge/venv/Lib/site-packages/sparta_solver-0.3.9.dist-info/RECORD"
+    },
+    "distribution_record_sha256": {
+      "emerge": "41bf740ecb0aac13ed3c6a28836db25680027ae6140742720f2ac16c50c935ac",
+      "gmsh": "55a5dea422acbf6c87e2f71ee8f3f3163ae5e9b055225694d3f7fee1b57156a2",
+      "sparta_solver": "92a5ee3ab157b17ee04043fe0232e506f2f1636882effefcca535728487a92cc"
+    },
+    "distribution_record_sha256_matches_pinned": true,
+    "distribution_record_sha256_pinned": {
+      "emerge": "41bf740ecb0aac13ed3c6a28836db25680027ae6140742720f2ac16c50c935ac",
+      "gmsh": "55a5dea422acbf6c87e2f71ee8f3f3163ae5e9b055225694d3f7fee1b57156a2",
+      "sparta_solver": "92a5ee3ab157b17ee04043fe0232e506f2f1636882effefcca535728487a92cc"
+    },
+    "emerge_dist_record_sha256": "41bf740ecb0aac13ed3c6a28836db25680027ae6140742720f2ac16c50c935ac",
+    "emerge_version": "3.0.10",
+    "gmsh_version": "4.15.2",
+    "install": "PyPI wheels in the isolated venv runtimes/emerge/venv (Python 3.12)",
+    "interpreter": "<repo>/runtimes/emerge/venv/Scripts/python.exe",
+    "interpreter_sha256": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14",
+    "packages": {
+      "emerge": "3.0.10",
+      "gmsh": "4.15.2",
+      "mkl": "2026.2.2",
+      "numba": null,
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "sparta-solver": "0.3.9"
+    },
+    "packages_match_pinned": true,
+    "packages_pinned": {
+      "emerge": "3.0.10",
+      "gmsh": "4.15.2",
+      "sparta-solver": "0.3.9"
+    },
+    "solver_script": "<repo>/tools/reference/solver_scripts/rf3d_wr90_waveguide_emerge.py",
+    "solver_script_sha256": "ee90578e4462390ade836bb8c2c76dff0f04148276f90bfa1a129f651095cdad"
+  },
+  "schema_version": "1.0.1",
+  "solver": "emerge",
+  "solver_version": "EMerge 3.0.10 (gmsh 4.15.2, sparta-solver 0.3.9)",
+  "solver_version_source": "emerge.__version__, gmsh.__version__ and the installed sparta-solver distribution metadata, read by the solver script at run time; EMerge also prints 'EMerge v<version>' and the linear solver name in raw/<level>/solver.log",
+  "started": "2026-12-14T10:16:04Z",
+  "status": "completed",
+  "timestamp": "2026-12-14T10:22:14Z",
+  "verdict": {
+    "blocking_criteria_passed": true,
+    "convergence_failed": [],
+    "convergence_not_evaluated": [],
+    "convergence_passed": true,
+    "criteria_evaluated_below_reported_level": [],
+    "criteria_failed": [],
+    "criteria_not_evaluated": []
+  },
+  "wall_time_completed_levels_s": 368.87411829998,
+  "wall_time_s": 368.87411829998
+}

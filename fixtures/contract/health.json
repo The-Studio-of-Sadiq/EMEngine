@@ -1,0 +1,12 @@
+{
+  "python_version": "3.12.10",
+  "runtimes": {
+    "build123d": true,
+    "emerge": true,
+    "gmsh": true,
+    "kernel": true,
+    "nec2c": true,
+    "openems": true
+  },
+  "schema_version": "1.0.1"
+}

@@ -1,0 +1,438 @@
+EMEngine — Master Architecture & Implementation Plan (v1.0, Goldfish-Verified)
+Status: EGM Phase 3 Verified — Implementation Ready (Stage 1 Frozen Contract)
+License: AGPL-3.0 (Workbench, Python RPC Kernel, CLI, MCP Server) over Code - OSS (MIT base); MIT-licensed standalone solver runner shims for strict process-level license isolation
+Architectural Lineage: Modeled on SAEngine (Native Code - OSS fork, native workbench contributions, Pydantic-first JSON schemas, pygls JSON-RPC, isolated solver subprocesses, signed Git-backed package index)
+1. Problem Statement & Core Product Thesis
+Commercial 3D full-wave electromagnetic (EM) suites (Ansys HFSS, CST Studio Suite, Altair FEKO) cost tens of thousands of dollars per seat, lock designs into opaque binary formats, and resist version control and AI automation. Open-source solvers (openEMS, EMerge, AWS Palace, NEC-2) deliver validated physics but trap engineers in brittle 100–300 line scripts, manual rectilinear meshing, fragmented post-processors, and painful Linux/WSL/Docker installations on Windows.
+
+EMEngine eliminates coding friction while preserving full procedural and AI-agent programmability:
+
+GUI-First Authoring: Engineers design 3D antennas, waveguides, filters, multilayer PCBs/RFICs, Bio-SAR phantoms, and EMC enclosures entirely through native workbench editors and a 3D viewport without writing code.
+Advanced Mode & AI-Friendliness: Every GUI action mutates human-readable, Pydantic-validated JSON files in fixed SI units (inspectable via "Reopen Editor With..."), paired with an integrated terminal (emengine headless CLI) and a local MCP server (emengine-mcp) for external AI agents with zero baked-in LLM API lock-in.
+Zero-Docker, Zero-WSL Native Performance: Ships relocatable native runtimes for 3D FEM (EMerge + SPARTA), 3D FDTD (openEMS + CSXCAD), and Wire MoM (nec2c) on Windows (x86-64), Linux (x86-64/ARM64), and macOS, plus optional native-Linux/macOS or SSH-remote AWS Palace for cluster-scale FEM.
+4-Stage Delivery Model:
+Stage 1 (Current — Frozen): Lock all architecture, schemas, RPC methods, binary wire formats, and subprocess protocols upfront.
+Stage 2 (UI/UX Placeholder): Build the entire Code - OSS desktop shell and all native panels against a single TypeScript DI interface (IEMEngineClient) backed by MockEMEngineClient and golden fixture files.
+Stage 3 (All-at-Once Wire-Up): Implement all Python kernel modules, standalone solver shims, CLI, MCP, and package client in parallel against the frozen contracts and swap DI registration to RpcEMEngineClient without mid-build testing.
+Stage 4 (Incremental Test & Fix): Verify and fix every feature incrementally against an automated 6-benchmark physics parity matrix.
+2. Alternatives Considered & Rejected
+Decision Area | Rejected Alternative | Rationale for Rejection
+IDE Shell | VS Code Webview Extension | Webviews suffer iframe serialization overhead, sluggish 3D WebGL viewport sync, and secondary-citizen UX. Native Code - OSS workbench contributions (proven by SAEngine) give first-class editors, menus, and Start Page control.
+Runtime Packaging | Docker / WSL2 Mandatory Container | Docker is frequently unsupported or buggy on Windows laptops, and WSL adds heavy path-translation and UX friction.
+Windows Local FEM | Custom Windows MSVC/MinGW build of AWS Palace | Maintaining MFEM + libCEED + MPI on Windows is a high-cost C++ maintenance trap. EMerge + SPARTA ships native Windows PyPI wheels with conformal 3D FEM, AMR, waveports, and multi-core/GPU direct solving out of the box.
+Windows Local FEM | Elmer FEM as primary RF FEM | Weaker out-of-the-box RF waveport and S-parameter ergonomics compared to EMerge (and Palace on Linux/SSH).
+Multi-Domain UI | Separate Editors for RF, PCB, SAR, EMC | Would quadruple UI/schema complexity and break Stage 3 all-at-once integration. All 4 domains share 5 core JSON modules plus additive domain presets.
+v1.0 Collaboration | Live CRDT Collab in v1.0 | Deferred to post-v1.0 to keep Stage 3 focused. Targeted for remote contributors outside the local network; v1.0 enforces UUIDv7 IDs and deterministic JSON serialization so remote Yjs WebSocket/WebRTC sync attaches later with zero schema migration.
+Custom Solver | Writing a custom Maxwell solver | Multi-year numerical physics distraction; wrapping validated engines behind a frozen adapter contract delivers immediate engineering credibility.
+3. Three-Process Isolated Architecture & License Hygiene
+EMEngine enforces strict process-level fault and license isolation across three OS processes:
+Process 1 — Native Code - OSS Workbench
+Stack & License: TypeScript / Electron / Three.js WebGL, AGPL-3.0 over MIT base.
+Responsibilities: Native workbench contributions (src/vs/workbench/contrib/emengine/): Start Page, New Project Wizard (4 domain templates), Native 3D CAD/Field Viewport, Parameter/Material/Stackup/Port/Boundary/Solver Inspectors, Native Post-Processor (S-params, Smith chart, 3D radiation, SAR table, EMC limit lines), Solver Monitor, Packages Browser, and Check Python Runtime command.
+IPC Transport: Communicates with Process 2 exclusively via LSP Content-Length framed JSON-RPC over stdin/stdout (python -m emengine.rpc --stdio). Startup handshake must answer emengine/health within 5 seconds; on unexpected crash, Process 1 auto-restarts up to 3 times with a status-bar notification.
+Process 2 — Long-Lived Python RPC & CAD Kernel
+Stack & License: python -m emengine.rpc, AGPL-3.0 + LGPL/Permissive dependencies only.
+Responsibilities: Owns Pydantic v2 validation, JSON Schema generation, parametric DAG evaluation, build123d (Open CASCADE, Apache-2.0/LGPL) B-rep geometry & glTF .glb export, KiCad/GDSII 2.5D layered sheet import, emengine-index Ed25519 verification, and project write coordination.
+License Hygiene Barrier: Strictly NEVER imports GPL-2.0 (EMerge, Gmsh) or GPL-3.0+ (openEMS) libraries in-process, ensuring zero license contamination and preventing C++ mesher/solver segfaults from crashing the IDE.
+Process 3 — Isolated Mesher & Solver Subprocesses
+Stack & License: MIT-Licensed Standalone Shims (emengine-runner-gmsh, emengine-runner-emerge, emengine-runner-openems, emengine-runner-nec2c, emengine-runner-palace).
+Isolation Contract: Each solver and mesher runs as an isolated OS subprocess via standalone MIT-licensed shim packages that NEVER import emengine.*.
+Execution Snapshot: Before launching Process 3, Process 2 copies an immutable snapshot of 01_Geometry/ through 05_PostProcessing/ into runs/<run_id>/input_snapshot/ and writes a self-contained run_spec.json.
+Process Lifecycle & Anti-Zombie Control:
+Every runner receives --events-file runs/<run_id>/progress.jsonl (append-only JSON-lines). Raw C/C++/Vulkan/OpenMP stdout and stderr (OS FD 1 and FD 2) are redirected via os.dup2 into runs/<run_id>/solver_raw.log so C-level console warnings can never corrupt structured telemetry.
+Windows runs wrap child processes in a Win32 Job Object (JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE); POSIX runs use start_new_session=True + os.killpg on cancel so zero zombie solvers survive. Process 2 monitors exit codes and peak RSS to synthesize PROCESS_KILLED_OOM or PROCESS_CRASHED events if the OS terminates a solver unexpectedly.
+Remote AWS Palace SSH jobs enforce BatchMode=yes and StrictHostKeyChecking=accept-new (with host-key trust UI), run detached (nohup/SLURM) with recorded remote PID/job ID, support reconnectable polling on network drop, and issue explicit remote kill on cancel.
+3.1 Relocatable Windows/macOS/Linux Native Packaging (Zero Docker, Zero WSL)
+Standard Python .venv folders are non-relocatable on Windows and suffer DLL collisions (hdf5.dll, tbb.dll, vcomp140.dll) when mixing OCCT, Gmsh, EMerge/SPARTA, and openEMS. EMEngine ships:
+
+Relocatable standalone Python runtimes (python-build-standalone / micromamba) split into isolated runtime directories: runtimes/kernel/ (RPC + build123d + scikit-rf), runtimes/emerge/ (EMerge + SPARTA + Gmsh), runtimes/openems/ (openEMS + CSXCAD + native DLLs), and runtimes/nec2c/ (CI-compiled static nec2c.exe).
+Explicit os.add_dll_directory() registration at runner startup on Windows.
+Desktop installers: Inno Setup on Windows (avoiding MSIX read-only virtualization traps; redirecting PYTHONPYCACHEPREFIX and Vulkan/SPARTA shader caches to %LOCALAPPDATA%\EMEngine\cache), .dmg on macOS, and .AppImage/.deb on Linux.
+4. Solver Stack, Routing Precedence & Capability Matrix (Option 4D)
+Solver | Method & Strengths | Native Packaging | License & Shim | Best-Fit v1.0 Domains
+emerge (EMerge + SPARTA) | 3D Frequency-Domain FEM (Helmholtz, AMR, waveports, eigenmodes, coupled RF heating; CPU + AMD Vulkan / Apple Metal GPU) | Windows (x86-64), Linux (x86-64/ARM64), macOS (PyPI wheels) | GPL-2.0 (emengine-runner-emerge) | Waveguides, cavity filters, patch antennas, RFIC/PCB interconnects, EMC enclosures
+openems (openEMS + CSXCAD) | 3D Time-Domain EC-FDTD (graded Cartesian/cylindrical mesh, NF2FF, dispersive Debye/Lorentz media, voxel SAR) | Windows, Linux, macOS (official native binaries) | GPL-3.0+ / LGPL-3.0+ (emengine-runner-openems) | Broadband/UWB antennas, multilayer PCBs/RFICs, electrically large structures, Bio-SAR phantoms, EMC
+nec2c (NEC-2) | Frequency-Domain Wire MoM | Windows, Linux, macOS (static C binary) | Public Domain (emengine-runner-nec2c) | Dipoles, Yagis, wire arrays, HF/VHF/UHF wire structures
+palace_local / palace_ssh (AWS Palace) | Parallel 3D FEM + Iterative MPI + AMR + CUDA/HIP GPU | Native Linux/macOS local; Windows via Native SSH Remote Linux only (Zero WSL/Docker) | Apache-2.0 (emengine-runner-palace) | Multi-million-DoF RFICs, large high-Q arrays exceeding single-desktop RAM
+
+Routing Precedence: Active solver resolves strictly as override_solver ?? solver.json.engine ?? manifest.active_solver.
+4.1 Normative Solver Capability Matrix (Enforced by emengine/project/validate)
+Feature / Kind | emerge | openems | nec2c | palace_local / palace_ssh
+Analysis Types | driven_frequency, eigenmode | time_domain_broadband | driven_frequency | driven_frequency, time_domain_broadband, eigenmode
+Geometry Kinds | primitive, boolean, transform, import_cad, import_eda (2.5D sheets) | primitive, boolean, transform, import_cad, import_eda, voxel_phantom | wire_segment only | primitive, boolean, transform, import_cad, import_eda (2.5D sheets)
+Material Kinds | pec, pmc, isotropic, sheet_impedance, dispersive via frequency table | pec, pmc, isotropic, dispersive_debye, dispersive_cole_cole (via Material Compiler) | pec, finite-conductivity wires | pec, pmc, isotropic, sheet_impedance
+Port Kinds | waveport, lumped_port, plane_wave | lumped_port, waveport (MSL/waveguide), plane_wave | voltage_gap_wire, plane_wave | waveport, lumped_port, plane_wave
+
+Unsupported combinations return a structured UNSUPPORTED_FEATURE validation error before launch.
+4.2 Physics & Memory Guardrails
+Material Compiler (emengine-runner-openems): Converts dispersive_cole_cole and constant tan_d into a causal N-pole Debye fit across [f_start_hz, f_stop_hz] (or locks to narrowband ε_r(f0), σ(f0) for single-frequency IEEE 1528 SAR runs), logging maximum fit error to solver_raw.log.
+Per-Pass Runtime RAM Gating (emengine-runner-emerge): Because direct sparse LU fill-in during AMR cannot be predicted accurately before meshing, emerge_runner checks current_rss + projected sparse fill-in after each AMR pass against an 80% host RAM ceiling—aborting cleanly with partial results and an OOM_RISK event before triggering an OS crash, and prompting one-click switching to openems or palace_ssh.
+5. Frozen Project Layout, Pydantic v2 Schemas & Domain Rules
+All persisted values use fixed SI units (m, Hz, S/m, W, kg/m^3, rad). Every entity carries a stable UUIDv7 id. JSON files serialize with sorted keys, 2-space indentation, and round(val, 12) float normalization (-0.0 coerced to 0.0) for clean Git diffs, AI readability, and future remote CRDT (Yjs) collaboration.
+5.1 Project Directory Layout
+<project_name>/
+├── <project_name>.emengine          # ProjectManifest (schema_version, project_id, domain_profile, active_solver, units_display)
+├── 01_Geometry/
+│   ├── parameters.json              # ParameterTable (variables & safe AST expressions)
+│   ├── geometry.json                # GeometryDAG (3D primitives, booleans, 2.5D EDA sheets, voxel phantoms)
+│   └── stackup.json                 # Optional StackupSpec (multilayer PCB/RFIC dielectric/metal/via layers)
+├── 02_Materials/
+│   └── materials.json               # MaterialLibrary (PEC/PMC, isotropic, Debye/Cole-Cole, sheet impedance)
+├── 03_Boundaries_Ports/
+│   └── setup.json                   # ExcitationBoundarySetup (ports, BCs, field/SAR/EMC probes)
+├── 04_Mesh_Solver/
+│   └── solver.json                  # SolverConfig (engine, sweep, mesh rules, hardware/SSH profile ref)
+├── 05_PostProcessing/
+│   └── post.json                    # PostProcessConfig (Touchstone, Smith, 3D NF2FF, 1g/10g SAR, CISPR/FCC masks)
+└── runs/
+    └── <run_id>/                    # Immutable input_snapshot/, run_spec.json, metadata.json, progress.jsonl, solver_raw.log, outputs
+5.2 Frozen Pydantic v2 Models (emengine/schema/)
+from __future__ import annotations
+from datetime import datetime
+from typing import Annotated, Literal, Optional, Union
+from uuid import UUID
+from pydantic import BaseModel, Field
+
+class UnitsDisplayConfig(BaseModel):
+    length: Literal["m", "cm", "mm", "um", "mil", "in"] = "mm"
+    frequency: Literal["Hz", "kHz", "MHz", "GHz"] = "GHz"
+    angle: Literal["rad", "deg"] = "deg"
+
+class ProjectManifest(BaseModel):
+    schema_version: Literal["1.0.0"] = "1.0.0"
+    project_id: UUID
+    name: str
+    domain_profile: Literal["rf_3d", "pcb_rfic", "bio_sar", "emc_emi"]
+    active_solver: Literal["emerge", "openems", "nec2c", "palace_local", "palace_ssh"]
+    units_display: UnitsDisplayConfig = Field(default_factory=UnitsDisplayConfig)
+    created_at: datetime
+
+class ParameterEntry(BaseModel):
+    id: UUID
+    name: str
+    expression: str
+    evaluated_si: float
+    display_unit: str
+    description: str = ""
+
+class BoundingBoxSI(BaseModel):
+    min_m: tuple[float, float, float]
+    max_m: tuple[float, float, float]
+
+class TopologicalRef(BaseModel):
+    node_id: UUID
+    selector_kind: Literal["semantic_tag", "geometric_signature"]
+    semantic_tag: Optional[str] = None
+    centroid_si: tuple[float, float, float]
+    normal_si: tuple[float, float, float]
+    area_si: float
+
+class GeometryNodeBase(BaseModel):
+    id: UUID
+    name: str
+    material_id: Optional[UUID] = None
+    visible: bool = True
+    priority: int = 0
+
+class PrimitiveNode(GeometryNodeBase):
+    kind: Literal["primitive"] = "primitive"
+    primitive_type: Literal["box", "cylinder", "cone", "sphere", "wire_segment", "polygon_extrude"]
+    params: dict[str, Union[float, str]]
+
+class BooleanNode(GeometryNodeBase):
+    kind: Literal["boolean"] = "boolean"
+    operation: Literal["union", "cut", "intersect"]
+    target_id: UUID
+    tool_ids: list[UUID]
+
+class TransformNode(GeometryNodeBase):
+    kind: Literal["transform"] = "transform"
+    target_id: UUID
+    transform_type: Literal["translate", "rotate", "mirror", "linear_array"]
+    translation_m: Optional[tuple[Union[float, str], Union[float, str], Union[float, str]]] = None
+    rotation_axis: Optional[tuple[float, float, float]] = None
+    rotation_angle_deg: Optional[Union[float, str]] = None
+    array_count: Optional[int] = None
+    array_spacing_m: Optional[tuple[Union[float, str], Union[float, str], Union[float, str]]] = None
+
+class ImportCadNode(GeometryNodeBase):
+    kind: Literal["import_cad"] = "import_cad"
+    format: Literal["step", "iges", "stl"]
+    file_rel_path: str
+    scale_to_m: float = 1.0
+
+class ImportEdaNode(GeometryNodeBase):
+    kind: Literal["import_eda"] = "import_eda"
+    format: Literal["kicad_pcb", "gdsii"]
+    file_rel_path: str
+    stackup_ref: Optional[str] = None
+    conductors_as_sheets: bool = True
+    sheet_thickness_override_m: Optional[float] = None
+
+class VoxelPhantomNode(GeometryNodeBase):
+    kind: Literal["voxel_phantom"] = "voxel_phantom"
+    format: Literal["nifti", "hdf5", "raw"]
+    file_rel_path: str
+    voxel_pitch_m: tuple[float, float, float]
+    tissue_material_map: dict[int, UUID]
+
+GeometryNode = Annotated[
+    Union[PrimitiveNode, BooleanNode, TransformNode, ImportCadNode, ImportEdaNode, VoxelPhantomNode],
+    Field(discriminator="kind")
+]
+
+class PoleSpec(BaseModel):
+    delta_eps: float
+    tau_s: float
+    alpha: float = 0.0
+
+class MaterialSpec(BaseModel):
+    id: UUID
+    name: str
+    kind: Literal["pec", "pmc", "isotropic", "dispersive_debye", "dispersive_cole_cole", "sheet_impedance"]
+    eps_r: float = 1.0
+    mu_r: float = 1.0
+    sigma_s_m: float = 0.0
+    tan_d: float = 0.0
+    density_kg_m3: Optional[float] = None
+    dispersive_poles: list[PoleSpec] = Field(default_factory=list)
+
+class StackupLayer(BaseModel):
+    id: UUID
+    name: str
+    kind: Literal["conductor", "dielectric", "via_drill"]
+    thickness_m: float
+    z_bottom_m: float
+    material_id: UUID
+    source_layer_name: Optional[str] = None
+
+class StackupSpec(BaseModel):
+    layers: list[StackupLayer]
+
+class PortSpec(BaseModel):
+    id: UUID
+    name: str
+    kind: Literal["waveport", "lumped_port", "voltage_gap_wire", "plane_wave"]
+    target: TopologicalRef
+    z0_target_ohm: float = 50.0
+    mode_count: int = 1
+    voltage_v: float = 1.0
+    phase_deg: float = 0.0
+
+class BoundarySpec(BaseModel):
+    id: UUID
+    name: str
+    kind: Literal["pml", "mur_abc", "pec", "pmc", "impedance", "periodic"]
+    assigned_faces: list[TopologicalRef] = Field(default_factory=list)
+    pml_layers: int = 8
+
+class ProbeSpec(BaseModel):
+    id: UUID
+    name: str
+    kind: Literal["e_field_point", "h_field_point", "field_box_3d", "nf2ff_box", "sar_box"]
+    position_si: Optional[tuple[float, float, float]] = None
+    bbox_si: Optional[BoundingBoxSI] = None
+    sar_mass_g: Optional[Literal[1, 10]] = None
+
+class SolverConfig(BaseModel):
+    engine: Literal["emerge", "openems", "nec2c", "palace_local", "palace_ssh"]
+    analysis_type: Literal["driven_frequency", "eigenmode", "time_domain_broadband"]
+    f_start_hz: float
+    f_stop_hz: float
+    f_points: int
+    adaptive_sweep: bool = True
+    mesh_settings: dict[str, Union[float, int, str, bool]] = Field(default_factory=dict)
+    hardware: dict[str, Union[int, str]] = Field(default_factory=lambda: {
+        "threads": 0,
+        "gpu_backend": "auto",
+        "ssh_profile_id": None
+    })
+
+class PostProcessConfig(BaseModel):
+    touchstone_export: bool = True
+    smith_chart: bool = True
+    nf2ff_3d_pattern: bool = False
+    sar_averaging: Optional[Literal["ieee_1528_1g", "ieee_1528_10g"]] = None
+    emc_limit_mask: Optional[Literal["cispr32_class_a", "cispr32_class_b", "fcc_part15_class_b"]] = None
+    measurement_distance_m: float = 3.0
+
+class RunMetadata(BaseModel):
+    run_id: str
+    timestamp: datetime
+    solver_engine: str
+    status: Literal["completed", "failed", "cancelled", "oom_killed"]
+    wall_time_s: float
+    peak_rss_mb: float
+    exit_code: int
+
+class PackageManifest(BaseModel):
+    package_id: str
+    version: str
+    name: str
+    kind: Literal["parametric_model", "material_library", "pdk_stackup", "benchmark_case"]
+    author: str
+    sha256: str
+    ed25519_sig: str
+    description: str
+5.3 Presentation Unit Conversion & Expression Rules
+Conversion Factors to SI: mm = 1e-3, um = 1e-6, cm = 1e-2, in = 0.0254, mil = 2.54e-5, kHz = 1e3, MHz = 1e6, GHz = 1e9, deg = pi/180.
+Evaluation Whitelist: ParameterEntry.expression evaluates strictly in SI unless a unit suffix (mm, um, mil, in, GHz, MHz, deg) is attached to a literal. Evaluated via a strictly sandboxed Python AST visitor containing only arithmetic operators (+ - * / **), mathematical functions (sin, cos, tan, asin, acos, atan2, sqrt, exp, log10), and physical constants (pi, c0, eps0, mu0). Arbitrary execution and eval are completely prohibited.
+6. Frozen IPC, Binary Wire Formats & Error Taxonomy
+6.1 pygls JSON-RPC Requests (Code - OSS → python -m emengine.rpc --stdio)
+Method | Request Params | Response Payload
+emengine/health | {} | { python_version: str, runtimes: { kernel: bool, emerge: bool, openems: bool, nec2c: bool, gmsh: bool, build123d: bool } }
+emengine/project/create | { target_dir: str, name: str, domain_profile: str, template_id?: str } | { project_file: str, manifest: ProjectManifest }
+emengine/project/load | { project_dir: str } | { manifest: ProjectManifest, parameters: dict, geometry: dict, stackup?: dict, materials: dict, setup: dict, solver: dict, post: dict }
+emengine/module/save | { project_dir: str, module: str, payload: dict, expected_etag?: str } | { saved: bool, etag: string, diagnostics: Diagnostic[] }
+emengine/project/validate | { project_dir: str } | { valid: bool, diagnostics: Diagnostic[], estimated_ram_mb: float, warnings: str[] }
+emengine/geometry/build | { project_dir: str, changed_node_ids?: string[] } | { mesh_binary_path: str, face_map: Record<int, TopologicalRef>, bbox_si: BoundingBoxSI, build_ms: float }
+emengine/mesh/preview | { project_dir: str, solver_engine: str } | { preview_mesh_path: str, cell_count: int, min_quality: float, est_ram_mb: float }
+emengine/eda/import | { project_dir: str, file_path: str, format: "kicad" | "gdsii", stackup_preset?: str } | { stackup_path: str, imported_layers: str[], geometry_node_id: string, candidate_ports: PortSpec[] }
+emengine/solve/start | { project_dir: str, override_solver?: str } | { run_id: string, pid: int, log_path: str, snapshot_dir: str }
+emengine/solve/cancel | { run_id: string } | { cancelled: bool }
+emengine/runs/list | { project_dir: str } | { runs: RunMetadata[] }
+emengine/results/load | { project_dir: str, run_id: string, query: str, freq_hz?: float, plane?: str, offset_si?: float, component?: str } | Typed query payload (Section 6.3)
+emengine/packages/list | { filter?: str, domain?: str } | { packages: PackageManifest[] }
+emengine/packages/install | { package_id: str, version: str, target_project_dir?: str } | { installed_path: str, verified_ed25519: bool, verified_sha256: bool }
+6.2 Server → Client Notifications & Subprocess Events
+emengine/solve/event: Relays every JSON-lines event from runs/<run_id>/progress.jsonl (stage, metric, artifact, complete, error).
+emengine/project/diagnostics: { project_dir: string, diagnostics: Diagnostic[] }.
+emengine/geometry/updated: { project_dir: string, mesh_binary_path: string, face_map: Record<int, TopologicalRef>, bbox_si: BoundingBoxSI }.
+Frozen Diagnostic Object:
+
+interface Diagnostic {
+  code: ErrorCode;
+  severity: "error" | "warning" | "info";
+  file_rel_path: string;
+  json_pointer: string;
+  node_id?: string;
+  message: string;
+  quick_fix?: { id: string; title: string };
+}
+
+Frozen ErrorCode Enum (JSON-RPC -32001 .. -32016):
+-32001: SCHEMA_INVALID
+-32002: PARAM_SYNTAX
+-32003: PARAM_CYCLE
+-32004: TOPO_REF_UNRESOLVED
+-32005: UNSUPPORTED_FEATURE
+-32006: CAD_BUILD_FAILED
+-32007: MESH_FAILED
+-32008: OOM_RISK
+-32009: PROCESS_KILLED_OOM
+-32010: PROCESS_CRASHED
+-32011: SOLVER_NOT_FOUND
+-32012: SOLVER_DIVERGED
+-32013: SOLVER_CANCELLED
+-32014: SSH_CONNECTION_FAILED
+-32015: PKG_SIGNATURE_INVALID
+-32016: WRITE_CONFLICT
+6.3 Frozen Binary Viewport & Post-Processor Payloads (Z-Up Canonical Convention)
+3D CAD & Preview Mesh (mesh_binary_path, preview_mesh_path): Standard Binary glTF 2.0 (.glb), canonical Z-up coordinate system (Three.js camera configured Z-up), one mesh primitive per GeometryNode (node.extras = { node_id, material_id, kind }), custom vertex attribute _FACE_ID (UNSIGNED_INT) indexing directly into face_map. Preview meshes encode element quality in COLOR_0.
+emengine/results/load Typed Query Payloads:
+sparam:
+
+interface SparamPayload {
+  freqs_hz: number[];
+  n_ports: number;
+  z0_ohm: number[];
+  s_re: number[][][]; // [freq_idx][port_out][port_in]
+  s_im: number[][][];
+}
+
+radiation:
+
+interface RadiationPayload {
+  freq_hz: number;
+  theta_rad: number[];
+  phi_rad: number[];
+  gain_dbi: number[][]; // [theta_idx][phi_idx]
+  peak_gain_dbi: number;
+  efficiency: number;
+}
+
+field_slice:
+
+interface FieldSlicePayload {
+  freq_hz: number;
+  nx: number;
+  ny: number;
+  origin_m: [number, number, number];
+  u_axis_m: [number, number, number];
+  v_axis_m: [number, number, number];
+  min_val: number;
+  max_val: number;
+  data_f32_path: string; // File path to raw little-endian float32[nx * ny]
+}
+
+sar:
+
+interface SarPayload {
+  mass_g: 1 | 10;
+  peak_w_kg: number;
+  peak_location_m: [number, number, number];
+  volume_f32_path: string;
+  dims: [number, number, number];
+  bbox_si: BoundingBoxSI;
+}
+
+emc:
+
+interface EmcPayload {
+  freqs_hz: number[];
+  e_field_dbuv_m: number[];
+  limit_mask_id: string;
+  limit_dbuv_m: number[];
+  min_margin_db: number;
+  worst_freq_hz: number;
+}
+7. Repository Map, Multi-Writer Concurrency & Ecosystem
+EMEngine/
+├── vscode/                                    # Process 1: Native Code - OSS workbench fork
+│   └── src/vs/workbench/contrib/emengine/     # Native UI panels, 3D viewport, inspectors, post-processor
+├── python/                                    # Process 2: AGPL-3.0 long-lived kernel & toolchain
+│   ├── emengine/
+│   │   ├── rpc/                               # pygls JSON-RPC server (--stdio & named pipe / UDS)
+│   │   ├── schema/                            # Pydantic v2 schemas and JSON Schema exporters
+│   │   ├── cad/                               # build123d B-rep evaluator, OCCT history, glTF exporter
+│   │   ├── eda/                               # KiCad .kicad_pcb & GDSII 2.5D layer importer
+│   │   ├── cli/                               # emengine headless CLI commands
+│   │   ├── mcp/                               # emengine-mcp local FastMCP server
+│   │   └── index/                             # Ed25519-signed package index client
+├── runners/                                   # Process 3: Standalone MIT solver runner shims
+│   ├── emengine-runner-emerge/                # EMerge + SPARTA runner subprocess
+│   ├── emengine-runner-openems/               # openEMS + CSXCAD runner subprocess
+│   ├── emengine-runner-nec2c/                 # nec2c runner subprocess
+│   ├── emengine-runner-palace/                # AWS Palace local/SSH runner subprocess
+│   └── emengine-runner-gmsh/                  # Gmsh mesher runner subprocess
+├── fixtures/golden/                           # Canonical fixtures for Stage 2 MockEMEngineClient
+├── benchmarks/                                # Stage 4 physics verification benchmark suites
+└── packaging/                                 # Inno Setup (Win), DMG (macOS), AppImage/Deb (Linux)
+
+TypeScript Type Codegen: TypeScript types in src/vs/workbench/contrib/emengine/common/ are auto-generated via CI codegen (json-schema-to-typescript) from emengine/schema/generated/*.schema.json. Types remain 100% synchronized between Stage 2 UI and Stage 3 Python implementations.
+Multi-Writer Concurrency: When the IDE is open, emengine-mcp forwards mutations to Process 2 over a local Unix domain socket / Windows named pipe; in headless mode, it acquires .emengine.lock with atomic temp-file + os.replace. Saving a raw JSON file via "Reopen Editor With..." triggers emengine/project/validate followed by a debounced call to emengine/geometry/build.
+Headless CLI: emengine validate | run | export | benchmark.
+Local MCP Server: emengine-mcp exposes tools over stdio: get_project_summary, list_parameters, set_parameters, validate_project, run_simulation, get_sparam_metrics, get_sar_metrics, and get_emc_margin.
+Signed Package Registry (emengine-index): Ed25519-signed index.json cataloging packages across parametric_model, material_library, pdk_stackup, and benchmark_case. Pull-request CI enforces Pydantic schema validation, headless build123d B-rep construction, SHA-256 calculation, and benchmark regression runs.
+8. 4-Stage Build Plan & Stage 4 Physics Acceptance Gate
+Stage 1 (Complete): Frozen spec, locked Pydantic schemas, frozen RPC contracts, and committed fixtures/golden/ sample .glb, .s2p, .bin, and progress.jsonl files.
+Stage 2 (Full UI/UX Placeholder): All native workbench panels consume exclusively IEMEngineClient (common/emengineClient.ts), registered to MockEMEngineClient backed by fixtures/golden/ (toggled via emengine.useMockBackend).
+Stage 3 (All-at-Once Wire-Up): Implement emengine.*, all 5 standalone MIT runner shims, CLI, MCP, and emengine-index client in parallel; flip DI registration from MockEMEngineClient to RpcEMEngineClient with zero UI component edits.
+Stage 4 (Incremental Test & Fix — 6-Benchmark Physics Gate):
+
+# | Benchmark | Solver(s) | Objective Pass Criteria
+1 | Half-Wave Wire Dipole | nec2c | Resonant Z_in ≈ 73 + j42.5 Ω within ±3%; symmetric doughnut radiation pattern
+2 | WR-90 Rectangular Waveguide | emerge (FEM) | TE10 cutoff within ±0.5% of 6.557 GHz; passband |S21| > -0.1 dB
+3 | 2.4 GHz Inset-Fed Microstrip Patch | openems vs. emerge | Cross-solver parity: resonant f0 within ±1.5%, peak gain within ±0.5 dB
+4 | 50 Ω Microstrip & Coupled-Line Filter (KiCad/GDSII) | openems & emerge | Clean 2.5D EDA layer import; |S11| < -15 dB on 50 Ω line; filter passband parity within ±2%
+5 | IEEE 1528 Flat-Phantom Dipole SAR | openems (FDTD) | Material Compiler active; 1g and 10g peak spatial-average SAR within ±10% of IEEE 1528 reference
+6 | Slotted Metallic Enclosure EMC/EMI | openems & emerge | Cavity resonance shielding-effectiveness dip within ±2 dB of analytical slot-aperture model; CISPR 32 / FCC Part 15 limit-line margin accurate
+9. EGM Phase 3 Stateless Goldfish Validation Audit Log
+Three independent zero-memory Goldfish reviewers (Comprehension Check, Antagonistic Review, Implementation Readiness Check — initial readiness score 5/10 Blocked) analyzed and hardened this architecture into an airtight 10/10 Stage-1 frozen contract:
+
+License Contamination & Process Isolation: Identified potential AGPL-3.0 license pollution caused by linking Gmsh and solver APIs directly inside Process 2. Gmsh was moved completely out of Process 2 into an isolated runner shim (emengine-runner-gmsh), and all solvers were encapsulated within standalone MIT runner packages (emengine-runner-*), achieving strict process-level fault and license isolation.
+Relocatable Native Packaging: Eliminated standard Windows .venv configurations that break across machines and cause binary DLL collisions. Designed isolated runtime directories (runtimes/kernel, runtimes/emerge, runtimes/openems, runtimes/nec2c) paired with explicit runtime os.add_dll_directory() registration and Inno Setup installers that redirect cache paths to %LOCALAPPDATA%.
+Telemetry & Anti-Zombie Process Lifecycle: Flagged that uncontrolled solver stdout writes corrupted JSON-lines telemetry. Mandated the --events-file append-only JSONL flag, coupled with low-level os.dup2 redirection of OS FD 1 and FD 2 into solver_raw.log. Added Win32 Job Objects (JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE) and POSIX session process groups (start_new_session=True / os.killpg) to eliminate orphan solver processes, along with detached SSH job control for remote Palace runs.
+Frozen RPC, Binary Wire Formats & Error Codes: Resolved ambiguous write paths and missing lifecycle calls by defining emengine/module/save, emengine/project/diagnostics, and the complete ErrorCode enum (-32001 .. -32016). Specified binary glTF 2.0 (.glb) with custom _FACE_ID attributes and raw IEEE 754 little-endian Float32 slice files for responsive 3D WebGL rendering.
+Domain Physics & Guardrails: Formalized the Solver Capability Matrix, created the openEMS Material Compiler to translate Cole-Cole and loss-tangent models into causal Debye fits, incorporated 2.5D planar conductor sheets for EDA imports, established direct voxel streaming for NIfTI/HDF5 phantom models, and instituted per-pass AMR RAM gating to preempt out-of-memory kernel panics.
+Stage Seam Formalization: Established the compile-time TypeScript interface IEMEngineClient and fixture-backed MockEMEngineClient, enabling Stage 2 workbench development to proceed independently before swapping to RpcEMEngineClient during Stage 3.

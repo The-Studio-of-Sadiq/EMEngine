@@ -1,0 +1,1504 @@
+{
+  "benchmark_id": 6,
+  "boundaries": [
+    {
+      "applies_to": "All six outer faces of air_box",
+      "kind": "pml",
+      "name": "pml_outer",
+      "pml_layers": 8
+    }
+  ],
+  "case_id": "emc_slotted_enclosure",
+  "constants": {
+    "c0_m_s": 299792458.0,
+    "eta0_ohm": 376.73031341203
+  },
+  "convergence": {
+    "limits": [
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 1.0,
+        "quantity_id": "se_dip_openems_db",
+        "unit": "dB"
+      },
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 1.0,
+        "quantity_id": "se_dip_emerge_db",
+        "unit": "dB"
+      }
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "deck_format": "emengine.benchmark_deck/1",
+  "deck_hash": "974208e27325cb0c862b9d591df626210b86943b5803ebdfa3df9cf005319e16",
+  "domain_profile": "emc_emi",
+  "geometry": [
+    {
+      "kind": "primitive",
+      "material": "vacuum",
+      "name": "air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.15,
+        "size_x_m": 0.603,
+        "size_y_m": 0.423,
+        "size_z_m": 0.603
+      },
+      "primitive_type": "box",
+      "priority": 0
+    },
+    {
+      "kind": "primitive",
+      "material": null,
+      "name": "enclosure_outer",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.15,
+        "size_x_m": 0.303,
+        "size_y_m": 0.123,
+        "size_z_m": 0.303
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "primitive",
+      "material": null,
+      "name": "cavity_inner",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.15,
+        "size_x_m": 0.3,
+        "size_y_m": 0.12,
+        "size_z_m": 0.3
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "primitive",
+      "material": null,
+      "name": "front_slot",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.00075,
+        "size_x_m": 0.1,
+        "size_y_m": 0.005,
+        "size_z_m": 0.0015
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "boolean",
+      "material": "pec",
+      "name": "slotted_enclosure",
+      "operation": "cut",
+      "priority": 1,
+      "target": "enclosure_outer",
+      "tools": [
+        "cavity_inner",
+        "front_slot"
+      ]
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "emission_dipole_pos_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.0145,
+        "height_m": 0.029,
+        "radius_m": 0.001
+      },
+      "primitive_type": "cylinder",
+      "priority": 2
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "emission_dipole_pos_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "target": "emission_dipole_pos_raw",
+      "transform_type": "rotate",
+      "translation_m": null
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "emission_dipole_pos",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target": "emission_dipole_pos_rot",
+      "transform_type": "translate",
+      "translation_m": [
+        0.0,
+        0.0155,
+        0.15
+      ]
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "emission_dipole_neg_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.0145,
+        "height_m": 0.029,
+        "radius_m": 0.001
+      },
+      "primitive_type": "cylinder",
+      "priority": 2
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "emission_dipole_neg_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "target": "emission_dipole_neg_raw",
+      "transform_type": "rotate",
+      "translation_m": null
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "emission_dipole_neg",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target": "emission_dipole_neg_rot",
+      "transform_type": "translate",
+      "translation_m": [
+        0.0,
+        -0.0155,
+        0.15
+      ]
+    }
+  ],
+  "known_risks": [
+    "The lossless model dip is about 36 dB deep and stays within 2 dB of its minimum over only about 230 kHz (loaded Q of order a few thousand); resolving it needs 10 kHz frequency resolution and, in FDTD, a very long ring-down. The Robinson model is an approximate single-mode circuit model, so +/-2 dB agreement at the resonance minimum may not be physically attainable; see plan/design/contract-decisions.md CD-029.",
+    "CISPR 32:2015 Tables A.2-A.5 are paywalled and marked UNVERIFIED (secondary sources only); FCC Part 15 limits (47 CFR 15.109) are confirmed_primary.",
+    "The two 0.01 dB EMC limit-array and margin-recomputation rules (plus worst_freq_hz argmin match) are deck-defined interpretations of 'limit-line margin accurate'.",
+    "The dip window (690-716 MHz, 10 kHz step) is centred on the analytical dip; if a solver places the resonance outside it, the run is reported as a failure of this deck, not silently re-windowed.",
+    "The shielding-effectiveness quantities are read from the e_field_point probe se_e_field_center. The frozen contract has no results/load query for point probes, so their result_query 'field_slice' does not yet state plane, offset_si, component or the per-frequency calls; this is an open owner decision (1R interim review 2026-12-14, finding 32)."
+  ],
+  "limit_tables": {
+    "cispr32_class_a": {
+      "10m_quasi_peak": [
+        {
+          "f_max_hz": 230000000.0,
+          "f_min_hz": 30000000.0,
+          "limit_dbuv_m": 40.0
+        },
+        {
+          "f_max_hz": 1000000000.0,
+          "f_min_hz": 230000000.0,
+          "limit_dbuv_m": 47.0
+        }
+      ],
+      "3m_above_1ghz": [
+        {
+          "avg_limit_dbuv_m": 56.0,
+          "f_max_hz": 3000000000.0,
+          "f_min_hz": 1000000000.0,
+          "peak_limit_dbuv_m": 76.0
+        },
+        {
+          "avg_limit_dbuv_m": 60.0,
+          "f_max_hz": 6000000000.0,
+          "f_min_hz": 3000000000.0,
+          "peak_limit_dbuv_m": 80.0
+        }
+      ],
+      "3m_quasi_peak": [
+        {
+          "f_max_hz": 230000000.0,
+          "f_min_hz": 30000000.0,
+          "limit_dbuv_m": 50.0
+        },
+        {
+          "f_max_hz": 1000000000.0,
+          "f_min_hz": 230000000.0,
+          "limit_dbuv_m": 57.0
+        }
+      ],
+      "note": "Standard is paywalled; values from secondary references only.",
+      "source": "CISPR 32:2015 (EN 55032:2015) Annex A, Tables A.2-A.3",
+      "verification_status": "UNVERIFIED"
+    },
+    "cispr32_class_b": {
+      "10m_quasi_peak": [
+        {
+          "f_max_hz": 230000000.0,
+          "f_min_hz": 30000000.0,
+          "limit_dbuv_m": 30.0
+        },
+        {
+          "f_max_hz": 1000000000.0,
+          "f_min_hz": 230000000.0,
+          "limit_dbuv_m": 37.0
+        }
+      ],
+      "3m_above_1ghz": [
+        {
+          "avg_limit_dbuv_m": 50.0,
+          "f_max_hz": 3000000000.0,
+          "f_min_hz": 1000000000.0,
+          "peak_limit_dbuv_m": 70.0
+        },
+        {
+          "avg_limit_dbuv_m": 54.0,
+          "f_max_hz": 6000000000.0,
+          "f_min_hz": 3000000000.0,
+          "peak_limit_dbuv_m": 74.0
+        }
+      ],
+      "3m_quasi_peak": [
+        {
+          "f_max_hz": 230000000.0,
+          "f_min_hz": 30000000.0,
+          "limit_dbuv_m": 40.0
+        },
+        {
+          "f_max_hz": 1000000000.0,
+          "f_min_hz": 230000000.0,
+          "limit_dbuv_m": 47.0
+        }
+      ],
+      "note": "Standard is paywalled; values from secondary references only.",
+      "source": "CISPR 32:2015 (EN 55032:2015) Annex A, Tables A.4-A.5",
+      "verification_status": "UNVERIFIED"
+    },
+    "fcc_part15_class_a_info": {
+      "bands": [
+        {
+          "f_max_hz": 88000000.0,
+          "f_min_hz": 30000000.0,
+          "limit_dbuv_m": 39.084850188786,
+          "limit_uv_m": 90.0
+        },
+        {
+          "f_max_hz": 216000000.0,
+          "f_min_hz": 88000000.0,
+          "limit_dbuv_m": 43.521825181114,
+          "limit_uv_m": 150.0
+        },
+        {
+          "f_max_hz": 960000000.0,
+          "f_min_hz": 216000000.0,
+          "limit_dbuv_m": 46.444385894678,
+          "limit_uv_m": 210.0
+        },
+        {
+          "f_max_hz": null,
+          "f_min_hz": 960000000.0,
+          "limit_dbuv_m": 49.542425094393,
+          "limit_uv_m": 300.0
+        }
+      ],
+      "measurement_distance_m": 10.0,
+      "note": "Information-only reference limits at 10 m.",
+      "source": "47 CFR 15.109(b) (govinfo CFR text)",
+      "verification_status": "confirmed_primary"
+    },
+    "fcc_part15_class_b": {
+      "bands": [
+        {
+          "f_max_hz": 88000000.0,
+          "f_min_hz": 30000000.0,
+          "limit_dbuv_m": 40.0,
+          "limit_uv_m": 100.0
+        },
+        {
+          "f_max_hz": 216000000.0,
+          "f_min_hz": 88000000.0,
+          "limit_dbuv_m": 43.521825181114,
+          "limit_uv_m": 150.0
+        },
+        {
+          "f_max_hz": 960000000.0,
+          "f_min_hz": 216000000.0,
+          "limit_dbuv_m": 46.02059991328,
+          "limit_uv_m": 200.0
+        },
+        {
+          "f_max_hz": null,
+          "f_min_hz": 960000000.0,
+          "limit_dbuv_m": 53.97940008672,
+          "limit_uv_m": 500.0
+        }
+      ],
+      "measurement_distance_m": 3.0,
+      "source": "47 CFR 15.109(a) (govinfo CFR text)",
+      "verification_status": "confirmed_primary"
+    },
+    "transition_rule": "At a boundary frequency between adjacent bands, the lower limit applies."
+  },
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    }
+  ],
+  "measured_quantities": [
+    {
+      "description": "Minimum shielding effectiveness in dip_window (openEMS)",
+      "id": "se_dip_openems_db",
+      "method": "From openems_se_with_enclosure_dip_window and openems_se_reference_empty_dip_window at (0,0,0.15) m, compute se_db(f) = -20*log10(|Ey_with(f)| / |Ey_empty(f)|); report min over 690-716 MHz.",
+      "result_query": "field_slice",
+      "unit": "dB"
+    },
+    {
+      "description": "Minimum shielding effectiveness in dip_window (EMerge)",
+      "id": "se_dip_emerge_db",
+      "method": "From emerge_se_with_enclosure_dip_window and emerge_se_reference_empty_dip_window at (0,0,0.15) m, compute se_db(f) = -20*log10(|Ey_with(f)| / |Ey_empty(f)|); report min over 690-716 MHz.",
+      "result_query": "field_slice",
+      "unit": "dB"
+    },
+    {
+      "description": "Frequency of minimum shielding effectiveness in dip_window (openEMS)",
+      "id": "se_dip_freq_openems_hz",
+      "method": "Argmin frequency of se_db(f) across 690-716 MHz (openEMS).",
+      "result_query": "field_slice",
+      "unit": "Hz"
+    },
+    {
+      "description": "Frequency of minimum shielding effectiveness in dip_window (EMerge)",
+      "id": "se_dip_freq_emerge_hz",
+      "method": "Argmin frequency of se_db(f) across 690-716 MHz (EMerge).",
+      "result_query": "field_slice",
+      "unit": "Hz"
+    },
+    {
+      "description": "Shielding effectiveness at 100, 200, 300, 400, 500, 600, 800, 900 and 1000 MHz per solver (information only)",
+      "id": "se_spot_frequencies_db",
+      "method": "Evaluate se_db(f) = -20*log10(|Ey_with(f)| / |Ey_empty(f)|) at 100e6, 200e6, 300e6, 400e6, 500e6, 600e6, 800e6, 900e6, 1000e6 Hz from the broadband runs (information only).",
+      "result_query": "field_slice",
+      "unit": "dB"
+    },
+    {
+      "description": "Maximum absolute error between returned EMC limit_dbuv_m array and limit_tables across all masks",
+      "id": "emission_limit_line_max_err_db",
+      "method": "For each mask at 3 m, load the emc payload of its runs (cispr32_class_b: openems_emission and emerge_emission; cispr32_class_a: openems_emission_cispr32_class_a and emerge_emission_cispr32_class_a; fcc_part15_class_b: openems_emission_fcc_part15_class_b and emerge_emission_fcc_part15_class_b), require payload limit_mask_id to equal the mask, and compare payload limit_dbuv_m[i] against limit_tables at every frequency.",
+      "result_query": "emc",
+      "unit": "dB"
+    },
+    {
+      "description": "Maximum absolute error between payload min_margin_db and min(limit_dbuv_m - e_field_dbuv_m), plus worst_freq_hz argmin agreement",
+      "id": "emission_margin_calc_max_err_db",
+      "method": "For each solver and mask, load the emc payload of its run (cispr32_class_b: openems_emission and emerge_emission; cispr32_class_a: openems_emission_cispr32_class_a and emerge_emission_cispr32_class_a; fcc_part15_class_b: openems_emission_fcc_part15_class_b and emerge_emission_fcc_part15_class_b) at (0,0,-3.0) m (y-component, e_field_dbuv_m = 20*log10(|Ey|/1e-6)) and verify min_margin_db and worst_freq_hz against limit_dbuv_m - e_field_dbuv_m.",
+      "result_query": "emc",
+      "unit": "dB"
+    }
+  ],
+  "parameters": {
+    "air_margin_m": 0.15,
+    "broadband_f_points": 901,
+    "broadband_f_start_hz": 100000000.0,
+    "broadband_f_stop_hz": 1000000000.0,
+    "cavity_depth_d_m": 0.3,
+    "cavity_height_b_m": 0.12,
+    "cavity_width_a_m": 0.3,
+    "dip_window_f_points": 2601,
+    "dip_window_f_start_hz": 690000000.0,
+    "dip_window_f_stop_hz": 716000000.0,
+    "emission_dipole_arm_center_y_m": 0.0155,
+    "emission_dipole_arm_length_m": 0.029,
+    "emission_dipole_gap_m": 0.002,
+    "emission_dipole_length_m": 0.06,
+    "emission_dipole_radius_m": 0.001,
+    "emission_eval_x_m": 0.0,
+    "emission_eval_y_m": 0.0,
+    "emission_eval_z_m": -3.0,
+    "measurement_distance_m": 3.0,
+    "nf2ff_margin_m": 0.05,
+    "plane_wave_e0_v_m": 1.0,
+    "pml_layers": 8,
+    "probe_depth_p_m": 0.15,
+    "slot_length_l_m": 0.1,
+    "slot_width_w_m": 0.005,
+    "wall_thickness_t_m": 0.0015,
+    "z0_target_ohm": 50.0
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "id": "pass_se_dip_openems",
+      "normative_source": "Cavity resonance shielding-effectiveness dip within ±2 dB of analytical slot model; CISPR 32 / FCC Part 15 limit-line margin accurate",
+      "quantity_id": "se_dip_openems_db",
+      "reference_id": "ref_se_dip_db",
+      "rule": "|se_dip_openems_db - ref_se_dip_db| <= 2.0",
+      "tolerance": 2.0,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_se_dip_emerge",
+      "normative_source": "Cavity resonance shielding-effectiveness dip within ±2 dB of analytical slot model; CISPR 32 / FCC Part 15 limit-line margin accurate",
+      "quantity_id": "se_dip_emerge_db",
+      "reference_id": "ref_se_dip_db",
+      "rule": "|se_dip_emerge_db - ref_se_dip_db| <= 2.0",
+      "tolerance": 2.0,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_emc_limit_arrays",
+      "normative_source": "Cavity resonance shielding-effectiveness dip within ±2 dB of analytical slot model; CISPR 32 / FCC Part 15 limit-line margin accurate [deck-defined interpretation of margin accurate]",
+      "quantity_id": "emission_limit_line_max_err_db",
+      "reference_id": null,
+      "rule": "emission_limit_line_max_err_db <= 0.01",
+      "tolerance": 0.01,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_emc_margin_consistency",
+      "normative_source": "Cavity resonance shielding-effectiveness dip within ±2 dB of analytical slot model; CISPR 32 / FCC Part 15 limit-line margin accurate [deck-defined interpretation of margin accurate]",
+      "quantity_id": "emission_margin_calc_max_err_db",
+      "reference_id": null,
+      "rule": "emission_margin_calc_max_err_db <= 0.01 and worst_freq_hz == freqs_hz[argmin(limit_dbuv_m - e_field_dbuv_m)]",
+      "tolerance": 0.01,
+      "tolerance_unit": "dB"
+    }
+  ],
+  "ports": [
+    {
+      "incidence_direction_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "kind": "plane_wave",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.3015,
+            0.2115,
+            0.4515
+          ],
+          "min_m": [
+            -0.3015,
+            -0.2115,
+            -0.1515
+          ]
+        },
+        "description": "1 V/m plane wave propagating along +z with E-field polarized along +y (perpendicular to long slot dimension)",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "se_plane_wave",
+      "phase_deg": 0.0,
+      "polarization_si": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "kind": "lumped_port",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.001,
+            0.001,
+            0.151
+          ],
+          "min_m": [
+            -0.001,
+            -0.001,
+            0.149
+          ]
+        },
+        "description": "50 ohm 1 V lumped port across the 2 mm gap of the y-directed internal dipole at (0, 0, 0.15) m",
+        "direction_si": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "emission_port",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "post": {
+    "emc_limit_mask": "cispr32_class_b",
+    "measurement_distance_m": 3.0,
+    "nf2ff_3d_pattern": true,
+    "sar_averaging": null,
+    "smith_chart": false,
+    "touchstone_export": true
+  },
+  "probes": [
+    {
+      "kind": "e_field_point",
+      "name": "se_e_field_center",
+      "position_si": [
+        0.0,
+        0.0,
+        0.15
+      ]
+    },
+    {
+      "bbox_si": {
+        "max_m": [
+          0.2015,
+          0.1115,
+          0.3515
+        ],
+        "min_m": [
+          -0.2015,
+          -0.1115,
+          -0.0515
+        ]
+      },
+      "kind": "nf2ff_box",
+      "name": "emission_nf2ff_box"
+    }
+  ],
+  "references": [
+    {
+      "formula": "Global minimum of lossless Robinson et al. (1998) SE_dB = -20*log10(|2*vp/v0|) in 600-800 MHz",
+      "id": "ref_se_dip_db",
+      "inputs": {
+        "a_m": 0.3,
+        "b_m": 0.12,
+        "d_m": 0.3,
+        "l_m": 0.1,
+        "p_m": 0.15,
+        "t_m": 0.0015,
+        "w_m": 0.005,
+        "we_m": 0.002174006802,
+        "z0s_ohm": 109.720542448916
+      },
+      "kind": "analytical",
+      "note": "Lossless form; applies equally to openEMS and EMerge.",
+      "quantity_id": "se_dip_openems_db",
+      "source": "M. P. Robinson et al., IEEE Trans. Electromagn. Compat. 40(3), 240-248, Aug. 1998, doi:10.1109/15.709422",
+      "unit": "dB",
+      "value": -36.208244772709,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "Frequency minimizing lossless Robinson et al. SE_dB in 600-800 MHz",
+      "id": "ref_se_dip_freq_hz",
+      "inputs": {
+        "band_within_2db_hi_hz": 703264088.4279109,
+        "band_within_2db_lo_hz": 703033984.5717177,
+        "band_within_2db_width_hz": 230103.85619318485,
+        "f_te101_closed_hz": 706617600.0012774,
+        "fc_te10_hz": 499654096.6666667
+      },
+      "kind": "analytical",
+      "note": "2 dB bandwidth around dip is ~230 kHz; closed-cavity TE101 is 706.618 MHz and TE10 cutoff is 499.654 MHz.",
+      "quantity_id": "se_dip_freq_openems_hz",
+      "source": "Robinson et al. (1998)",
+      "unit": "Hz",
+      "value": 703149001.8075897,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "Robinson et al. (1998) lossless SE_dB at 100, 200, 300, 400, 500, 600, 800, 900, 1000 MHz",
+      "id": "ref_se_spot_table_info",
+      "inputs": {
+        "freqs_hz": [
+          100000000.0,
+          200000000.0,
+          300000000.0,
+          400000000.0,
+          500000000.0,
+          600000000.0,
+          800000000.0,
+          900000000.0,
+          1000000000.0
+        ]
+      },
+      "kind": "analytical",
+      "note": "Information-only broadband SE curve check.",
+      "quantity_id": "se_spot_frequencies_db",
+      "source": "Robinson et al. (1998)",
+      "unit": "dB",
+      "value": [
+        53.793010782566,
+        46.884181331686,
+        41.787366443042,
+        36.833508509086,
+        31.107126420763,
+        22.975738686138,
+        17.396379360916,
+        20.477894120038,
+        20.152441833627
+      ],
+      "verification_status": "computed"
+    },
+    {
+      "formula": "York calculator loss variant (kg and Zg multiplied by 1 + 1/Q - j/Q) with Q = 100",
+      "id": "ref_se_q100_info",
+      "inputs": {
+        "f_dip_q100_hz": 699773783.281652,
+        "q_cavity": 100.0
+      },
+      "kind": "analytical",
+      "note": "Information-only reference showing sensitivity of dip depth to finite cavity Q.",
+      "quantity_id": "se_dip_openems_db",
+      "source": "Robinson et al. (1998) loss variant (York calculator)",
+      "unit": "dB",
+      "value": -8.766578342174,
+      "verification_status": "computed"
+    }
+  ],
+  "runs": [
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.005,
+            "max_timesteps": 2000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0035,
+            "max_timesteps": 3000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0025,
+            "max_timesteps": 4500000,
+            "min_cell_size_m": 0.0005
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "Shielding effectiveness numerator: E_y at cavity centre with slotted enclosure present (100-1000 MHz, 1 MHz step).",
+      "run_id": "openems_se_with_enclosure",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.005,
+            "max_timesteps": 2000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0035,
+            "max_timesteps": 3000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0025,
+            "max_timesteps": 4500000,
+            "min_cell_size_m": 0.0005
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "Shielding effectiveness denominator: free-space E_y at probe location with enclosure removed (100-1000 MHz, 1 MHz step).",
+      "run_id": "openems_se_reference_empty",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 2601,
+      "f_start_hz": 690000000.0,
+      "f_stop_hz": 716000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.005,
+            "max_timesteps": 2000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0035,
+            "max_timesteps": 3000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0025,
+            "max_timesteps": 4500000,
+            "min_cell_size_m": 0.0005
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "High-resolution 10 kHz window around TE101 cavity resonance dip (690-716 MHz) with enclosure present.",
+      "run_id": "openems_se_with_enclosure_dip_window",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 2601,
+      "f_start_hz": 690000000.0,
+      "f_stop_hz": 716000000.0,
+      "geometry_refs": [
+        "air_box"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.005,
+            "max_timesteps": 2000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0035,
+            "max_timesteps": 3000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0025,
+            "max_timesteps": 4500000,
+            "min_cell_size_m": 0.0005
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "High-resolution 10 kHz window (690-716 MHz) reference field with enclosure removed.",
+      "run_id": "openems_se_reference_empty_dip_window",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure",
+        "emission_dipole_pos",
+        "emission_dipole_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.005,
+            "max_timesteps": 2000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0035,
+            "max_timesteps": 3000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0025,
+            "max_timesteps": 4500000,
+            "min_cell_size_m": 0.0005
+          }
+        }
+      ],
+      "port_refs": [
+        "emission_port"
+      ],
+      "probe_refs": [
+        "emission_nf2ff_box"
+      ],
+      "purpose": "Radiated emission run: internal y-directed 60 mm dipole at (0,0,0.15) m evaluated at 3 m in front of slot (0,0,-3.0) m against the deck post mask (post.emc_limit_mask='cispr32_class_b'). The other two masks have their own runs because an emc payload holds one mask.",
+      "run_id": "openems_emission",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "emerge",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.03,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.02,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.0133,
+            "min_element_size_m": 0.001
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "Shielding effectiveness numerator: E_y at cavity centre with slotted enclosure present (100-1000 MHz, 1 MHz step).",
+      "run_id": "emerge_se_with_enclosure",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "emerge",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.03,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.02,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.0133,
+            "min_element_size_m": 0.001
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "Shielding effectiveness denominator: free-space E_y at probe location with enclosure removed (100-1000 MHz, 1 MHz step).",
+      "run_id": "emerge_se_reference_empty",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "emerge",
+      "f_points": 2601,
+      "f_start_hz": 690000000.0,
+      "f_stop_hz": 716000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.03,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.02,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.0133,
+            "min_element_size_m": 0.001
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "High-resolution 10 kHz window around TE101 cavity resonance dip (690-716 MHz) with enclosure present.",
+      "run_id": "emerge_se_with_enclosure_dip_window",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "emerge",
+      "f_points": 2601,
+      "f_start_hz": 690000000.0,
+      "f_stop_hz": 716000000.0,
+      "geometry_refs": [
+        "air_box"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.03,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.02,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.0133,
+            "min_element_size_m": 0.001
+          }
+        }
+      ],
+      "port_refs": [
+        "se_plane_wave"
+      ],
+      "probe_refs": [
+        "se_e_field_center"
+      ],
+      "purpose": "High-resolution 10 kHz window (690-716 MHz) reference field with enclosure removed.",
+      "run_id": "emerge_se_reference_empty_dip_window",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "emerge",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure",
+        "emission_dipole_pos",
+        "emission_dipole_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.03,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.02,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.0133,
+            "min_element_size_m": 0.001
+          }
+        }
+      ],
+      "port_refs": [
+        "emission_port"
+      ],
+      "probe_refs": [
+        "emission_nf2ff_box"
+      ],
+      "purpose": "Radiated emission run: internal y-directed 60 mm dipole at (0,0,0.15) m evaluated at 3 m in front of slot (0,0,-3.0) m against the deck post mask (post.emc_limit_mask='cispr32_class_b'). The other two masks have their own runs because an emc payload holds one mask.",
+      "run_id": "emerge_emission",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure",
+        "emission_dipole_pos",
+        "emission_dipole_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.005,
+            "max_timesteps": 2000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0035,
+            "max_timesteps": 3000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0025,
+            "max_timesteps": 4500000,
+            "min_cell_size_m": 0.0005
+          }
+        }
+      ],
+      "port_refs": [
+        "emission_port"
+      ],
+      "post_overrides": {
+        "emc_limit_mask": "cispr32_class_a"
+      },
+      "probe_refs": [
+        "emission_nf2ff_box"
+      ],
+      "purpose": "Radiated emission pass for mask cispr32_class_a: the same set-up as openems_emission with post_overrides.emc_limit_mask='cispr32_class_a' (EmcPayload.limit_mask_id is one mask per run; results/load has no mask parameter).",
+      "run_id": "openems_emission_cispr32_class_a",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure",
+        "emission_dipole_pos",
+        "emission_dipole_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.005,
+            "max_timesteps": 2000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0035,
+            "max_timesteps": 3000000,
+            "min_cell_size_m": 0.0005
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -60.0,
+            "max_cell_size_m": 0.0025,
+            "max_timesteps": 4500000,
+            "min_cell_size_m": 0.0005
+          }
+        }
+      ],
+      "port_refs": [
+        "emission_port"
+      ],
+      "post_overrides": {
+        "emc_limit_mask": "fcc_part15_class_b"
+      },
+      "probe_refs": [
+        "emission_nf2ff_box"
+      ],
+      "purpose": "Radiated emission pass for mask fcc_part15_class_b: the same set-up as openems_emission with post_overrides.emc_limit_mask='fcc_part15_class_b' (EmcPayload.limit_mask_id is one mask per run; results/load has no mask parameter).",
+      "run_id": "openems_emission_fcc_part15_class_b",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "emerge",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure",
+        "emission_dipole_pos",
+        "emission_dipole_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.03,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.02,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.0133,
+            "min_element_size_m": 0.001
+          }
+        }
+      ],
+      "port_refs": [
+        "emission_port"
+      ],
+      "post_overrides": {
+        "emc_limit_mask": "cispr32_class_a"
+      },
+      "probe_refs": [
+        "emission_nf2ff_box"
+      ],
+      "purpose": "Radiated emission pass for mask cispr32_class_a: the same set-up as emerge_emission with post_overrides.emc_limit_mask='cispr32_class_a' (EmcPayload.limit_mask_id is one mask per run; results/load has no mask parameter).",
+      "run_id": "emerge_emission_cispr32_class_a",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "emerge",
+      "f_points": 901,
+      "f_start_hz": 100000000.0,
+      "f_stop_hz": 1000000000.0,
+      "geometry_refs": [
+        "air_box",
+        "slotted_enclosure",
+        "emission_dipole_pos",
+        "emission_dipole_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0,
+            "max_element_size_m": 0.03,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0,
+            "max_element_size_m": 0.02,
+            "min_element_size_m": 0.001
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5,
+            "max_element_size_m": 0.0133,
+            "min_element_size_m": 0.001
+          }
+        }
+      ],
+      "port_refs": [
+        "emission_port"
+      ],
+      "post_overrides": {
+        "emc_limit_mask": "fcc_part15_class_b"
+      },
+      "probe_refs": [
+        "emission_nf2ff_box"
+      ],
+      "purpose": "Radiated emission pass for mask fcc_part15_class_b: the same set-up as emerge_emission with post_overrides.emc_limit_mask='fcc_part15_class_b' (EmcPayload.limit_mask_id is one mask per run; results/load has no mask parameter).",
+      "run_id": "emerge_emission_fcc_part15_class_b",
+      "solver_version": "pending 1R-08"
+    }
+  ],
+  "schema_version": "1.0.1",
+  "title": "Slotted Metallic Enclosure Shielding Effectiveness and Radiated Emission",
+  "units": "SI"
+}

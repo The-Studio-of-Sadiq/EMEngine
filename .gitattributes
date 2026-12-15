@@ -1,0 +1,21 @@
+# Byte-stable checkouts (CD-022: LF line endings; 1R interim review 2026-12-14).
+#
+# Generated schemas, generated TypeScript, contract fixtures and benchmark decks
+# are compared byte for byte and by SHA-256, so no checkout may rewrite their
+# line endings, whatever core.autocrlf says on the machine.
+
+# Text files are stored and checked out with LF on every platform.
+* text=auto eol=lf
+
+# Binary payloads: never converted, never diffed as text.
+*.glb binary
+*.f32 binary
+*.bin binary
+*.png binary
+*.docx binary
+
+# Trees whose bytes are checked against a generator or a manifest: no conversion at all.
+python/emengine/schema/generated/** -text
+fixtures/contract/** -text
+fixtures/reference/** -text
+benchmarks/decks/** -text

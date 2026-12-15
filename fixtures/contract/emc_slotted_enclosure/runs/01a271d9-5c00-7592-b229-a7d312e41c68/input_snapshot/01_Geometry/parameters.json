@@ -1,0 +1,85 @@
+{
+  "parameters": [
+    {
+      "description": "Cavity width along x",
+      "display_unit": "mm",
+      "evaluated_si": 0.3,
+      "expression": "300mm",
+      "id": "01a271d9-5c00-7ec1-b08c-c53650b875fd",
+      "name": "cavity_a"
+    },
+    {
+      "description": "Cavity height along y",
+      "display_unit": "mm",
+      "evaluated_si": 0.12,
+      "expression": "120mm",
+      "id": "01a271d9-5c00-75ef-acfd-8f3b3838b4e5",
+      "name": "cavity_b"
+    },
+    {
+      "description": "Cavity depth along z",
+      "display_unit": "mm",
+      "evaluated_si": 0.3,
+      "expression": "300mm",
+      "id": "01a271d9-5c00-7870-908b-3b490fa0fa8f",
+      "name": "cavity_d"
+    },
+    {
+      "description": "Wall thickness",
+      "display_unit": "mm",
+      "evaluated_si": 0.0015,
+      "expression": "1.5mm",
+      "id": "01a271d9-5c00-782a-99a0-fcf98e4c3ee7",
+      "name": "wall_t"
+    },
+    {
+      "description": "Slot length along x",
+      "display_unit": "mm",
+      "evaluated_si": 0.1,
+      "expression": "100mm",
+      "id": "01a271d9-5c00-74be-9d53-ff488d7c51b7",
+      "name": "slot_l"
+    },
+    {
+      "description": "Slot width along y",
+      "display_unit": "mm",
+      "evaluated_si": 0.005,
+      "expression": "5mm",
+      "id": "01a271d9-5c00-71a5-bdb8-2883cf71f992",
+      "name": "slot_w"
+    },
+    {
+      "description": "Sweep start frequency",
+      "display_unit": "MHz",
+      "evaluated_si": 100000000.0,
+      "expression": "100MHz",
+      "id": "01a271d9-5c00-76d8-ac53-bc31def97121",
+      "name": "f_start"
+    },
+    {
+      "description": "Sweep stop frequency",
+      "display_unit": "GHz",
+      "evaluated_si": 1000000000.0,
+      "expression": "1GHz",
+      "id": "01a271d9-5c00-7cb9-8309-2bc726cfae0b",
+      "name": "f_stop"
+    },
+    {
+      "description": "Emission measurement distance",
+      "display_unit": "m",
+      "evaluated_si": 3.0,
+      "expression": "3",
+      "id": "01a271d9-5c00-7e43-9ba0-23acb43b8f33",
+      "name": "meas_distance"
+    },
+    {
+      "description": "Closed-cavity TE101 resonance",
+      "display_unit": "MHz",
+      "evaluated_si": 706617600.0012774,
+      "expression": "c0 / 2 * sqrt((1 / cavity_a) ** 2 + (1 / cavity_d) ** 2)",
+      "id": "01a271d9-5c00-73a2-a038-ca0719b3185a",
+      "name": "f_te101"
+    }
+  ],
+  "schema_version": "1.0.1"
+}

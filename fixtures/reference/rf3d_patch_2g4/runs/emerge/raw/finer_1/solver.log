@@ -1,0 +1,193 @@
+2026-12-14 17:24:25.448 +06:00 | INFO     | emerge:<module>:60 - EMerge v3.0.10
+2026-12-14 17:24:25.449 +06:00 | INFO     | emerge:<module>:61 - Importing modules
+0:00:02.813951  WARNING: Trying to assign material None to GeoSurface(Union[GeoSurface_0,inset_feed_line],2,[14]) which is not of type Material. Skipping the assignment.
+0:00:02.854562  INFO   :   Generating default boundary conditions.
+0:00:02.855564  INFO   : Adding PEC to surface tags [22, 23, 24, 25, 26, 27](dim = 2)
+0:00:02.855564  INFO   : Adding PEC to surface tags [13](dim = 2)
+0:00:02.855564  INFO   : Adding PEC to surface tags [14](dim = 2)
+0:00:02.858066  INFO   : Adding AbsorbingBoundary to surface tags [22, 23, 24, 25, 26, 27](dim = 2)
+0:00:02.858066  INFO   : Adding LumpedPort to surface tags [21](dim = 2)
+0:00:02.860078  INFO   : Setting frequency as [2.000e+09 2.002e+09 2.004e+09 2.006e+09 2.008e+09 2.010e+09 2.012e+09
+ 2.014e+09 2.016e+09 2.018e+09 2.020e+09 2.022e+09 2.024e+09 2.026e+09
+ 2.028e+09 2.030e+09 2.032e+09 2.034e+09 2.036e+09 2.038e+09 2.040e+09
+ 2.042e+09 2.044e+09 2.046e+09 2.048e+09 2.050e+09 2.052e+09 2.054e+09
+ 2.056e+09 2.058e+09 2.060e+09 2.062e+09 2.064e+09 2.066e+09 2.068e+09
+ 2.070e+09 2.072e+09 2.074e+09 2.076e+09 2.078e+09 2.080e+09 2.082e+09
+ 2.084e+09 2.086e+09 2.088e+09 2.090e+09 2.092e+09 2.094e+09 2.096e+09
+ 2.098e+09 2.100e+09 2.102e+09 2.104e+09 2.106e+09 2.108e+09 2.110e+09
+ 2.112e+09 2.114e+09 2.116e+09 2.118e+09 2.120e+09 2.122e+09 2.124e+09
+ 2.126e+09 2.128e+09 2.130e+09 2.132e+09 2.134e+09 2.136e+09 2.138e+09
+ 2.140e+09 2.142e+09 2.144e+09 2.146e+09 2.148e+09 2.150e+09 2.152e+09
+ 2.154e+09 2.156e+09 2.158e+09 2.160e+09 2.162e+09 2.164e+09 2.166e+09
+ 2.168e+09 2.170e+09 2.172e+09 2.174e+09 2.176e+09 2.178e+09 2.180e+09
+ 2.182e+09 2.184e+09 2.186e+09 2.188e+09 2.190e+09 2.192e+09 2.194e+09
+ 2.196e+09 2.198e+09 2.200e+09 2.202e+09 2.204e+09 2.206e+09 2.208e+09
+ 2.210e+09 2.212e+09 2.214e+09 2.216e+09 2.218e+09 2.220e+09 2.222e+09
+ 2.224e+09 2.226e+09 2.228e+09 2.230e+09 2.232e+09 2.234e+09 2.236e+09
+ 2.238e+09 2.240e+09 2.242e+09 2.244e+09 2.246e+09 2.248e+09 2.250e+09
+ 2.252e+09 2.254e+09 2.256e+09 2.258e+09 2.260e+09 2.262e+09 2.264e+09
+ 2.266e+09 2.268e+09 2.270e+09 2.272e+09 2.274e+09 2.276e+09 2.278e+09
+ 2.280e+09 2.282e+09 2.284e+09 2.286e+09 2.288e+09 2.290e+09 2.292e+09
+ 2.294e+09 2.296e+09 2.298e+09 2.300e+09 2.302e+09 2.304e+09 2.306e+09
+ 2.308e+09 2.310e+09 2.312e+09 2.314e+09 2.316e+09 2.318e+09 2.320e+09
+ 2.322e+09 2.324e+09 2.326e+09 2.328e+09 2.330e+09 2.332e+09 2.334e+09
+ 2.336e+09 2.338e+09 2.340e+09 2.342e+09 2.344e+09 2.346e+09 2.348e+09
+ 2.350e+09 2.352e+09 2.354e+09 2.356e+09 2.358e+09 2.360e+09 2.362e+09
+ 2.364e+09 2.366e+09 2.368e+09 2.370e+09 2.372e+09 2.374e+09 2.376e+09
+ 2.378e+09 2.380e+09 2.382e+09 2.384e+09 2.386e+09 2.388e+09 2.390e+09
+ 2.392e+09 2.394e+09 2.396e+09 2.398e+09 2.400e+09 2.402e+09 2.404e+09
+ 2.406e+09 2.408e+09 2.410e+09 2.412e+09 2.414e+09 2.416e+09 2.418e+09
+ 2.420e+09 2.422e+09 2.424e+09 2.426e+09 2.428e+09 2.430e+09 2.432e+09
+ 2.434e+09 2.436e+09 2.438e+09 2.440e+09 2.442e+09 2.444e+09 2.446e+09
+ 2.448e+09 2.450e+09 2.452e+09 2.454e+09 2.456e+09 2.458e+09 2.460e+09
+ 2.462e+09 2.464e+09 2.466e+09 2.468e+09 2.470e+09 2.472e+09 2.474e+09
+ 2.476e+09 2.478e+09 2.480e+09 2.482e+09 2.484e+09 2.486e+09 2.488e+09
+ 2.490e+09 2.492e+09 2.494e+09 2.496e+09 2.498e+09 2.500e+09 2.502e+09
+ 2.504e+09 2.506e+09 2.508e+09 2.510e+09 2.512e+09 2.514e+09 2.516e+09
+ 2.518e+09 2.520e+09 2.522e+09 2.524e+09 2.526e+09 2.528e+09 2.530e+09
+ 2.532e+09 2.534e+09 2.536e+09 2.538e+09 2.540e+09 2.542e+09 2.544e+09
+ 2.546e+09 2.548e+09 2.550e+09 2.552e+09 2.554e+09 2.556e+09 2.558e+09
+ 2.560e+09 2.562e+09 2.564e+09 2.566e+09 2.568e+09 2.570e+09 2.572e+09
+ 2.574e+09 2.576e+09 2.578e+09 2.580e+09 2.582e+09 2.584e+09 2.586e+09
+ 2.588e+09 2.590e+09 2.592e+09 2.594e+09 2.596e+09 2.598e+09 2.600e+09
+ 2.602e+09 2.604e+09 2.606e+09 2.608e+09 2.610e+09 2.612e+09 2.614e+09
+ 2.616e+09 2.618e+09 2.620e+09 2.622e+09 2.624e+09 2.626e+09 2.628e+09
+ 2.630e+09 2.632e+09 2.634e+09 2.636e+09 2.638e+09 2.640e+09 2.642e+09
+ 2.644e+09 2.646e+09 2.648e+09 2.650e+09 2.652e+09 2.654e+09 2.656e+09
+ 2.658e+09 2.660e+09 2.662e+09 2.664e+09 2.666e+09 2.668e+09 2.670e+09
+ 2.672e+09 2.674e+09 2.676e+09 2.678e+09 2.680e+09 2.682e+09 2.684e+09
+ 2.686e+09 2.688e+09 2.690e+09 2.692e+09 2.694e+09 2.696e+09 2.698e+09
+ 2.700e+09 2.702e+09 2.704e+09 2.706e+09 2.708e+09 2.710e+09 2.712e+09
+ 2.714e+09 2.716e+09 2.718e+09 2.720e+09 2.722e+09 2.724e+09 2.726e+09
+ 2.728e+09 2.730e+09 2.732e+09 2.734e+09 2.736e+09 2.738e+09 2.740e+09
+ 2.742e+09 2.744e+09 2.746e+09 2.748e+09 2.750e+09 2.752e+09 2.754e+09
+ 2.756e+09 2.758e+09 2.760e+09 2.762e+09 2.764e+09 2.766e+09 2.768e+09
+ 2.770e+09 2.772e+09 2.774e+09 2.776e+09 2.778e+09 2.780e+09 2.782e+09
+ 2.784e+09 2.786e+09 2.788e+09 2.790e+09 2.792e+09 2.794e+09 2.796e+09
+ 2.798e+09 2.800e+09]Hz.
+0:00:02.861078  INFO   : Starting mesh generation phase.
+0:00:02.862077  INFO   : Calling GMSH mesher
+0:00:04.682815  INFO   : Generating internal mesh data.
+0:00:04.995721  INFO   : Finalized mesh data generation!
+0:00:04.998999  INFO   : GMSH Meshing complete! (◮79204, ▲162230)
+[rf3d_patch_2g4_emerge] mesh finer_1: {'tets': 79204, 'tris': 162230, 'edges': 97843, 'nodes': 14818, 'max_element_size_air_m': 0.007137915666666666, 'domain_volume': 'air_box', 'dof_from_mesh_counts': 520146}
+0:00:05.022161  INFO   : Adaptive sweep: solving at ['2.00 GHz', '2.20 GHz', '2.40 GHz', '2.60 GHz', '2.80 GHz']
+0:00:05.022161  INFO   : Starting frequency domain simulation (#tets = 79,204)
+0:00:05.022161  INFO   : Using 2nd Order Mixed (Volakis) basis functions.
+0:00:05.046220  INFO   : Precomputing group 0.
+0:00:07.718385  INFO   : Starting serial solve of 1 jobs.
+0:00:07.863584  INFO   : [p00/t00-j001] Calling Pardiso Solver
+0:01:31.287557  INFO   : [p00/t00-j001] PARDISO LDLT (symmetric): symbolic 8.766s, numeric 73.393s, solve 1.265s
+0:01:31.288564  INFO   : [p00/t00-j001] Elapsed time taken: 83.434 seconds
+0:01:31.312821  INFO   : Precomputing group 1.
+0:01:31.769642  INFO   : Starting serial solve of 1 jobs.
+0:01:31.969570  INFO   : [p00/t00-j002] Calling Pardiso Solver
+0:02:51.244809  INFO   : [p00/t00-j002] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 78.020s, solve 1.242s
+0:02:51.245823  INFO   : [p00/t00-j002] Elapsed time taken: 79.275 seconds
+0:02:51.299967  INFO   : Precomputing group 2.
+0:02:51.627075  INFO   : Starting serial solve of 1 jobs.
+0:02:51.807210  INFO   : [p00/t00-j003] Calling Pardiso Solver
+0:04:22.874706  INFO   : [p00/t00-j003] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 89.521s, solve 1.531s
+0:04:22.876712  INFO   : [p00/t00-j003] Elapsed time taken: 91.070 seconds
+0:04:22.941626  INFO   : Precomputing group 3.
+0:04:24.325932  INFO   : Starting serial solve of 1 jobs.
+0:04:24.630675  INFO   : [p00/t00-j004] Calling Pardiso Solver
+0:05:51.341020  INFO   : [p00/t00-j004] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 85.454s, solve 1.243s
+0:05:51.342022  INFO   : [p00/t00-j004] Elapsed time taken: 86.711 seconds
+0:05:51.364557  INFO   : Precomputing group 4.
+0:05:51.753541  INFO   : Starting serial solve of 1 jobs.
+0:05:51.993834  INFO   : [p00/t00-j005] Calling Pardiso Solver
+0:07:14.537552  INFO   : [p00/t00-j005] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 81.280s, solve 1.252s
+0:07:14.538553  INFO   : [p00/t00-j005] Elapsed time taken: 82.545 seconds
+0:07:14.615987  INFO   : Solving complete
+0:07:14.619762  INFO   : Computing S-parameters
+0:07:14.682801  INFO   : Post Processing simulation frequency = 2.000 GHz
+0:07:14.792920  INFO   : Post Processing simulation frequency = 2.200 GHz
+0:07:14.851763  INFO   : Post Processing simulation frequency = 2.400 GHz
+0:07:14.900576  INFO   : Post Processing simulation frequency = 2.600 GHz
+0:07:14.950811  INFO   : Post Processing simulation frequency = 2.800 GHz
+0:07:14.955418  INFO   : Simulation Complete!
+0:07:14.955418  INFO   : Elapsed time = 429.93 seconds.
+0:07:14.983972  INFO   : Adaptive sweep: 5 samples, estimated error 1.59e+00 (tol 5.0e-03)
+0:07:14.983972  INFO   : Adaptive sweep: solving at ['2.04 GHz']
+0:07:14.984951  INFO   : Starting frequency domain simulation (#tets = 79,204)
+0:07:14.994457  INFO   : Precomputing group 0.
+0:07:15.361168  INFO   : Starting serial solve of 1 jobs.
+0:07:15.546337  INFO   : [p00/t00-j001] Calling Pardiso Solver
+0:08:35.541710  INFO   : [p00/t00-j001] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 78.799s, solve 1.185s
+0:08:35.543107  INFO   : [p00/t00-j001] Elapsed time taken: 79.997 seconds
+0:08:35.567621  INFO   : Solving complete
+0:08:35.569129  INFO   : Computing S-parameters
+0:08:35.632359  INFO   : Post Processing simulation frequency = 2.044 GHz
+0:08:35.649409  INFO   : Simulation Complete!
+0:08:35.649409  INFO   : Elapsed time = 80.67 seconds.
+0:08:35.658890  INFO   : Adaptive sweep: 6 samples, estimated error 1.01e+00 (tol 5.0e-03)
+0:08:35.659982  INFO   : Adaptive sweep: solving at ['2.33 GHz']
+0:08:35.659982  INFO   : Starting frequency domain simulation (#tets = 79,204)
+0:08:35.660982  INFO   : Precomputing group 0.
+0:08:36.097339  INFO   : Starting serial solve of 1 jobs.
+0:08:36.320620  INFO   : [p00/t00-j001] Calling Pardiso Solver
+0:09:53.284935  INFO   : [p00/t00-j001] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 75.811s, solve 1.141s
+0:09:53.286045  INFO   : [p00/t00-j001] Elapsed time taken: 76.965 seconds
+0:09:53.310179  INFO   : Solving complete
+0:09:53.311181  INFO   : Computing S-parameters
+0:09:53.370308  INFO   : Post Processing simulation frequency = 2.325 GHz
+0:09:53.380611  INFO   : Simulation Complete!
+0:09:53.380611  INFO   : Elapsed time = 77.72 seconds.
+0:09:53.389126  INFO   : Adaptive sweep: 7 samples, estimated error 3.06e-01 (tol 5.0e-03)
+0:09:53.389126  INFO   : Adaptive sweep: solving at ['2.34 GHz']
+0:09:53.390127  INFO   : Starting frequency domain simulation (#tets = 79,204)
+0:09:53.390127  INFO   : Precomputing group 0.
+0:09:53.718339  INFO   : Starting serial solve of 1 jobs.
+0:09:53.890738  INFO   : [p00/t00-j001] Calling Pardiso Solver
+0:11:10.046617  INFO   : [p00/t00-j001] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 74.870s, solve 1.272s
+0:11:10.047617  INFO   : [p00/t00-j001] Elapsed time taken: 76.157 seconds
+0:11:10.075120  INFO   : Solving complete
+0:11:10.076119  INFO   : Computing S-parameters
+0:11:10.140539  INFO   : Post Processing simulation frequency = 2.341 GHz
+0:11:10.149576  INFO   : Simulation Complete!
+0:11:10.149576  INFO   : Elapsed time = 76.76 seconds.
+0:11:10.158094  INFO   : Adaptive sweep: 8 samples, estimated error 5.31e-02 (tol 5.0e-03)
+0:11:10.158094  INFO   : Adaptive sweep: solving at ['2.33 GHz']
+0:11:10.159129  INFO   : Starting frequency domain simulation (#tets = 79,204)
+0:11:10.159129  INFO   : Precomputing group 0.
+0:11:10.496184  INFO   : Starting serial solve of 1 jobs.
+0:11:10.670688  INFO   : [p00/t00-j001] Calling Pardiso Solver
+0:12:31.090274  INFO   : [p00/t00-j001] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 78.433s, solve 1.969s
+0:12:31.093788  INFO   : [p00/t00-j001] Elapsed time taken: 80.423 seconds
+0:12:31.134556  INFO   : Solving complete
+0:12:31.137558  INFO   : Computing S-parameters
+0:12:31.216349  INFO   : Post Processing simulation frequency = 2.331 GHz
+0:12:31.240518  INFO   : Simulation Complete!
+0:12:31.240518  INFO   : Elapsed time = 81.08 seconds.
+0:12:31.254428  INFO   : Adaptive sweep: 9 samples, estimated error 9.60e-05 (tol 5.0e-03)
+0:12:31.254428  INFO   : Adaptive sweep: solving at ['2.30 GHz']
+0:12:31.255427  INFO   : Starting frequency domain simulation (#tets = 79,204)
+0:12:31.258428  INFO   : Precomputing group 0.
+0:12:31.954867  INFO   : Starting serial solve of 1 jobs.
+0:12:32.214679  INFO   : [p00/t00-j001] Calling Pardiso Solver
+0:13:53.016953  INFO   : [p00/t00-j001] PARDISO LDLT (symmetric): symbolic 0.000s, numeric 79.456s, solve 1.327s
+0:13:53.018953  INFO   : [p00/t00-j001] Elapsed time taken: 80.804 seconds
+0:13:53.058546  INFO   : Solving complete
+0:13:53.059544  INFO   : Computing S-parameters
+0:13:53.121968  INFO   : Post Processing simulation frequency = 2.298 GHz
+0:13:53.141253  INFO   : Simulation Complete!
+0:13:53.141253  INFO   : Elapsed time = 81.89 seconds.
+0:13:53.153288  INFO   : Adaptive sweep: 10 samples, estimated error 1.50e-04 (tol 5.0e-03)
+0:13:53.153288  INFO   : Adaptive sweep converged with 10 samples.
+[rf3d_patch_2g4_emerge] 10 frequencies solved; f0 = 2.349568e+09 Hz, S11 min = -18.093 dB
+0:13:53.678159  INFO   : Setting frequency as [2349567888.01262]Hz.
+0:13:53.678159  INFO   : Starting frequency domain simulation (#tets = 79,204)
+0:13:53.680157  INFO   : Precomputing group 0.
+0:13:54.051744  INFO   : Starting serial solve of 1 jobs.
+0:13:54.197119  INFO   : [p00/t00-j001] Calling Pardiso Solver
+0:15:26.316384  INFO   : [p00/t00-j001] PARDISO LDLT (symmetric): symbolic 7.111s, numeric 82.592s, solve 2.415s
+0:15:26.321408  INFO   : [p00/t00-j001] Elapsed time taken: 92.124 seconds
+0:15:27.028214  INFO   : Solving complete
+0:15:27.029211  INFO   : Computing S-parameters
+0:15:27.095604  INFO   : Post Processing simulation frequency = 2.350 GHz
+0:15:27.117846  INFO   : Simulation Complete!
+0:15:27.117846  INFO   : Elapsed time = 93.44 seconds.
+0:15:27.128071  INFO   : Selected entry: freq=2349567888.01262
+0:15:27.682598  INFO   : Interpolating 8844 field points
+[rf3d_patch_2g4_emerge] done: f0 = 2.349568e+09 Hz, peak gain = 7.835 dBi, efficiency = 0.9539, peak RSS = 8318 MB

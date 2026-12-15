@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emengine"
+dynamic = ["version"]
+description = "EMEngine kernel: schemas, validation, CAD, RPC"
+requires-python = ">=3.12,<3.13"
+license = "AGPL-3.0-or-later"
+dependencies = [
+  "pydantic==2.14.4",
+  "pygls==3.0.0",
+  "build123d==0.14.0",
+  "cryptography==51.0.1",
+  "pygltflib==1.16.5",
+  "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+# Declared now; CLI and MCP server modules arrive in Stage 3.
+emengine = "emengine.cli.main:main"
+emengine-mcp = "emengine.mcp.server:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "emengine.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["emengine", "emengine.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"emengine.schema.generated.json" = ["*.schema.json"]
+"emengine.schema.generated.typescript" = ["*.ts"]
+"emengine.schema.generated" = ["json/*.schema.json", "typescript/*.ts"]

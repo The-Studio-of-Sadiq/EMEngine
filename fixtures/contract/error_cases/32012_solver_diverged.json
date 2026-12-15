@@ -1,0 +1,32 @@
+{
+  "case_id": "pcb_microstrip_50ohm",
+  "error": {
+    "code": -32012,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32012,
+          "file_rel_path": "04_Mesh_Solver/solver.json",
+          "json_pointer": "",
+          "message": "The time-domain energy grew past the stability limit at timestep 48213.",
+          "node_id": null,
+          "quick_fix": null,
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "The time-domain energy grew past the stability limit at timestep 48213."
+  },
+  "id": "errors-0012",
+  "kind": "request",
+  "method": "emengine/results/load",
+  "params": {
+    "component": null,
+    "freq_hz": null,
+    "offset_si": null,
+    "plane": null,
+    "project_dir": "/emengine-fixtures/pcb_microstrip_50ohm",
+    "query": "sparam",
+    "run_id": "01a271d9-5c00-7bad-8283-5bf0f6ad35e4"
+  }
+}

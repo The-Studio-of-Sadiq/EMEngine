@@ -1,0 +1,130 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {
+    "ErrorCode": {
+      "description": "Frozen JSON-RPC error codes (-32001..-32016) for EMEngine.",
+      "enum": [
+        -32001,
+        -32002,
+        -32003,
+        -32004,
+        -32005,
+        -32006,
+        -32007,
+        -32008,
+        -32009,
+        -32010,
+        -32011,
+        -32012,
+        -32013,
+        -32014,
+        -32015,
+        -32016
+      ],
+      "title": "ErrorCode",
+      "type": "integer"
+    },
+    "QuickFix": {
+      "additionalProperties": false,
+      "description": "Machine-identifiable quick-fix action attached to a diagnostic.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "QuickFix",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Frozen structured validation or runtime diagnostic payload.\n\nA diagnostic always names a file of the project the request addressed\n(CD-060). A failure that concerns no such file (a request without a\nproject, a protocol error, a missing host tool, a package whose signature\ndoes not verify) is reported with an empty ``diagnostics`` list and the\ntext in the error ``message``. A failure of a run as a whole names the\nmodule that configured it (``solver.json``) with pointer ``\"\"``.",
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/ErrorCode"
+    },
+    "file_rel_path": {
+      "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+      "title": "File Rel Path",
+      "type": "string"
+    },
+    "json_pointer": {
+      "pattern": "^(?:/(?:[^~/]|~[01])*)*$(?!\\n)",
+      "title": "Json Pointer",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "node_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Node Id"
+    },
+    "quick_fix": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/QuickFix"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "severity": {
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "severity",
+    "file_rel_path",
+    "json_pointer",
+    "message"
+  ],
+  "title": "Diagnostic",
+  "type": "object",
+  "x-emengine-error-codes": {
+    "CAD_BUILD_FAILED": -32006,
+    "MESH_FAILED": -32007,
+    "OOM_RISK": -32008,
+    "PARAM_CYCLE": -32003,
+    "PARAM_SYNTAX": -32002,
+    "PKG_SIGNATURE_INVALID": -32015,
+    "PROCESS_CRASHED": -32010,
+    "PROCESS_KILLED_OOM": -32009,
+    "SCHEMA_INVALID": -32001,
+    "SOLVER_CANCELLED": -32013,
+    "SOLVER_DIVERGED": -32012,
+    "SOLVER_NOT_FOUND": -32011,
+    "SSH_CONNECTION_FAILED": -32014,
+    "TOPO_REF_UNRESOLVED": -32004,
+    "UNSUPPORTED_FEATURE": -32005,
+    "WRITE_CONFLICT": -32016
+  },
+  "x-emengine-schema-version": "1.0.1"
+}

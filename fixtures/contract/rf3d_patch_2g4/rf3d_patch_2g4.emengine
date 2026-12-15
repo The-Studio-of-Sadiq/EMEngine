@@ -1,0 +1,13 @@
+{
+  "active_solver": "openems",
+  "created_at": "2026-12-14T00:00:00Z",
+  "domain_profile": "rf_3d",
+  "name": "rf3d_patch_2g4",
+  "project_id": "01a271d9-5c00-7f14-92bb-ab3849206dcc",
+  "schema_version": "1.0.1",
+  "units_display": {
+    "angle": "deg",
+    "frequency": "GHz",
+    "length": "mm"
+  }
+}

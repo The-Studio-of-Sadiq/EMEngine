@@ -1,0 +1,18 @@
+{
+  "case_id": "pcb_microstrip_50ohm",
+  "error": {
+    "code": -32015,
+    "data": {
+      "diagnostics": []
+    },
+    "message": "Package 'emengine.pdk.generic-2layer-60mil' 1.1.0 failed Ed25519 signature verification; nothing was installed."
+  },
+  "id": "errors-0015",
+  "kind": "request",
+  "method": "emengine/packages/install",
+  "params": {
+    "package_id": "emengine.pdk.generic-2layer-60mil",
+    "target_project_dir": "/emengine-fixtures/pcb_microstrip_50ohm",
+    "version": "1.1.0"
+  }
+}

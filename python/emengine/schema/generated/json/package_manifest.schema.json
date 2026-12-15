@@ -1,0 +1,60 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {},
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Signed package metadata for the EMEngine package index.",
+  "properties": {
+    "author": {
+      "title": "Author",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "ed25519_sig": {
+      "title": "Ed25519 Sig",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "parametric_model",
+        "material_library",
+        "pdk_stackup",
+        "benchmark_case"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "package_id": {
+      "title": "Package Id",
+      "type": "string"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "package_id",
+    "version",
+    "name",
+    "kind",
+    "author",
+    "sha256",
+    "ed25519_sig",
+    "description"
+  ],
+  "title": "PackageManifest",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

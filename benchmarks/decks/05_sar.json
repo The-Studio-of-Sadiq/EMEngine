@@ -1,0 +1,558 @@
+{
+  "benchmark_id": 5,
+  "boundaries": [
+    {
+      "applies_to": "All six outer faces of air_box",
+      "kind": "pml",
+      "name": "pml_outer",
+      "pml_layers": 8
+    }
+  ],
+  "case_id": "bio_sar_flat_phantom",
+  "constants": {
+    "c0_m_s": 299792458.0,
+    "eta0_ohm": 376.73031341203
+  },
+  "convergence": {
+    "limits": [
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.05,
+        "quantity_id": "sar_1g_w_kg_per_w",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.05,
+        "quantity_id": "sar_10g_w_kg_per_w",
+        "unit": "relative"
+      }
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "deck_format": "emengine.benchmark_deck/1",
+  "deck_hash": "b86d7c8452d58cb21f4a9e6720593de4e1031ea072da49d474159f53e59d7a8c",
+  "domain_profile": "bio_sar",
+  "geometry": [
+    {
+      "kind": "primitive",
+      "material": "vacuum",
+      "name": "air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.0666,
+        "size_x_m": 0.34,
+        "size_y_m": 0.26,
+        "size_z_m": 0.2668
+      },
+      "primitive_type": "box",
+      "priority": 0
+    },
+    {
+      "kind": "primitive",
+      "material": "phantom_shell",
+      "name": "phantom_shell",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.001,
+        "size_x_m": 0.24,
+        "size_y_m": 0.16,
+        "size_z_m": 0.002
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "primitive",
+      "material": "head_liquid_900",
+      "name": "head_liquid",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.075,
+        "size_x_m": 0.24,
+        "size_y_m": 0.16,
+        "size_z_m": 0.15
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "dipole_arm_pos_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.037,
+        "height_m": 0.074,
+        "radius_m": 0.0018
+      },
+      "primitive_type": "cylinder",
+      "priority": 2
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "dipole_arm_pos_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "target": "dipole_arm_pos_raw",
+      "transform_type": "rotate",
+      "translation_m": null
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "dipole_arm_pos",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target": "dipole_arm_pos_rot",
+      "transform_type": "translate",
+      "translation_m": [
+        0.0375,
+        0.0,
+        -0.015
+      ]
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "dipole_arm_neg_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.037,
+        "height_m": 0.074,
+        "radius_m": 0.0018
+      },
+      "primitive_type": "cylinder",
+      "priority": 2
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "dipole_arm_neg_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "target": "dipole_arm_neg_raw",
+      "transform_type": "rotate",
+      "translation_m": null
+    },
+    {
+      "kind": "transform",
+      "material": "pec",
+      "name": "dipole_arm_neg",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target": "dipole_arm_neg_rot",
+      "transform_type": "translate",
+      "translation_m": [
+        -0.0375,
+        0.0,
+        -0.015
+      ]
+    }
+  ],
+  "known_risks": [
+    "head_liquid_900 uses MaterialSpec.eps_r = 4.0 as eps_infinity because the frozen contract does not define a separate eps_infinity field for dispersive_cole_cole materials; the openEMS Material Compiler must treat eps_r as eps_infinity for dispersive kinds (plan/design/contract-decisions.md CD-031).",
+    "IEEE Std 1528-2013 is paywalled and unverified directly against the primary standard text; reference values 10.9 W/kg (1 g) and 6.99 W/kg (10 g) are UNVERIFIED and must be confirmed before Gate 4.",
+    "The physical quarter-wave balun (0.0833 m) is not modelled in this flat-phantom deck."
+  ],
+  "material_compiler": {
+    "evidence": "solver_raw.log must contain the Material Compiler fit-error line",
+    "expected_eps_r": 41.5,
+    "expected_sigma_s_m": 0.97,
+    "f0_hz": 900000000.0,
+    "max_abs_rel_error": 0.001,
+    "mode": "narrowband_lock",
+    "required": true
+  },
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 3.7,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "phantom_shell",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": 1000.0,
+      "dispersive_poles": [
+        {
+          "alpha": 0.0,
+          "delta_eps": 37.576746043823,
+          "tau_s": 8e-12
+        }
+      ],
+      "eps_r": 4.0,
+      "kind": "dispersive_cole_cole",
+      "mu_r": 1.0,
+      "name": "head_liquid_900",
+      "sigma_s_m": 0.885059514205,
+      "tan_d": 0.0
+    }
+  ],
+  "measured_quantities": [
+    {
+      "description": "Peak 1 g spatial-average SAR normalized to 1 W forward power",
+      "id": "sar_1g_w_kg_per_w",
+      "method": "Load the sar payload of run openems_sar_900mhz (post.sar_averaging='ieee_1528_1g', payload mass_g=1) and divide peak_w_kg by forward power P_fwd = P_accepted / (1 - |S11|^2) at the 50 ohm dipole_feed port.",
+      "result_query": "sar",
+      "unit": "W/kg"
+    },
+    {
+      "description": "Peak 10 g spatial-average SAR normalized to 1 W forward power",
+      "id": "sar_10g_w_kg_per_w",
+      "method": "Load the sar payload of run openems_sar_900mhz_10g (post_overrides.sar_averaging='ieee_1528_10g', payload mass_g=10) and divide peak_w_kg by forward power P_fwd = P_accepted / (1 - |S11|^2) at the 50 ohm dipole_feed port.",
+      "result_query": "sar",
+      "unit": "W/kg"
+    },
+    {
+      "description": "Material Compiler narrowband fit error logged in solver_raw.log",
+      "id": "material_compiler_fit_error",
+      "method": "Parse solver_raw.log of run openems_sar_900mhz for the Material Compiler narrowband_lock fit-error line at 900 MHz confirming eps_r = 41.5 and sigma = 0.97 S/m within 0.001.",
+      "result_query": null,
+      "source": "solver_raw_log",
+      "unit": "relative"
+    }
+  ],
+  "parameters": {
+    "air_margin_m": 0.05,
+    "balun_height_not_modelled_m": 0.0833,
+    "dipole_arm_center_x_m": 0.0375,
+    "dipole_arm_length_m": 0.074,
+    "dipole_axis_z_m": -0.015,
+    "dipole_feed_gap_m": 0.001,
+    "dipole_overall_length_m": 0.149,
+    "dipole_radius_m": 0.0018,
+    "dipole_to_liquid_surface_m": 0.015,
+    "f0_hz": 900000000.0,
+    "liquid_alpha": 0.0,
+    "liquid_delta_eps": 37.576746043823,
+    "liquid_density_kg_m3": 1000.0,
+    "liquid_depth_z_m": 0.15,
+    "liquid_eps_inf": 4.0,
+    "liquid_length_y_m": 0.16,
+    "liquid_sigma_s_m": 0.885059514205,
+    "liquid_tau_s": 8e-12,
+    "liquid_width_x_m": 0.24,
+    "pml_layers": 8,
+    "shell_eps_r": 3.7,
+    "shell_thickness_m": 0.002,
+    "target_eps_r_at_f0": 41.5,
+    "target_sigma_s_m_at_f0": 0.97,
+    "z0_target_ohm": 50.0
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "id": "pass_sar_1g",
+      "normative_source": "Material Compiler active; 1g and 10g peak spatial-average SAR within ±10% of reference",
+      "quantity_id": "sar_1g_w_kg_per_w",
+      "reference_id": "ref_sar_1g",
+      "rule": "|sar_1g_w_kg_per_w - ref_sar_1g| / ref_sar_1g <= 0.10",
+      "tolerance": 0.1,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_sar_10g",
+      "normative_source": "Material Compiler active; 1g and 10g peak spatial-average SAR within ±10% of reference",
+      "quantity_id": "sar_10g_w_kg_per_w",
+      "reference_id": "ref_sar_10g",
+      "rule": "|sar_10g_w_kg_per_w - ref_sar_10g| / ref_sar_10g <= 0.10",
+      "tolerance": 0.1,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_material_compiler",
+      "normative_source": "Material Compiler active; 1g and 10g peak spatial-average SAR within ±10% of reference",
+      "quantity_id": "material_compiler_fit_error",
+      "reference_id": null,
+      "rule": "material_compiler_fit_error <= 0.001",
+      "tolerance": 0.001,
+      "tolerance_unit": "relative"
+    }
+  ],
+  "ports": [
+    {
+      "kind": "lumped_port",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.0005,
+            0.0018,
+            -0.0132
+          ],
+          "min_m": [
+            -0.0005,
+            -0.0018,
+            -0.0168
+          ]
+        },
+        "description": "50 ohm lumped port across the 1 mm dipole feed gap centred at (0, 0, -0.015) m along +x",
+        "direction_si": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "dipole_feed",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "post": {
+    "emc_limit_mask": null,
+    "measurement_distance_m": 3.0,
+    "nf2ff_3d_pattern": false,
+    "sar_averaging": "ieee_1528_1g",
+    "smith_chart": true,
+    "touchstone_export": true
+  },
+  "probes": [
+    {
+      "bbox_si": {
+        "max_m": [
+          0.12,
+          0.08,
+          0.15
+        ],
+        "min_m": [
+          -0.12,
+          -0.08,
+          0.0
+        ]
+      },
+      "kind": "sar_box",
+      "name": "sar_1g_box",
+      "sar_mass_g": 1
+    },
+    {
+      "bbox_si": {
+        "max_m": [
+          0.12,
+          0.08,
+          0.15
+        ],
+        "min_m": [
+          -0.12,
+          -0.08,
+          0.0
+        ]
+      },
+      "kind": "sar_box",
+      "name": "sar_10g_box",
+      "sar_mass_g": 10
+    }
+  ],
+  "references": [
+    {
+      "formula": "IEEE Std 1528-2013 flat-phantom dipole validation target at 900 MHz, s = 15 mm, 1 W forward power",
+      "id": "ref_sar_1g",
+      "inputs": {
+        "dipole_diameter_m": 0.0036,
+        "dipole_length_m": 0.149,
+        "liquid_eps_r": 41.5,
+        "liquid_sigma_s_m": 0.97,
+        "s_m": 0.015,
+        "shell_thickness_m": 0.002
+      },
+      "kind": "published",
+      "note": "The standard is paywalled and was not read; values are corroborated only by secondary sources (dipole calibration reports citing IEEE 1528 / IEC 62209). Must be confirmed against the standard before Gate 4. Setup parameters secondary: Kartal Dogan, Celep, Ogan, Pamukkale Univ. J. Eng. Sci. 20(8) 310-313, 2014, doi 10.5505/pajes.2014.32767 (Table 1 cites IEEE 1528); Remcom XFdtd flat-phantom application note (IEEE 1528-2003).",
+      "quantity_id": "sar_1g_w_kg_per_w",
+      "source": "IEEE Std 1528-2013 system-validation numerical target values, 900 MHz, flat phantom, s = 15 mm, normalised to 1 W forward power",
+      "unit": "W/kg",
+      "value": 10.9,
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "formula": "IEEE Std 1528-2013 flat-phantom dipole validation target at 900 MHz, s = 15 mm, 1 W forward power",
+      "id": "ref_sar_10g",
+      "inputs": {
+        "dipole_diameter_m": 0.0036,
+        "dipole_length_m": 0.149,
+        "liquid_eps_r": 41.5,
+        "liquid_sigma_s_m": 0.97,
+        "s_m": 0.015,
+        "shell_thickness_m": 0.002
+      },
+      "kind": "published",
+      "note": "The standard is paywalled and was not read; values are corroborated only by secondary sources (dipole calibration reports citing IEEE 1528 / IEC 62209). Must be confirmed against the standard before Gate 4. Setup parameters secondary: Kartal Dogan, Celep, Ogan, Pamukkale Univ. J. Eng. Sci. 20(8) 310-313, 2014, doi 10.5505/pajes.2014.32767 (Table 1 cites IEEE 1528); Remcom XFdtd flat-phantom application note (IEEE 1528-2003).",
+      "quantity_id": "sar_10g_w_kg_per_w",
+      "source": "IEEE Std 1528-2013 system-validation numerical target values, 900 MHz, flat phantom, s = 15 mm, normalised to 1 W forward power",
+      "unit": "W/kg",
+      "value": 6.99,
+      "verification_status": "UNVERIFIED"
+    }
+  ],
+  "runs": [
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 1,
+      "f_start_hz": 900000000.0,
+      "f_stop_hz": 900000000.0,
+      "geometry_refs": [
+        "air_box",
+        "phantom_shell",
+        "head_liquid",
+        "dipole_arm_pos",
+        "dipole_arm_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.002,
+            "min_cell_size_m": 0.0005,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 26.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.0015,
+            "min_cell_size_m": 0.0004,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 40.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.001,
+            "min_cell_size_m": 0.0003,
+            "thirds_rule": true
+          }
+        }
+      ],
+      "port_refs": [
+        "dipole_feed"
+      ],
+      "probe_refs": [
+        "sar_1g_box",
+        "sar_10g_box"
+      ],
+      "purpose": "Single-frequency 900 MHz openEMS FDTD run with narrowband Material Compiler lock. It uses the deck post settings (post.sar_averaging='ieee_1528_1g'), so its sar payload is the 1 g result.",
+      "run_id": "openems_sar_900mhz",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "pml_outer"
+      ],
+      "engine": "openems",
+      "f_points": 1,
+      "f_start_hz": 900000000.0,
+      "f_stop_hz": 900000000.0,
+      "geometry_refs": [
+        "air_box",
+        "phantom_shell",
+        "head_liquid",
+        "dipole_arm_pos",
+        "dipole_arm_neg"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.002,
+            "min_cell_size_m": 0.0005,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 26.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.0015,
+            "min_cell_size_m": 0.0004,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 40.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.001,
+            "min_cell_size_m": 0.0003,
+            "thirds_rule": true
+          }
+        }
+      ],
+      "port_refs": [
+        "dipole_feed"
+      ],
+      "post_overrides": {
+        "sar_averaging": "ieee_1528_10g"
+      },
+      "probe_refs": [
+        "sar_1g_box",
+        "sar_10g_box"
+      ],
+      "purpose": "Second pass for the 10 g result: the same set-up as openems_sar_900mhz with post_overrides.sar_averaging='ieee_1528_10g'. The contract returns one averaging mass per run (SarPayload.mass_g; results/load has no mass parameter).",
+      "run_id": "openems_sar_900mhz_10g",
+      "solver_version": "pending 1R-08"
+    }
+  ],
+  "schema_version": "1.0.1",
+  "title": "IEEE 1528 Flat-Phantom Dipole SAR Validation (900 MHz)",
+  "units": "SI"
+}

@@ -1,0 +1,38 @@
+{
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "id": "01a271d9-5c00-7cd4-842b-a28b41db3387",
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 2.2,
+      "id": "01a271d9-5c00-73b3-a79c-fd0a0d37753d",
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "substrate_er2p2",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0009
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "id": "01a271d9-5c00-7a24-b387-2498796abe00",
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    }
+  ],
+  "schema_version": "1.0.1"
+}

@@ -1,0 +1,4 @@
+EMEngine synthetic contract fixture: wire_dipole_halfwave
+engine=nec2c version=synthetic-contract-1.0.1
+No solver was executed; this log exists so that log tailing can be exercised.
+exit_code=0

@@ -1,0 +1,206 @@
+{
+  "boundaries": [
+    {
+      "assigned_faces": [
+        {
+          "area_si": 0.255069,
+          "centroid_si": [
+            -0.3015,
+            0.0,
+            0.15
+          ],
+          "node_id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+          "normal_si": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-x"
+        },
+        {
+          "area_si": 0.255069,
+          "centroid_si": [
+            0.3015,
+            0.0,
+            0.15
+          ],
+          "node_id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+          "normal_si": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+x"
+        },
+        {
+          "area_si": 0.363609,
+          "centroid_si": [
+            0.0,
+            -0.2115,
+            0.15
+          ],
+          "node_id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+          "normal_si": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-y"
+        },
+        {
+          "area_si": 0.363609,
+          "centroid_si": [
+            0.0,
+            0.2115,
+            0.15
+          ],
+          "node_id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+          "normal_si": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+y"
+        },
+        {
+          "area_si": 0.255069,
+          "centroid_si": [
+            0.0,
+            0.0,
+            -0.1515
+          ],
+          "node_id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+          "normal_si": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-z"
+        },
+        {
+          "area_si": 0.255069,
+          "centroid_si": [
+            0.0,
+            0.0,
+            0.4515
+          ],
+          "node_id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+          "normal_si": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+z"
+        }
+      ],
+      "id": "01a271d9-5c00-797c-9420-b65985085e4e",
+      "kind": "pml",
+      "name": "pml_outer",
+      "pml_layers": 8
+    }
+  ],
+  "ports": [
+    {
+      "id": "01a271d9-5c00-7360-86c0-938976e24161",
+      "incidence_direction_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "kind": "plane_wave",
+      "mode_count": 1,
+      "name": "se_plane_wave",
+      "phase_deg": 0.0,
+      "polarization_si": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "target": {
+        "area_si": 0.255069,
+        "centroid_si": [
+          0.0,
+          0.0,
+          -0.1515
+        ],
+        "node_id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+        "normal_si": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "selector_kind": "semantic_tag",
+        "semantic_tag": "-z"
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "id": "01a271d9-5c00-76aa-a81f-7ae6d3860f94",
+      "incidence_direction_si": null,
+      "kind": "lumped_port",
+      "mode_count": 1,
+      "name": "emission_port",
+      "phase_deg": 0.0,
+      "polarization_si": null,
+      "target": {
+        "area_si": 4e-06,
+        "centroid_si": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "node_id": "01a271d9-5c00-7897-af2e-82355bb6e860",
+        "normal_si": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "selector_kind": "geometric_signature",
+        "semantic_tag": null
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "probes": [
+    {
+      "bbox_si": null,
+      "id": "01a271d9-5c00-78bb-b7c5-25856603c8ef",
+      "kind": "e_field_point",
+      "name": "se_e_field_center",
+      "position_si": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "sar_mass_g": null
+    },
+    {
+      "bbox_si": {
+        "max_m": [
+          0.2015,
+          0.1115,
+          0.3515
+        ],
+        "min_m": [
+          -0.2015,
+          -0.1115,
+          -0.0515
+        ]
+      },
+      "id": "01a271d9-5c00-7b53-9df0-e7865080040e",
+      "kind": "nf2ff_box",
+      "name": "emission_nf2ff_box",
+      "position_si": null,
+      "sar_mass_g": null
+    }
+  ],
+  "schema_version": "1.0.1"
+}

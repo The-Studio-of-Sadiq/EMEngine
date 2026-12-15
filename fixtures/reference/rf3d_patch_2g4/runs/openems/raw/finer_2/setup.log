@@ -1,0 +1,77 @@
+openEMS - verbose level 1
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Multithreaded operator using 8 threads.
+Operator::InitDataStorage(): Storing epsR material data...
+Operator::InitDataStorage(): Storing muR material data...
+Compressing the FDTD operator... this may take a while...
+------- Stat: FDTD Operator -------
+Dimensions		: 179x170x104 = 3164720 Cells (3.16472 MCells)
+Size of Operator	: 151906560 Byte (144.869 MiB) 
+Size of Field-Data	: 75953280 Byte (72.4347 MiB) 
+-----------------------------------
+Background materials (epsR/mueR/kappa/sigma): 1/1/0/0
+-----------------------------------
+Number of PEC edges	: 22059
+in x direction		: 11020
+in y direction		: 11039
+in z direction		: 0
+-----------------------------------
+Timestep (s)		: 4.64594e-13
+Timestep method name	: Rennings_2
+Nyquist criteria (TS)	: 384
+Nyquist criteria (s)	: 1.78404e-10
+-----------------------------------
+SSE compression enabled	: yes
+Unique SSE operators	: 96593
+-----------------------------------
+-----------------------------------
+--- Excitation Extension ---
+Voltage excitations	: 63	 (0, 0, 63)
+Current excitations	: 0	 (0, 0, 0)
+Excitation Length (TS)	: 15416
+Excitation Length (s)	: 7.16218e-09
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,0] to [8,169,103]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [170,0,0] to [178,169,103]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,0,0] to [169,8,103]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,161,0] to [169,169,103]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,0] to [169,160,8]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,95] to [169,160,103]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Series/Parallel Lumped RLC load ---
+Active cells		: 0
+-----------------------------------
+Creation time for operator: 8.75949 s
+FDTD simulation size: 179x170x104 --> 3.16472e+06 FDTD cells 
+FDTD timestep is: 4.64594e-13 s; Nyquist rate: 384 timesteps @2.80263e+09 Hz
+Excitation signal length is: 15416 timesteps (7.16218e-09s)
+Max. number of timesteps: 1000000 ( --> 64.8677 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Multithreaded engine using 1 threads. Utilization: (179)
+Setting up processing...
+Operator::CleanupMaterialStorage(): Delete epsR material data...
+Operator::CleanupMaterialStorage(): Delete mueR material data...

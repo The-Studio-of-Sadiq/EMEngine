@@ -1,0 +1,178 @@
+{
+  "boundaries": [
+    {
+      "assigned_faces": [
+        {
+          "area_si": 0.0228,
+          "centroid_si": [
+            -0.095,
+            0.0,
+            0.02
+          ],
+          "node_id": "01a271d9-5c00-7537-8835-e20770ee3ca1",
+          "normal_si": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-x"
+        },
+        {
+          "area_si": 0.0228,
+          "centroid_si": [
+            0.095,
+            0.0,
+            0.02
+          ],
+          "node_id": "01a271d9-5c00-7537-8835-e20770ee3ca1",
+          "normal_si": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+x"
+        },
+        {
+          "area_si": 0.0228,
+          "centroid_si": [
+            0.0,
+            -0.095,
+            0.02
+          ],
+          "node_id": "01a271d9-5c00-7537-8835-e20770ee3ca1",
+          "normal_si": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-y"
+        },
+        {
+          "area_si": 0.0228,
+          "centroid_si": [
+            0.0,
+            0.095,
+            0.02
+          ],
+          "node_id": "01a271d9-5c00-7537-8835-e20770ee3ca1",
+          "normal_si": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+y"
+        },
+        {
+          "area_si": 0.0361,
+          "centroid_si": [
+            0.0,
+            0.0,
+            -0.04
+          ],
+          "node_id": "01a271d9-5c00-7537-8835-e20770ee3ca1",
+          "normal_si": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-z"
+        },
+        {
+          "area_si": 0.0361,
+          "centroid_si": [
+            0.0,
+            0.0,
+            0.08
+          ],
+          "node_id": "01a271d9-5c00-7537-8835-e20770ee3ca1",
+          "normal_si": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+z"
+        }
+      ],
+      "id": "01a271d9-5c00-7844-bac0-1c68d232e238",
+      "kind": "pml",
+      "name": "radiation_pml",
+      "pml_layers": 8
+    },
+    {
+      "assigned_faces": [],
+      "id": "01a271d9-5c00-7915-948a-0d4da7441b3e",
+      "kind": "periodic",
+      "name": "array_lattice_unassigned",
+      "pml_layers": 0
+    }
+  ],
+  "ports": [
+    {
+      "id": "01a271d9-5c00-7ec9-ac45-10606c64d094",
+      "incidence_direction_si": null,
+      "kind": "lumped_port",
+      "mode_count": 1,
+      "name": "feed_port",
+      "phase_deg": 0.0,
+      "polarization_si": null,
+      "target": {
+        "area_si": 7.6545e-06,
+        "centroid_si": [
+          0.0,
+          -0.05,
+          0.0007875
+        ],
+        "node_id": "01a271d9-5c00-7e2f-8ed1-c2a6bf23270c",
+        "normal_si": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "selector_kind": "geometric_signature",
+        "semantic_tag": null
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "probes": [
+    {
+      "bbox_si": {
+        "max_m": [
+          0.085,
+          0.085,
+          0.07
+        ],
+        "min_m": [
+          -0.085,
+          -0.085,
+          -0.03
+        ]
+      },
+      "id": "01a271d9-5c00-7a5a-8d4d-1e570bf32abe",
+      "kind": "nf2ff_box",
+      "name": "nf2ff_box",
+      "position_si": null,
+      "sar_mass_g": null
+    },
+    {
+      "bbox_si": null,
+      "id": "01a271d9-5c00-73d5-9eff-5fe987aca27c",
+      "kind": "h_field_point",
+      "name": "h_under_patch",
+      "position_si": [
+        0.0,
+        0.0,
+        0.0007875
+      ],
+      "sar_mass_g": null
+    }
+  ],
+  "schema_version": "1.0.1"
+}

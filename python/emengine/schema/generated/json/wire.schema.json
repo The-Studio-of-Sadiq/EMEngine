@@ -1,0 +1,4014 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {
+    "BooleanNode": {
+      "additionalProperties": false,
+      "description": "Boolean CSG operation combining target and tool geometry nodes.",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "boolean",
+          "default": "boolean",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "union",
+            "cut",
+            "intersect"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "target_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "tool_ids": {
+          "items": {
+            "format": "uuid7",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+            "type": "string"
+          },
+          "title": "Tool Ids",
+          "type": "array"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "operation",
+        "target_id",
+        "tool_ids",
+        "kind"
+      ],
+      "title": "BooleanNode",
+      "type": "object"
+    },
+    "BoundarySpec": {
+      "additionalProperties": false,
+      "description": "Boundary condition specification assigned to topological faces.\n\n``impedance`` and ``periodic`` carry no data in 1.0.1 (no surface impedance,\nno paired faces or phase shift). They are deferred (CD-050): a boundary of\neither kind with at least one assigned face is ``UNSUPPORTED_FEATURE`` in\n``project/validate``; one with no assigned face has no effect.",
+      "properties": {
+        "assigned_faces": {
+          "items": {
+            "$ref": "#/$defs/TopologicalRef"
+          },
+          "title": "Assigned Faces",
+          "type": "array"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pml",
+            "mur_abc",
+            "pec",
+            "pmc",
+            "impedance",
+            "periodic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "pml_layers": {
+          "default": 8,
+          "title": "Pml Layers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "title": "BoundarySpec",
+      "type": "object"
+    },
+    "BoundingBoxSI": {
+      "additionalProperties": false,
+      "description": "Axis-aligned 3D bounding box in SI metres (``min_m <= max_m`` on every axis).",
+      "properties": {
+        "max_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Max M",
+          "type": "array"
+        },
+        "min_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Min M",
+          "type": "array"
+        }
+      },
+      "required": [
+        "min_m",
+        "max_m"
+      ],
+      "title": "BoundingBoxSI",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "description": "Frozen structured validation or runtime diagnostic payload.\n\nA diagnostic always names a file of the project the request addressed\n(CD-060). A failure that concerns no such file (a request without a\nproject, a protocol error, a missing host tool, a package whose signature\ndoes not verify) is reported with an empty ``diagnostics`` list and the\ntext in the error ``message``. A failure of a run as a whole names the\nmodule that configured it (``solver.json``) with pointer ``\"\"``.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "file_rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Rel Path",
+          "type": "string"
+        },
+        "json_pointer": {
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$(?!\\n)",
+          "title": "Json Pointer",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "node_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Node Id"
+        },
+        "quick_fix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuickFix"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "file_rel_path",
+        "json_pointer",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "EdaImportParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/eda/import``.",
+      "properties": {
+        "file_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Path",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "kicad_pcb",
+            "gdsii"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        },
+        "stackup_preset": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stackup Preset"
+        }
+      },
+      "required": [
+        "project_dir",
+        "file_path",
+        "format"
+      ],
+      "title": "EdaImportParams",
+      "type": "object"
+    },
+    "EdaImportResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/eda/import``.",
+      "properties": {
+        "candidate_ports": {
+          "items": {
+            "$ref": "#/$defs/PortSpec"
+          },
+          "title": "Candidate Ports",
+          "type": "array"
+        },
+        "geometry_node_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Geometry Node Id",
+          "type": "string"
+        },
+        "imported_layers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Imported Layers",
+          "type": "array"
+        },
+        "stackup_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Stackup Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stackup_path",
+        "imported_layers",
+        "geometry_node_id",
+        "candidate_ports"
+      ],
+      "title": "EdaImportResult",
+      "type": "object"
+    },
+    "EmcPayload": {
+      "additionalProperties": false,
+      "description": "EMC radiated emission spectrum payload returned for ``query='emc'``.",
+      "properties": {
+        "e_field_dbuv_m": {
+          "items": {
+            "type": "number"
+          },
+          "title": "E Field Dbuv M",
+          "type": "array"
+        },
+        "freqs_hz": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Freqs Hz",
+          "type": "array"
+        },
+        "limit_dbuv_m": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Limit Dbuv M",
+          "type": "array"
+        },
+        "limit_mask_id": {
+          "minLength": 1,
+          "title": "Limit Mask Id",
+          "type": "string"
+        },
+        "min_margin_db": {
+          "title": "Min Margin Db",
+          "type": "number"
+        },
+        "worst_freq_hz": {
+          "title": "Worst Freq Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "freqs_hz",
+        "e_field_dbuv_m",
+        "limit_mask_id",
+        "limit_dbuv_m",
+        "min_margin_db",
+        "worst_freq_hz"
+      ],
+      "title": "EmcPayload",
+      "type": "object"
+    },
+    "ErrorCode": {
+      "description": "Frozen JSON-RPC error codes (-32001..-32016) for EMEngine.",
+      "enum": [
+        -32001,
+        -32002,
+        -32003,
+        -32004,
+        -32005,
+        -32006,
+        -32007,
+        -32008,
+        -32009,
+        -32010,
+        -32011,
+        -32012,
+        -32013,
+        -32014,
+        -32015,
+        -32016
+      ],
+      "title": "ErrorCode",
+      "type": "integer"
+    },
+    "ExcitationBoundarySetup": {
+      "additionalProperties": false,
+      "description": "Root container for ``03_Boundaries_Ports/setup.json``.",
+      "properties": {
+        "boundaries": {
+          "items": {
+            "$ref": "#/$defs/BoundarySpec"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        },
+        "ports": {
+          "items": {
+            "$ref": "#/$defs/PortSpec"
+          },
+          "title": "Ports",
+          "type": "array"
+        },
+        "probes": {
+          "items": {
+            "$ref": "#/$defs/ProbeSpec"
+          },
+          "title": "Probes",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "title": "ExcitationBoundarySetup",
+      "type": "object"
+    },
+    "FieldSlicePayload": {
+      "additionalProperties": false,
+      "description": "2D field slice descriptor returned for ``query='field_slice'``.\n\n``u_axis_m`` and ``v_axis_m`` are per-sample step vectors in metres:\nsample ``(i, j)`` sits at ``origin_m + i*u_axis_m + j*v_axis_m`` and is\nstored at index ``i + nx*j`` of the little-endian float32 file (CD-041).",
+      "properties": {
+        "data_f32_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Data F32 Path",
+          "type": "string"
+        },
+        "freq_hz": {
+          "exclusiveMinimum": 0.0,
+          "title": "Freq Hz",
+          "type": "number"
+        },
+        "max_val": {
+          "title": "Max Val",
+          "type": "number"
+        },
+        "min_val": {
+          "title": "Min Val",
+          "type": "number"
+        },
+        "nx": {
+          "minimum": 1,
+          "title": "Nx",
+          "type": "integer"
+        },
+        "ny": {
+          "minimum": 1,
+          "title": "Ny",
+          "type": "integer"
+        },
+        "origin_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin M",
+          "type": "array"
+        },
+        "u_axis_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "U Axis M",
+          "type": "array"
+        },
+        "v_axis_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "V Axis M",
+          "type": "array"
+        }
+      },
+      "required": [
+        "freq_hz",
+        "nx",
+        "ny",
+        "origin_m",
+        "u_axis_m",
+        "v_axis_m",
+        "min_val",
+        "max_val",
+        "data_f32_path"
+      ],
+      "title": "FieldSlicePayload",
+      "type": "object"
+    },
+    "GeometryBuildParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/geometry/build``.",
+      "properties": {
+        "changed_node_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "uuid7",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Changed Node Ids"
+        },
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir"
+      ],
+      "title": "GeometryBuildParams",
+      "type": "object"
+    },
+    "GeometryBuildResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/geometry/build``.",
+      "properties": {
+        "bbox_si": {
+          "$ref": "#/$defs/BoundingBoxSI"
+        },
+        "build_ms": {
+          "minimum": 0.0,
+          "title": "Build Ms",
+          "type": "number"
+        },
+        "face_map": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TopologicalRef"
+          },
+          "propertyNames": {
+            "pattern": "^(0|[1-9][0-9]*)$(?!\\n)"
+          },
+          "title": "Face Map",
+          "type": "object"
+        },
+        "mesh_binary_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Mesh Binary Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mesh_binary_path",
+        "face_map",
+        "bbox_si",
+        "build_ms"
+      ],
+      "title": "GeometryBuildResult",
+      "type": "object"
+    },
+    "GeometryDAG": {
+      "additionalProperties": false,
+      "description": "Root container for ``01_Geometry/geometry.json``.",
+      "properties": {
+        "nodes": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "boolean": "#/$defs/BooleanNode",
+                "import_cad": "#/$defs/ImportCadNode",
+                "import_eda": "#/$defs/ImportEdaNode",
+                "primitive": "#/$defs/PrimitiveNode",
+                "transform": "#/$defs/TransformNode",
+                "voxel_phantom": "#/$defs/VoxelPhantomNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/PrimitiveNode"
+              },
+              {
+                "$ref": "#/$defs/BooleanNode"
+              },
+              {
+                "$ref": "#/$defs/TransformNode"
+              },
+              {
+                "$ref": "#/$defs/ImportCadNode"
+              },
+              {
+                "$ref": "#/$defs/ImportEdaNode"
+              },
+              {
+                "$ref": "#/$defs/VoxelPhantomNode"
+              }
+            ]
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "title": "GeometryDAG",
+      "type": "object"
+    },
+    "GeometryUpdatedParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/geometry/updated`` notification.",
+      "properties": {
+        "bbox_si": {
+          "$ref": "#/$defs/BoundingBoxSI"
+        },
+        "face_map": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TopologicalRef"
+          },
+          "propertyNames": {
+            "pattern": "^(0|[1-9][0-9]*)$(?!\\n)"
+          },
+          "title": "Face Map",
+          "type": "object"
+        },
+        "mesh_binary_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Mesh Binary Path",
+          "type": "string"
+        },
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir",
+        "mesh_binary_path",
+        "face_map",
+        "bbox_si"
+      ],
+      "title": "GeometryUpdatedParams",
+      "type": "object"
+    },
+    "HealthParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/health`` (empty object).",
+      "properties": {},
+      "title": "HealthParams",
+      "type": "object"
+    },
+    "HealthResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/health``.\n\n``schema_version`` is the wire version the kernel speaks (CD-054); the\nclient compares it with its own generated ``SCHEMA_VERSION`` in the startup\nhandshake. It is required: a kernel must state its version. There is no\nnegotiation in 1.0.1: a document or payload that states another\n``schema_version`` is refused as ``SCHEMA_INVALID`` at the pointer of that\nmember, so a client tells a version mismatch from corrupt data by the\npointer ``/schema_version``. ``runtimes``\nhas no Palace flag; a client must not gate ``palace_local``/``palace_ssh``\non this response (CD-061).",
+      "properties": {
+        "python_version": {
+          "minLength": 1,
+          "title": "Python Version",
+          "type": "string"
+        },
+        "runtimes": {
+          "$ref": "#/$defs/HealthRuntimes"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "python_version",
+        "runtimes"
+      ],
+      "title": "HealthResult",
+      "type": "object"
+    },
+    "HealthRuntimes": {
+      "additionalProperties": false,
+      "description": "Availability flags for the isolated kernel and solver runtimes.",
+      "properties": {
+        "build123d": {
+          "title": "Build123D",
+          "type": "boolean"
+        },
+        "emerge": {
+          "title": "Emerge",
+          "type": "boolean"
+        },
+        "gmsh": {
+          "title": "Gmsh",
+          "type": "boolean"
+        },
+        "kernel": {
+          "title": "Kernel",
+          "type": "boolean"
+        },
+        "nec2c": {
+          "title": "Nec2C",
+          "type": "boolean"
+        },
+        "openems": {
+          "title": "Openems",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kernel",
+        "emerge",
+        "openems",
+        "nec2c",
+        "gmsh",
+        "build123d"
+      ],
+      "title": "HealthRuntimes",
+      "type": "object"
+    },
+    "ImportCadNode": {
+      "additionalProperties": false,
+      "description": "External 3D CAD file import node (STEP, IGES, STL).",
+      "properties": {
+        "file_rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Rel Path",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "step",
+            "iges",
+            "stl"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "import_cad",
+          "default": "import_cad",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "scale_to_m": {
+          "default": 1.0,
+          "title": "Scale To M",
+          "type": "number"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "format",
+        "file_rel_path",
+        "kind"
+      ],
+      "title": "ImportCadNode",
+      "type": "object"
+    },
+    "ImportEdaNode": {
+      "additionalProperties": false,
+      "description": "2.5D layered EDA board or layout import node (KiCad, GDSII).",
+      "properties": {
+        "conductors_as_sheets": {
+          "default": true,
+          "title": "Conductors As Sheets",
+          "type": "boolean"
+        },
+        "file_rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Rel Path",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "kicad_pcb",
+            "gdsii"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "import_eda",
+          "default": "import_eda",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "sheet_thickness_override_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet Thickness Override M"
+        },
+        "stackup_ref": {
+          "anyOf": [
+            {
+              "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stackup Ref"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "format",
+        "file_rel_path",
+        "kind"
+      ],
+      "title": "ImportEdaNode",
+      "type": "object"
+    },
+    "JsonRpcError": {
+      "additionalProperties": false,
+      "description": "Frozen JSON-RPC 2.0 error object constrained to the 21 allowed codes.\n\nWhich protocol code answers which condition is ``PROTOCOL_ERROR_CONDITIONS``\n(CD-060). No other code and no other ``data`` shape leaves the kernel. A\nprotocol code concerns no project file, so its ``data.diagnostics`` is empty\n(CD-060 (c); enforced in Pydantic only).",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ErrorCode"
+            },
+            {
+              "$ref": "#/$defs/ProtocolErrorCode"
+            }
+          ],
+          "title": "Code"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonRpcErrorData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "JsonRpcError",
+      "type": "object"
+    },
+    "JsonRpcErrorData": {
+      "additionalProperties": false,
+      "description": "Optional structured error data carrying EMEngine diagnostics.",
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        }
+      },
+      "title": "JsonRpcErrorData",
+      "type": "object"
+    },
+    "JsonRpcErrorResponse": {
+      "additionalProperties": false,
+      "description": "JSON-RPC 2.0 error response envelope.\n\n``jsonrpc`` has no default: JSON-RPC 2.0 requires the member, so it is\nrequired in Pydantic, the JSON Schema and TypeScript (CD-043).",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/JsonRpcError"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "error"
+      ],
+      "title": "JsonRpcErrorResponse",
+      "type": "object"
+    },
+    "MaterialLibrary": {
+      "additionalProperties": false,
+      "description": "Root container for ``02_Materials/materials.json``.",
+      "properties": {
+        "materials": {
+          "items": {
+            "$ref": "#/$defs/MaterialSpec"
+          },
+          "title": "Materials",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "title": "MaterialLibrary",
+      "type": "object"
+    },
+    "MaterialSpec": {
+      "additionalProperties": false,
+      "description": "Electromagnetic and thermal material definition in SI units.\n\nMeaning of the shared fields per ``kind`` (CD-031, CD-051):\n- ``dispersive_debye`` / ``dispersive_cole_cole``: ``eps_r`` is the\n  high-frequency limit (eps_infinity) and ``sigma_s_m`` the static ionic\n  conductivity; ``eps(w) = eps_r + sum(delta_eps / (1 + (j w tau_s)^(1 - alpha)))\n  - j sigma_s_m / (w eps0)``.\n- ``sheet_impedance``: ``sigma_s_m`` is the bulk conductivity of the sheet\n  metal; the sheet resistance is ``1 / (sigma_s_m * t)`` with the thickness\n  ``t`` taken from ``ImportEdaNode.sheet_thickness_override_m`` or, when\n  that is null, from the stackup conductor layer the sheet belongs to; a\n  sheet with no thickness from either source is ``UNSUPPORTED_FEATURE``\n  in ``project/validate``.\n- A frequency table for dispersion (master plan 4.1, emerge) has no field\n  in 1.0.1; it is deferred (CD-051).",
+      "properties": {
+        "density_kg_m3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Density Kg M3"
+        },
+        "dispersive_poles": {
+          "items": {
+            "$ref": "#/$defs/PoleSpec"
+          },
+          "title": "Dispersive Poles",
+          "type": "array"
+        },
+        "eps_r": {
+          "default": 1.0,
+          "title": "Eps R",
+          "type": "number"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pec",
+            "pmc",
+            "isotropic",
+            "dispersive_debye",
+            "dispersive_cole_cole",
+            "sheet_impedance"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "mu_r": {
+          "default": 1.0,
+          "title": "Mu R",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sigma_s_m": {
+          "default": 0.0,
+          "title": "Sigma S M",
+          "type": "number"
+        },
+        "tan_d": {
+          "default": 0.0,
+          "title": "Tan D",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "title": "MaterialSpec",
+      "type": "object"
+    },
+    "MeshPreviewParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/mesh/preview``.",
+      "properties": {
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        },
+        "solver_engine": {
+          "enum": [
+            "emerge",
+            "openems",
+            "nec2c",
+            "palace_local",
+            "palace_ssh"
+          ],
+          "title": "Solver Engine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir",
+        "solver_engine"
+      ],
+      "title": "MeshPreviewParams",
+      "type": "object"
+    },
+    "MeshPreviewResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/mesh/preview``.",
+      "properties": {
+        "cell_count": {
+          "minimum": 0,
+          "title": "Cell Count",
+          "type": "integer"
+        },
+        "est_ram_mb": {
+          "minimum": 0.0,
+          "title": "Est Ram Mb",
+          "type": "number"
+        },
+        "min_quality": {
+          "title": "Min Quality",
+          "type": "number"
+        },
+        "preview_mesh_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Preview Mesh Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "preview_mesh_path",
+        "cell_count",
+        "min_quality",
+        "est_ram_mb"
+      ],
+      "title": "MeshPreviewResult",
+      "type": "object"
+    },
+    "ModuleSaveParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/module/save``.\n\n``expected_etag`` null means \"do not check\". ``ABSENT_ETAG`` means \"write\nonly if the module file does not exist yet\" (CD-054). A mismatch answers\nthe error ``WRITE_CONFLICT``; the error carries no etag, so the client\ncalls ``project/load`` again to read the current ones.",
+      "properties": {
+        "expected_etag": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Etag"
+        },
+        "module": {
+          "enum": [
+            "parameters",
+            "geometry",
+            "stackup",
+            "materials",
+            "setup",
+            "solver",
+            "post"
+          ],
+          "title": "Module",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir",
+        "module",
+        "payload"
+      ],
+      "title": "ModuleSaveParams",
+      "type": "object"
+    },
+    "ModuleSaveResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/module/save``.\n\n``etag`` is the etag of the module file after the call: the new file when\n``saved`` is true, the unchanged file on disk when it is false, and\n``ABSENT_ETAG`` when it is false and no file exists (CD-037, CD-054).\n``saved`` false carries at least one diagnostic of severity ``error``\nsaying why (CD-060).",
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "etag": {
+          "pattern": "^[0-9a-f]{64}$(?!\\n)",
+          "title": "Etag",
+          "type": "string"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "saved",
+        "etag",
+        "diagnostics"
+      ],
+      "title": "ModuleSaveResult",
+      "type": "object"
+    },
+    "PackageManifest": {
+      "additionalProperties": false,
+      "description": "Signed package metadata for the EMEngine package index.",
+      "properties": {
+        "author": {
+          "title": "Author",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "ed25519_sig": {
+          "title": "Ed25519 Sig",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "parametric_model",
+            "material_library",
+            "pdk_stackup",
+            "benchmark_case"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "package_id": {
+          "title": "Package Id",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "package_id",
+        "version",
+        "name",
+        "kind",
+        "author",
+        "sha256",
+        "ed25519_sig",
+        "description"
+      ],
+      "title": "PackageManifest",
+      "type": "object"
+    },
+    "PackagesInstallParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/packages/install``.",
+      "properties": {
+        "package_id": {
+          "minLength": 1,
+          "title": "Package Id",
+          "type": "string"
+        },
+        "target_project_dir": {
+          "anyOf": [
+            {
+              "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Project Dir"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "package_id",
+        "version"
+      ],
+      "title": "PackagesInstallParams",
+      "type": "object"
+    },
+    "PackagesInstallResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/packages/install``.",
+      "properties": {
+        "installed_path": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Installed Path",
+          "type": "string"
+        },
+        "verified_ed25519": {
+          "title": "Verified Ed25519",
+          "type": "boolean"
+        },
+        "verified_sha256": {
+          "title": "Verified Sha256",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "installed_path",
+        "verified_ed25519",
+        "verified_sha256"
+      ],
+      "title": "PackagesInstallResult",
+      "type": "object"
+    },
+    "PackagesListParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/packages/list``.",
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "enum": [
+                "rf_3d",
+                "pcb_rfic",
+                "bio_sar",
+                "emc_emi"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "filter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Filter"
+        }
+      },
+      "title": "PackagesListParams",
+      "type": "object"
+    },
+    "PackagesListResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/packages/list``.",
+      "properties": {
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/PackageManifest"
+          },
+          "title": "Packages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "packages"
+      ],
+      "title": "PackagesListResult",
+      "type": "object"
+    },
+    "ParameterEntry": {
+      "additionalProperties": false,
+      "description": "Single parametric variable definition and its evaluated SI value.\n\n``name`` and ``expression`` are free strings in the schema on purpose: the\nCD-026 name and length rules are checked by the expression evaluator and\nreported as ``PARAM_SYNTAX`` diagnostics, not as ``SCHEMA_INVALID`` (CD-057).\n``evaluated_si`` is the value of ``expression`` rounded to 12 decimals\n(CD-059). ``display_unit`` is a display label; ``\"\"`` means dimensionless.",
+      "properties": {
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "display_unit": {
+          "title": "Display Unit",
+          "type": "string"
+        },
+        "evaluated_si": {
+          "title": "Evaluated Si",
+          "type": "number"
+        },
+        "expression": {
+          "title": "Expression",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "expression",
+        "evaluated_si",
+        "display_unit"
+      ],
+      "title": "ParameterEntry",
+      "type": "object"
+    },
+    "ParameterTable": {
+      "additionalProperties": false,
+      "description": "Root container for ``01_Geometry/parameters.json``.",
+      "properties": {
+        "parameters": {
+          "items": {
+            "$ref": "#/$defs/ParameterEntry"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "title": "ParameterTable",
+      "type": "object"
+    },
+    "PoleSpec": {
+      "additionalProperties": false,
+      "description": "Single Debye or Cole-Cole dispersive relaxation pole.",
+      "properties": {
+        "alpha": {
+          "default": 0.0,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "delta_eps": {
+          "title": "Delta Eps",
+          "type": "number"
+        },
+        "tau_s": {
+          "title": "Tau S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "delta_eps",
+        "tau_s"
+      ],
+      "title": "PoleSpec",
+      "type": "object"
+    },
+    "PortSpec": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "plane_wave"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "incidence_direction_si": {
+                "type": "array"
+              },
+              "polarization_si": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "incidence_direction_si",
+              "polarization_si"
+            ]
+          }
+        }
+      ],
+      "description": "Electromagnetic excitation port or plane-wave source.\n\nA ``plane_wave`` is described by ``incidence_direction_si`` (direction of\ntravel) and ``polarization_si`` (direction of the electric field), both\nrequired for that kind (CD-006). Its ``target`` is still required by the\nfrozen model and names a face of the outer domain node (the air box); no\nother data is taken from it, and ``z0_target_ohm`` and ``mode_count`` are\nnot used (CD-052).",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "incidence_direction_si": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incidence Direction Si"
+        },
+        "kind": {
+          "enum": [
+            "waveport",
+            "lumped_port",
+            "voltage_gap_wire",
+            "plane_wave"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "mode_count": {
+          "default": 1,
+          "title": "Mode Count",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "phase_deg": {
+          "default": 0.0,
+          "title": "Phase Deg",
+          "type": "number"
+        },
+        "polarization_si": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Polarization Si"
+        },
+        "target": {
+          "$ref": "#/$defs/TopologicalRef"
+        },
+        "voltage_v": {
+          "default": 1.0,
+          "title": "Voltage V",
+          "type": "number"
+        },
+        "z0_target_ohm": {
+          "default": 50.0,
+          "title": "Z0 Target Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "target"
+      ],
+      "title": "PortSpec",
+      "type": "object"
+    },
+    "PostProcessConfig": {
+      "additionalProperties": false,
+      "description": "Root container for ``05_PostProcessing/post.json``.",
+      "properties": {
+        "emc_limit_mask": {
+          "anyOf": [
+            {
+              "enum": [
+                "cispr32_class_a",
+                "cispr32_class_b",
+                "fcc_part15_class_b"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Emc Limit Mask"
+        },
+        "measurement_distance_m": {
+          "default": 3.0,
+          "title": "Measurement Distance M",
+          "type": "number"
+        },
+        "nf2ff_3d_pattern": {
+          "default": false,
+          "title": "Nf2Ff 3D Pattern",
+          "type": "boolean"
+        },
+        "sar_averaging": {
+          "anyOf": [
+            {
+              "enum": [
+                "ieee_1528_1g",
+                "ieee_1528_10g"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sar Averaging"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "smith_chart": {
+          "default": true,
+          "title": "Smith Chart",
+          "type": "boolean"
+        },
+        "touchstone_export": {
+          "default": true,
+          "title": "Touchstone Export",
+          "type": "boolean"
+        }
+      },
+      "title": "PostProcessConfig",
+      "type": "object"
+    },
+    "PrimitiveNode": {
+      "additionalProperties": false,
+      "description": "Parametric 3D geometry primitive in SI metres.\n\nCoordinate conventions:\n- ``box`` is centred on ``center_*`` (omitted ``center_*`` means ``0.0``).\n- ``cylinder`` and ``cone`` have their axis along ``+Z`` with ``center_*``\n  at the centre of the base face (omitted ``center_*`` means ``0.0``).\n- ``sphere`` is centred on ``center_*`` (omitted ``center_*`` means ``0.0``).\n- ``polygon_extrude`` defines vertices ``x<i>_m``, ``y<i>_m`` in the XY\n  plane at ``z_base_m`` (default ``0.0``), extruded along ``+Z`` by ``height_m``.",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "primitive",
+          "default": "primitive",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "primitive_type": {
+          "enum": [
+            "box",
+            "cylinder",
+            "cone",
+            "sphere",
+            "wire_segment",
+            "polygon_extrude"
+          ],
+          "title": "Primitive Type",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "primitive_type",
+        "params",
+        "kind"
+      ],
+      "title": "PrimitiveNode",
+      "type": "object"
+    },
+    "ProbeSpec": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "e_field_point",
+                  "h_field_point"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "position_si": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "position_si"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "field_box_3d",
+                  "nf2ff_box",
+                  "sar_box"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bbox_si": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "bbox_si"
+            ]
+          }
+        }
+      ],
+      "description": "Field, radiation, or SAR probe specification.\n\nA point kind (``e_field_point``, ``h_field_point``) needs ``position_si``;\na box kind (``field_box_3d``, ``nf2ff_box``, ``sar_box``) needs ``bbox_si``\n(CD-052). ``sar_mass_g`` null on a ``sar_box`` means the averaging mass of\n``post.sar_averaging`` applies.",
+      "properties": {
+        "bbox_si": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoundingBoxSI"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "e_field_point",
+            "h_field_point",
+            "field_box_3d",
+            "nf2ff_box",
+            "sar_box"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "position_si": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position Si"
+        },
+        "sar_mass_g": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                10
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sar Mass G"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "title": "ProbeSpec",
+      "type": "object"
+    },
+    "ProjectCreateParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/project/create``.",
+      "properties": {
+        "domain_profile": {
+          "enum": [
+            "rf_3d",
+            "pcb_rfic",
+            "bio_sar",
+            "emc_emi"
+          ],
+          "title": "Domain Profile",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!\\.\\.?$)(?:[^ \\x00-\\x1f/\\\\:*?\"<>|][^\\x00-\\x1f/\\\\:*?\"<>|]{0,126}[^ \\x00-\\x1f/\\\\:*?\"<>|]|[^ \\x00-\\x1f/\\\\:*?\"<>|])$(?!\\n)",
+          "title": "Name",
+          "type": "string"
+        },
+        "target_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Target Dir",
+          "type": "string"
+        },
+        "template_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Id"
+        }
+      },
+      "required": [
+        "target_dir",
+        "name",
+        "domain_profile"
+      ],
+      "title": "ProjectCreateParams",
+      "type": "object"
+    },
+    "ProjectCreateResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/project/create``.",
+      "properties": {
+        "manifest": {
+          "$ref": "#/$defs/ProjectManifest"
+        },
+        "project_file": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_file",
+        "manifest"
+      ],
+      "title": "ProjectCreateResult",
+      "type": "object"
+    },
+    "ProjectDiagnosticsParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/project/diagnostics`` notification.\n\n``diagnostics`` is the complete current set for the project: it replaces\nevery diagnostic the client holds for ``project_dir``, and an empty list\nclears them (CD-060).",
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir",
+        "diagnostics"
+      ],
+      "title": "ProjectDiagnosticsParams",
+      "type": "object"
+    },
+    "ProjectLoadParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/project/load``.",
+      "properties": {
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir"
+      ],
+      "title": "ProjectLoadParams",
+      "type": "object"
+    },
+    "ProjectLoadResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/project/load``.\n\n``etags`` holds the etag (SHA-256 of the file bytes on disk) of every module\nfile that was loaded: one entry per module that is present, so ``stackup``\nhas an entry exactly when ``stackup`` is not null (CD-054). A client sends\nthe value back as ``module/save.expected_etag`` to guard its first save.",
+      "properties": {
+        "etags": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$(?!\\n)",
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "parameters",
+              "geometry",
+              "stackup",
+              "materials",
+              "setup",
+              "solver",
+              "post"
+            ]
+          },
+          "title": "Etags",
+          "type": "object"
+        },
+        "geometry": {
+          "$ref": "#/$defs/GeometryDAG"
+        },
+        "manifest": {
+          "$ref": "#/$defs/ProjectManifest"
+        },
+        "materials": {
+          "$ref": "#/$defs/MaterialLibrary"
+        },
+        "parameters": {
+          "$ref": "#/$defs/ParameterTable"
+        },
+        "post": {
+          "$ref": "#/$defs/PostProcessConfig"
+        },
+        "setup": {
+          "$ref": "#/$defs/ExcitationBoundarySetup"
+        },
+        "solver": {
+          "$ref": "#/$defs/SolverConfig"
+        },
+        "stackup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StackupSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "manifest",
+        "parameters",
+        "geometry",
+        "materials",
+        "setup",
+        "solver",
+        "post",
+        "etags"
+      ],
+      "title": "ProjectLoadResult",
+      "type": "object"
+    },
+    "ProjectManifest": {
+      "additionalProperties": false,
+      "description": "Root manifest stored in ``<project_name>.emengine``.",
+      "properties": {
+        "active_solver": {
+          "enum": [
+            "emerge",
+            "openems",
+            "nec2c",
+            "palace_local",
+            "palace_ssh"
+          ],
+          "title": "Active Solver",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$(?!\\n)",
+          "title": "Created At",
+          "type": "string"
+        },
+        "domain_profile": {
+          "enum": [
+            "rf_3d",
+            "pcb_rfic",
+            "bio_sar",
+            "emc_emi"
+          ],
+          "title": "Domain Profile",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^(?!\\.\\.?$)(?:[^ \\x00-\\x1f/\\\\:*?\"<>|][^\\x00-\\x1f/\\\\:*?\"<>|]{0,126}[^ \\x00-\\x1f/\\\\:*?\"<>|]|[^ \\x00-\\x1f/\\\\:*?\"<>|])$(?!\\n)",
+          "title": "Name",
+          "type": "string"
+        },
+        "project_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "units_display": {
+          "$ref": "#/$defs/UnitsDisplayConfig"
+        }
+      },
+      "required": [
+        "project_id",
+        "name",
+        "domain_profile",
+        "active_solver",
+        "created_at"
+      ],
+      "title": "ProjectManifest",
+      "type": "object"
+    },
+    "ProjectValidateParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/project/validate``.",
+      "properties": {
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir"
+      ],
+      "title": "ProjectValidateParams",
+      "type": "object"
+    },
+    "ProjectValidateResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/project/validate``.\n\nA problem in the content of the project is a result, not a JSON-RPC\nerror: ``valid`` false carries at least one diagnostic of severity\n``error``, and ``valid`` true carries none of that severity (CD-037,\nCD-060).",
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "estimated_ram_mb": {
+          "minimum": 0.0,
+          "title": "Estimated Ram Mb",
+          "type": "number"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "valid",
+        "diagnostics",
+        "estimated_ram_mb",
+        "warnings"
+      ],
+      "title": "ProjectValidateResult",
+      "type": "object"
+    },
+    "ProtocolErrorCode": {
+      "description": "Standard JSON-RPC 2.0 protocol error codes.",
+      "enum": [
+        -32700,
+        -32600,
+        -32601,
+        -32602,
+        -32603
+      ],
+      "title": "ProtocolErrorCode",
+      "type": "integer"
+    },
+    "QuickFix": {
+      "additionalProperties": false,
+      "description": "Machine-identifiable quick-fix action attached to a diagnostic.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "QuickFix",
+      "type": "object"
+    },
+    "RadiationPayload": {
+      "additionalProperties": false,
+      "description": "3D far-field radiation pattern payload returned for ``query='radiation'``.\n\nEvery ``gain_dbi`` sample is finite. A direction whose gain is zero or\nbelow what the producer resolves is stored at the producer's floor, a\nvalue not above ``-40`` dBi. The floor value itself is not fixed in 1.0.1,\nso a null depth read from stored samples is a lower bound whenever the\nminimum is ``-40`` dBi or less, and a client clamps its own colour scale\n(CD-065).",
+      "properties": {
+        "efficiency": {
+          "minimum": 0.0,
+          "title": "Efficiency",
+          "type": "number"
+        },
+        "freq_hz": {
+          "exclusiveMinimum": 0.0,
+          "title": "Freq Hz",
+          "type": "number"
+        },
+        "gain_dbi": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Gain Dbi",
+          "type": "array"
+        },
+        "peak_gain_dbi": {
+          "title": "Peak Gain Dbi",
+          "type": "number"
+        },
+        "phi_rad": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Phi Rad",
+          "type": "array"
+        },
+        "theta_rad": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Theta Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "freq_hz",
+        "theta_rad",
+        "phi_rad",
+        "gain_dbi",
+        "peak_gain_dbi",
+        "efficiency"
+      ],
+      "title": "RadiationPayload",
+      "type": "object"
+    },
+    "ResultsLoadParams": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "query": {
+                "enum": [
+                  "sparam",
+                  "radiation",
+                  "sar",
+                  "emc"
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "then": {
+            "properties": {
+              "component": {
+                "type": "null"
+              },
+              "offset_si": {
+                "type": "null"
+              },
+              "plane": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "query": {
+                "enum": [
+                  "sparam",
+                  "emc"
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "then": {
+            "properties": {
+              "freq_hz": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "description": "Parameters for ``emengine/results/load``.\n\n``component`` is a free non-empty string in 1.0.1. The one name with a\ndefined meaning is ``e_mag``: the magnitude of the electric field in V/m.\nMock, panels and kernel support it; other names are deferred (CD-064).",
+      "properties": {
+        "component": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Component"
+        },
+        "freq_hz": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Freq Hz"
+        },
+        "offset_si": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offset Si"
+        },
+        "plane": {
+          "anyOf": [
+            {
+              "enum": [
+                "xy",
+                "yz",
+                "xz"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plane"
+        },
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        },
+        "query": {
+          "enum": [
+            "sparam",
+            "radiation",
+            "field_slice",
+            "sar",
+            "emc"
+          ],
+          "title": "Query",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$(?!\\n)",
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir",
+        "run_id",
+        "query"
+      ],
+      "title": "ResultsLoadParams",
+      "type": "object"
+    },
+    "ResultsPayload": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SparamPayload"
+        },
+        {
+          "$ref": "#/$defs/RadiationPayload"
+        },
+        {
+          "$ref": "#/$defs/FieldSlicePayload"
+        },
+        {
+          "$ref": "#/$defs/SarPayload"
+        },
+        {
+          "$ref": "#/$defs/EmcPayload"
+        }
+      ]
+    },
+    "RunMetadata": {
+      "additionalProperties": false,
+      "description": "Provenance and execution summary stored in ``runs/<run_id>/metadata.json``.\n\nWritten once, when the run ends, so only finished runs have one (CD-061).\n``solver_engine`` is the resolved engine of the run, the same value as\n``RunSpec.engine``. ``wall_time_s`` and ``peak_rss_mb`` have the bounds of\nthe terminal ``complete`` event; ``peak_rss_mb`` is required and is ``null``\nwhen the kernel could not measure it (CD-057). The file carries no error\ncode: the code of a failed run is the code of its last fatal ``error``\nevent in ``progress.jsonl`` (CD-061).",
+      "properties": {
+        "exit_code": {
+          "title": "Exit Code",
+          "type": "integer"
+        },
+        "mesh_settings_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mesh Settings Hash"
+        },
+        "peak_rss_mb": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Peak Rss Mb"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$(?!\\n)",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "solver_engine": {
+          "enum": [
+            "emerge",
+            "openems",
+            "nec2c",
+            "palace_local",
+            "palace_ssh"
+          ],
+          "title": "Solver Engine",
+          "type": "string"
+        },
+        "solver_version": {
+          "title": "Solver Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed",
+            "cancelled",
+            "oom_killed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$(?!\\n)",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "wall_time_s": {
+          "minimum": 0.0,
+          "title": "Wall Time S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "run_id",
+        "timestamp",
+        "solver_engine",
+        "solver_version",
+        "platform",
+        "status",
+        "wall_time_s",
+        "peak_rss_mb",
+        "exit_code"
+      ],
+      "title": "RunMetadata",
+      "type": "object"
+    },
+    "RunsListParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/runs/list``.",
+      "properties": {
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir"
+      ],
+      "title": "RunsListParams",
+      "type": "object"
+    },
+    "RunsListResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/runs/list``.\n\nLists finished runs only: a run appears once its ``metadata.json`` exists.\nA run that is still active, or whose directory has no ``metadata.json``,\nis omitted (CD-061).",
+      "properties": {
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/RunMetadata"
+          },
+          "title": "Runs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "runs"
+      ],
+      "title": "RunsListResult",
+      "type": "object"
+    },
+    "SarPayload": {
+      "additionalProperties": false,
+      "description": "Spatial-average SAR volume payload returned for ``query='sar'``.",
+      "properties": {
+        "bbox_si": {
+          "$ref": "#/$defs/BoundingBoxSI"
+        },
+        "dims": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "minimum": 1,
+              "type": "integer"
+            }
+          ],
+          "title": "Dims",
+          "type": "array"
+        },
+        "mass_g": {
+          "enum": [
+            1,
+            10
+          ],
+          "title": "Mass G",
+          "type": "integer"
+        },
+        "peak_location_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Peak Location M",
+          "type": "array"
+        },
+        "peak_w_kg": {
+          "minimum": 0.0,
+          "title": "Peak W Kg",
+          "type": "number"
+        },
+        "volume_f32_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Volume F32 Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mass_g",
+        "peak_w_kg",
+        "peak_location_m",
+        "volume_f32_path",
+        "dims",
+        "bbox_si"
+      ],
+      "title": "SarPayload",
+      "type": "object"
+    },
+    "SolveCancelParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/solve/cancel``.",
+      "properties": {
+        "run_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$(?!\\n)",
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "title": "SolveCancelParams",
+      "type": "object"
+    },
+    "SolveCancelResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/solve/cancel``.\n\n``cancelled`` true: a running run was signalled; its stream ends with a\nfatal ``SOLVER_CANCELLED`` error event and a ``complete`` event of status\n``cancelled``. False: nothing was running under that ``run_id`` (unknown\nid, or the run had already ended); this is not an error (CD-060).",
+      "properties": {
+        "cancelled": {
+          "title": "Cancelled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cancelled"
+      ],
+      "title": "SolveCancelResult",
+      "type": "object"
+    },
+    "SolveStartParams": {
+      "additionalProperties": false,
+      "description": "Parameters for ``emengine/solve/start``.",
+      "properties": {
+        "override_solver": {
+          "anyOf": [
+            {
+              "enum": [
+                "emerge",
+                "openems",
+                "nec2c",
+                "palace_local",
+                "palace_ssh"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Override Solver"
+        },
+        "project_dir": {
+          "pattern": "^(?!(?:[^\\x00]*[/\\\\])?\\.\\.(?:[/\\\\]|$))(?:[^ \\t\\n\\r\\x0b\\x0c\\x00][^\\x00]*[^ \\t\\n\\r\\x0b\\x0c\\x00]|[^ \\t\\n\\r\\x0b\\x0c\\x00])$(?!\\n)",
+          "title": "Project Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir"
+      ],
+      "title": "SolveStartParams",
+      "type": "object"
+    },
+    "SolveStartResult": {
+      "additionalProperties": false,
+      "description": "Response payload for ``emengine/solve/start``.",
+      "properties": {
+        "log_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Log Path",
+          "type": "string"
+        },
+        "pid": {
+          "minimum": 0,
+          "title": "Pid",
+          "type": "integer"
+        },
+        "run_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$(?!\\n)",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "snapshot_dir": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Snapshot Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "pid",
+        "log_path",
+        "snapshot_dir"
+      ],
+      "title": "SolveStartResult",
+      "type": "object"
+    },
+    "SolverConfig": {
+      "additionalProperties": false,
+      "description": "Root container for ``04_Mesh_Solver/solver.json``.\n\nWhich ``analysis_type`` an ``engine`` supports is ``CAPABILITY_MATRIX``\n(CD-053). ``eigenmode`` has no mode-count setting and no ``results/load``\npayload in 1.0.1; both are deferred (CD-053).",
+      "properties": {
+        "adaptive_sweep": {
+          "default": true,
+          "title": "Adaptive Sweep",
+          "type": "boolean"
+        },
+        "analysis_type": {
+          "enum": [
+            "driven_frequency",
+            "eigenmode",
+            "time_domain_broadband"
+          ],
+          "title": "Analysis Type",
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "emerge",
+            "openems",
+            "nec2c",
+            "palace_local",
+            "palace_ssh"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "f_points": {
+          "title": "F Points",
+          "type": "integer"
+        },
+        "f_start_hz": {
+          "title": "F Start Hz",
+          "type": "number"
+        },
+        "f_stop_hz": {
+          "title": "F Stop Hz",
+          "type": "number"
+        },
+        "hardware": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Hardware",
+          "type": "object"
+        },
+        "mesh_settings": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Mesh Settings",
+          "type": "object"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "analysis_type",
+        "f_start_hz",
+        "f_stop_hz",
+        "f_points"
+      ],
+      "title": "SolverConfig",
+      "type": "object"
+    },
+    "SparamPayload": {
+      "additionalProperties": false,
+      "description": "S-parameter frequency sweep payload returned for ``query='sparam'``.",
+      "properties": {
+        "freqs_hz": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Freqs Hz",
+          "type": "array"
+        },
+        "n_ports": {
+          "minimum": 1,
+          "title": "N Ports",
+          "type": "integer"
+        },
+        "s_im": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "title": "S Im",
+          "type": "array"
+        },
+        "s_re": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "title": "S Re",
+          "type": "array"
+        },
+        "z0_ohm": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Z0 Ohm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "freqs_hz",
+        "n_ports",
+        "z0_ohm",
+        "s_re",
+        "s_im"
+      ],
+      "title": "SparamPayload",
+      "type": "object"
+    },
+    "StackupLayer": {
+      "additionalProperties": false,
+      "description": "Single physical layer in a multilayer PCB/RFIC stackup.",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "conductor",
+            "dielectric",
+            "via_drill"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "source_layer_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Layer Name"
+        },
+        "thickness_m": {
+          "title": "Thickness M",
+          "type": "number"
+        },
+        "z_bottom_m": {
+          "title": "Z Bottom M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "thickness_m",
+        "z_bottom_m",
+        "material_id"
+      ],
+      "title": "StackupLayer",
+      "type": "object"
+    },
+    "StackupSpec": {
+      "additionalProperties": false,
+      "description": "Root container for ``01_Geometry/stackup.json``.",
+      "properties": {
+        "layers": {
+          "items": {
+            "$ref": "#/$defs/StackupLayer"
+          },
+          "title": "Layers",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "layers"
+      ],
+      "title": "StackupSpec",
+      "type": "object"
+    },
+    "TopologicalRef": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "selector_kind": {
+                "const": "semantic_tag"
+              }
+            },
+            "required": [
+              "selector_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "semantic_tag": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "semantic_tag"
+            ]
+          }
+        }
+      ],
+      "description": "Persistent reference to a topological entity on a geometry node.",
+      "properties": {
+        "area_si": {
+          "title": "Area Si",
+          "type": "number"
+        },
+        "centroid_si": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Centroid Si",
+          "type": "array"
+        },
+        "node_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "normal_si": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Normal Si",
+          "type": "array"
+        },
+        "selector_kind": {
+          "enum": [
+            "semantic_tag",
+            "geometric_signature"
+          ],
+          "title": "Selector Kind",
+          "type": "string"
+        },
+        "semantic_tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Tag"
+        }
+      },
+      "required": [
+        "node_id",
+        "selector_kind",
+        "centroid_si",
+        "normal_si",
+        "area_si"
+      ],
+      "title": "TopologicalRef",
+      "type": "object"
+    },
+    "TransformNode": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "transform_type": {
+                "const": "translate"
+              }
+            },
+            "required": [
+              "transform_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "translation_m": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "translation_m"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transform_type": {
+                "const": "rotate"
+              }
+            },
+            "required": [
+              "transform_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rotation_angle_deg": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "rotation_axis": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "rotation_axis",
+              "rotation_angle_deg"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transform_type": {
+                "const": "linear_array"
+              }
+            },
+            "required": [
+              "transform_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "array_count": {
+                "type": "integer"
+              },
+              "array_spacing_m": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "array_count",
+              "array_spacing_m"
+            ]
+          }
+        }
+      ],
+      "description": "Geometric transformation or linear array applied to a target node.\n\nConventions (CD-048, CD-049):\n- ``translate`` moves the target by ``translation_m``.\n- ``rotate`` turns the target about the line through the world origin\n  ``(0, 0, 0)`` along ``rotation_axis`` (any non-zero length), by the\n  right-hand rule. ``rotation_angle_deg`` is in degrees whether it is a\n  number or an expression: the number an expression evaluates to is taken\n  as degrees with no conversion, so a unit suffix is rejected in it (the\n  language turns ``90deg`` into radians) and a referenced parameter that\n  holds radians must be written ``theta*180/pi``.\n- ``linear_array`` is the union of ``array_count`` instances; instance\n  ``k`` (``0 .. array_count-1``) is the target moved by ``k * array_spacing_m``.\n- ``mirror`` has no plane data in 1.0.1; ``project/validate`` answers\n  ``UNSUPPORTED_FEATURE`` for it until the plane is defined.",
+      "properties": {
+        "array_count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Array Count"
+        },
+        "array_spacing_m": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Array Spacing M"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "transform",
+          "default": "transform",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "rotation_angle_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation Angle Deg"
+        },
+        "rotation_axis": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation Axis"
+        },
+        "target_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "transform_type": {
+          "enum": [
+            "translate",
+            "rotate",
+            "mirror",
+            "linear_array"
+          ],
+          "title": "Transform Type",
+          "type": "string"
+        },
+        "translation_m": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Translation M"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "target_id",
+        "transform_type",
+        "kind"
+      ],
+      "title": "TransformNode",
+      "type": "object"
+    },
+    "UnitsDisplayConfig": {
+      "additionalProperties": false,
+      "description": "Display unit preferences for UI presentation only.",
+      "properties": {
+        "angle": {
+          "default": "deg",
+          "enum": [
+            "rad",
+            "deg"
+          ],
+          "title": "Angle",
+          "type": "string"
+        },
+        "frequency": {
+          "default": "GHz",
+          "enum": [
+            "Hz",
+            "kHz",
+            "MHz",
+            "GHz"
+          ],
+          "title": "Frequency",
+          "type": "string"
+        },
+        "length": {
+          "default": "mm",
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "um",
+            "mil",
+            "in"
+          ],
+          "title": "Length",
+          "type": "string"
+        }
+      },
+      "title": "UnitsDisplayConfig",
+      "type": "object"
+    },
+    "VoxelPhantomNode": {
+      "additionalProperties": false,
+      "description": "3D voxelized bio-electromagnetic phantom import node.",
+      "properties": {
+        "file_rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Rel Path",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "nifti",
+            "hdf5",
+            "raw"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "voxel_phantom",
+          "default": "voxel_phantom",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "tissue_material_map": {
+          "additionalProperties": {
+            "format": "uuid7",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+            "type": "string"
+          },
+          "propertyNames": {
+            "pattern": "^(0|-?[1-9][0-9]*)$(?!\\n)"
+          },
+          "title": "Tissue Material Map",
+          "type": "object"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "voxel_pitch_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Voxel Pitch M",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "format",
+        "file_rel_path",
+        "voxel_pitch_m",
+        "tissue_material_map",
+        "kind"
+      ],
+      "title": "VoxelPhantomNode",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EMEngineWire",
+  "x-emengine-constants": {
+    "ABSENT_ETAG": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CAPABILITY_MATRIX": {
+      "emerge": {
+        "analysis_types": [
+          "driven_frequency",
+          "eigenmode"
+        ],
+        "geometry_kinds": [
+          "primitive",
+          "boolean",
+          "transform",
+          "import_cad",
+          "import_eda"
+        ],
+        "material_kinds": [
+          "pec",
+          "pmc",
+          "isotropic",
+          "sheet_impedance"
+        ],
+        "port_kinds": [
+          "waveport",
+          "lumped_port",
+          "plane_wave"
+        ],
+        "primitive_types": [
+          "box",
+          "cylinder",
+          "cone",
+          "sphere",
+          "wire_segment",
+          "polygon_extrude"
+        ]
+      },
+      "nec2c": {
+        "analysis_types": [
+          "driven_frequency"
+        ],
+        "geometry_kinds": [
+          "primitive"
+        ],
+        "material_kinds": [
+          "pec"
+        ],
+        "port_kinds": [
+          "voltage_gap_wire",
+          "plane_wave"
+        ],
+        "primitive_types": [
+          "wire_segment"
+        ]
+      },
+      "openems": {
+        "analysis_types": [
+          "time_domain_broadband"
+        ],
+        "geometry_kinds": [
+          "primitive",
+          "boolean",
+          "transform",
+          "import_cad",
+          "import_eda",
+          "voxel_phantom"
+        ],
+        "material_kinds": [
+          "pec",
+          "pmc",
+          "isotropic",
+          "dispersive_debye",
+          "dispersive_cole_cole"
+        ],
+        "port_kinds": [
+          "lumped_port",
+          "waveport",
+          "plane_wave"
+        ],
+        "primitive_types": [
+          "box",
+          "cylinder",
+          "cone",
+          "sphere",
+          "wire_segment",
+          "polygon_extrude"
+        ]
+      },
+      "palace_local": {
+        "analysis_types": [
+          "driven_frequency",
+          "time_domain_broadband",
+          "eigenmode"
+        ],
+        "geometry_kinds": [
+          "primitive",
+          "boolean",
+          "transform",
+          "import_cad",
+          "import_eda"
+        ],
+        "material_kinds": [
+          "pec",
+          "pmc",
+          "isotropic",
+          "sheet_impedance"
+        ],
+        "port_kinds": [
+          "waveport",
+          "lumped_port",
+          "plane_wave"
+        ],
+        "primitive_types": [
+          "box",
+          "cylinder",
+          "cone",
+          "sphere",
+          "wire_segment",
+          "polygon_extrude"
+        ]
+      },
+      "palace_ssh": {
+        "analysis_types": [
+          "driven_frequency",
+          "time_domain_broadband",
+          "eigenmode"
+        ],
+        "geometry_kinds": [
+          "primitive",
+          "boolean",
+          "transform",
+          "import_cad",
+          "import_eda"
+        ],
+        "material_kinds": [
+          "pec",
+          "pmc",
+          "isotropic",
+          "sheet_impedance"
+        ],
+        "port_kinds": [
+          "waveport",
+          "lumped_port",
+          "plane_wave"
+        ],
+        "primitive_types": [
+          "box",
+          "cylinder",
+          "cone",
+          "sphere",
+          "wire_segment",
+          "polygon_extrude"
+        ]
+      }
+    },
+    "ENGINE_RUNNER": {
+      "emerge": "emerge",
+      "nec2c": "nec2c",
+      "openems": "openems",
+      "palace_local": "palace",
+      "palace_ssh": "palace"
+    },
+    "MESH_SETTINGS": {
+      "emerge": {
+        "amr_delta_s": "float",
+        "amr_max_passes": "int",
+        "curvature_refinement": "bool",
+        "element_order": "int",
+        "elements_per_wavelength": "float",
+        "max_element_size_m": "float",
+        "min_element_size_m": "float"
+      },
+      "nec2c": {
+        "min_segments_per_wire": "int",
+        "segments_per_wavelength": "float"
+      },
+      "openems": {
+        "cells_per_wavelength": "float",
+        "coordinate_system": "str",
+        "end_criteria_db": "float",
+        "grading_ratio": "float",
+        "max_cell_size_m": "float",
+        "max_timesteps": "int",
+        "min_cell_size_m": "float",
+        "thirds_rule": "bool"
+      },
+      "palace_local": {
+        "amr_max_passes": "int",
+        "amr_tolerance": "float",
+        "element_order": "int",
+        "elements_per_wavelength": "float",
+        "max_element_size_m": "float",
+        "min_element_size_m": "float"
+      },
+      "palace_ssh": {
+        "amr_max_passes": "int",
+        "amr_tolerance": "float",
+        "element_order": "int",
+        "elements_per_wavelength": "float",
+        "max_element_size_m": "float",
+        "min_element_size_m": "float"
+      }
+    },
+    "MESH_SETTING_STRING_VALUES": {
+      "coordinate_system": [
+        "cartesian",
+        "cylindrical"
+      ]
+    },
+    "PATH_FIELD_KINDS": {
+      "data_f32_path": "project",
+      "file_path": "project",
+      "installed_path": "host",
+      "log_path": "project",
+      "mesh_binary_path": "project",
+      "preview_mesh_path": "project",
+      "project_dir": "host",
+      "project_file": "host",
+      "snapshot_dir": "project",
+      "stackup_path": "project",
+      "target_dir": "host",
+      "target_project_dir": "host",
+      "volume_f32_path": "project"
+    },
+    "PRIMITIVE_PARAMS": {
+      "box": {
+        "optional": [
+          "center_x_m",
+          "center_y_m",
+          "center_z_m"
+        ],
+        "required": [
+          "size_x_m",
+          "size_y_m",
+          "size_z_m"
+        ]
+      },
+      "cone": {
+        "optional": [
+          "center_x_m",
+          "center_y_m",
+          "center_z_m"
+        ],
+        "required": [
+          "height_m",
+          "radius_bottom_m",
+          "radius_top_m"
+        ]
+      },
+      "cylinder": {
+        "optional": [
+          "center_x_m",
+          "center_y_m",
+          "center_z_m"
+        ],
+        "required": [
+          "height_m",
+          "radius_m"
+        ]
+      },
+      "polygon_extrude": {
+        "optional": [
+          "z_base_m"
+        ],
+        "required": [
+          "height_m"
+        ]
+      },
+      "sphere": {
+        "optional": [
+          "center_x_m",
+          "center_y_m",
+          "center_z_m"
+        ],
+        "required": [
+          "radius_m"
+        ]
+      },
+      "wire_segment": {
+        "optional": [],
+        "required": [
+          "end_x_m",
+          "end_y_m",
+          "end_z_m",
+          "radius_m",
+          "start_x_m",
+          "start_y_m",
+          "start_z_m"
+        ]
+      }
+    },
+    "PROTOCOL_ERROR_CONDITIONS": {
+      "internal_error": -32603,
+      "invalid_request": -32600,
+      "method_not_found": -32601,
+      "package_not_found": -32602,
+      "params_invalid": -32602,
+      "parse_error": -32700,
+      "project_not_found": -32602,
+      "result_not_available": -32602,
+      "run_already_active": -32602,
+      "run_not_found": -32602
+    },
+    "TRANSFORM_REQUIRED_FIELDS": {
+      "linear_array": [
+        "array_count",
+        "array_spacing_m"
+      ],
+      "mirror": [],
+      "rotate": [
+        "rotation_axis",
+        "rotation_angle_deg"
+      ],
+      "translate": [
+        "translation_m"
+      ]
+    }
+  },
+  "x-emengine-methods": {
+    "emengine/eda/import": {
+      "params": "EdaImportParams",
+      "result": "EdaImportResult"
+    },
+    "emengine/geometry/build": {
+      "params": "GeometryBuildParams",
+      "result": "GeometryBuildResult"
+    },
+    "emengine/health": {
+      "params": "HealthParams",
+      "result": "HealthResult"
+    },
+    "emengine/mesh/preview": {
+      "params": "MeshPreviewParams",
+      "result": "MeshPreviewResult"
+    },
+    "emengine/module/save": {
+      "params": "ModuleSaveParams",
+      "result": "ModuleSaveResult"
+    },
+    "emengine/packages/install": {
+      "params": "PackagesInstallParams",
+      "result": "PackagesInstallResult"
+    },
+    "emengine/packages/list": {
+      "params": "PackagesListParams",
+      "result": "PackagesListResult"
+    },
+    "emengine/project/create": {
+      "params": "ProjectCreateParams",
+      "result": "ProjectCreateResult"
+    },
+    "emengine/project/load": {
+      "params": "ProjectLoadParams",
+      "result": "ProjectLoadResult"
+    },
+    "emengine/project/validate": {
+      "params": "ProjectValidateParams",
+      "result": "ProjectValidateResult"
+    },
+    "emengine/results/load": {
+      "params": "ResultsLoadParams",
+      "result": "ResultsPayload"
+    },
+    "emengine/runs/list": {
+      "params": "RunsListParams",
+      "result": "RunsListResult"
+    },
+    "emengine/solve/cancel": {
+      "params": "SolveCancelParams",
+      "result": "SolveCancelResult"
+    },
+    "emengine/solve/start": {
+      "params": "SolveStartParams",
+      "result": "SolveStartResult"
+    }
+  },
+  "x-emengine-modules": {
+    "geometry": {
+      "file": "01_Geometry/geometry.json",
+      "type": "GeometryDAG"
+    },
+    "materials": {
+      "file": "02_Materials/materials.json",
+      "type": "MaterialLibrary"
+    },
+    "parameters": {
+      "file": "01_Geometry/parameters.json",
+      "type": "ParameterTable"
+    },
+    "post": {
+      "file": "05_PostProcessing/post.json",
+      "type": "PostProcessConfig"
+    },
+    "setup": {
+      "file": "03_Boundaries_Ports/setup.json",
+      "type": "ExcitationBoundarySetup"
+    },
+    "solver": {
+      "file": "04_Mesh_Solver/solver.json",
+      "type": "SolverConfig"
+    },
+    "stackup": {
+      "file": "01_Geometry/stackup.json",
+      "type": "StackupSpec"
+    }
+  },
+  "x-emengine-notifications": {
+    "emengine/geometry/updated": {
+      "params": "GeometryUpdatedParams",
+      "schema": "wire.schema.json"
+    },
+    "emengine/project/diagnostics": {
+      "params": "ProjectDiagnosticsParams",
+      "schema": "wire.schema.json"
+    },
+    "emengine/solve/event": {
+      "params": "RunEvent",
+      "schema": "event.schema.json"
+    }
+  },
+  "x-emengine-protocol-error-codes": {
+    "INTERNAL_ERROR": -32603,
+    "INVALID_PARAMS": -32602,
+    "INVALID_REQUEST": -32600,
+    "METHOD_NOT_FOUND": -32601,
+    "PARSE_ERROR": -32700
+  },
+  "x-emengine-results-payloads": {
+    "emc": "EmcPayload",
+    "field_slice": "FieldSlicePayload",
+    "radiation": "RadiationPayload",
+    "sar": "SarPayload",
+    "sparam": "SparamPayload"
+  },
+  "x-emengine-schema-version": "1.0.1"
+}

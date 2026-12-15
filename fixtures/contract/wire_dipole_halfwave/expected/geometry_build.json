@@ -1,0 +1,66 @@
+{
+  "bbox_si": {
+    "max_m": [
+      1e-06,
+      1e-06,
+      0.25
+    ],
+    "min_m": [
+      -1e-06,
+      -1e-06,
+      -0.25
+    ]
+  },
+  "build_ms": 17.0,
+  "face_map": {
+    "0": {
+      "area_si": 2.828427e-06,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node_id": "01a271d9-5c00-7a15-9317-a2e7a91aa1f0",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "side"
+    },
+    "1": {
+      "area_si": 2e-12,
+      "centroid_si": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "node_id": "01a271d9-5c00-7a15-9317-a2e7a91aa1f0",
+      "normal_si": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "start"
+    },
+    "2": {
+      "area_si": 2e-12,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "node_id": "01a271d9-5c00-7a15-9317-a2e7a91aa1f0",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "end"
+    }
+  },
+  "mesh_binary_path": "expected/mesh.glb"
+}

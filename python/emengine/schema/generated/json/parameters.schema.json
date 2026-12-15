@@ -1,0 +1,68 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {
+    "ParameterEntry": {
+      "additionalProperties": false,
+      "description": "Single parametric variable definition and its evaluated SI value.\n\n``name`` and ``expression`` are free strings in the schema on purpose: the\nCD-026 name and length rules are checked by the expression evaluator and\nreported as ``PARAM_SYNTAX`` diagnostics, not as ``SCHEMA_INVALID`` (CD-057).\n``evaluated_si`` is the value of ``expression`` rounded to 12 decimals\n(CD-059). ``display_unit`` is a display label; ``\"\"`` means dimensionless.",
+      "properties": {
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "display_unit": {
+          "title": "Display Unit",
+          "type": "string"
+        },
+        "evaluated_si": {
+          "title": "Evaluated Si",
+          "type": "number"
+        },
+        "expression": {
+          "title": "Expression",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "expression",
+        "evaluated_si",
+        "display_unit"
+      ],
+      "title": "ParameterEntry",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root container for ``01_Geometry/parameters.json``.",
+  "properties": {
+    "parameters": {
+      "items": {
+        "$ref": "#/$defs/ParameterEntry"
+      },
+      "title": "Parameters",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.1",
+      "default": "1.0.1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "title": "ParameterTable",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

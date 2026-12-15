@@ -1,0 +1,1195 @@
+{
+  "benchmark_id": 4,
+  "boundaries": [
+    {
+      "applies_to": "Bottom face z = 0.0 m of line_air_box (ground plane closure)",
+      "kind": "pec",
+      "name": "line_bottom_pec",
+      "pml_layers": 0
+    },
+    {
+      "applies_to": "Top face z = 0.021524 m and four side faces x = +/-0.035 m, y = +/-0.025 m of line_air_box",
+      "kind": "pml",
+      "name": "line_outer_pml",
+      "pml_layers": 8
+    },
+    {
+      "applies_to": "Bottom face z = 0.0 m of filter_air_box (ground plane closure)",
+      "kind": "pec",
+      "name": "filter_bottom_pec",
+      "pml_layers": 0
+    },
+    {
+      "applies_to": "Top face z = 0.021524 m and four side faces (x in [-0.025, 0.09852] m, y in [-0.022, 0.0379] m) of filter_air_box",
+      "kind": "pml",
+      "name": "filter_outer_pml",
+      "pml_layers": 8
+    }
+  ],
+  "case_id": "pcb_microstrip_50ohm",
+  "constants": {
+    "c0_m_s": 299792458.0,
+    "eta0_ohm": 376.73031341203
+  },
+  "convergence": {
+    "limits": [
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 0.01,
+        "quantity_id": "f_low_3db_openems_hz",
+        "unit": "relative"
+      },
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 0.01,
+        "quantity_id": "f_high_3db_openems_hz",
+        "unit": "relative"
+      },
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 0.01,
+        "quantity_id": "f_low_3db_emerge_hz",
+        "unit": "relative"
+      },
+      {
+        "basis": "derived: half of tolerance",
+        "max_change": 0.01,
+        "quantity_id": "f_high_3db_emerge_hz",
+        "unit": "relative"
+      }
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance. Note: S11 has no defined convergence change limit and is evaluated as a threshold check on finer_2."
+  },
+  "deck_format": "emengine.benchmark_deck/1",
+  "deck_hash": "3134ae3e4d9b0e80fdc971515a8cc2564b6cd909d56c11235748f1cd1167ba06",
+  "domain_profile": "pcb_rfic",
+  "eda_sources": [
+    {
+      "conductors_as_sheets": true,
+      "format": "kicad_pcb",
+      "status": "pending 4-05"
+    },
+    {
+      "conductors_as_sheets": true,
+      "format": "gdsii",
+      "status": "pending 4-05"
+    }
+  ],
+  "geometry": [
+    {
+      "kind": "primitive",
+      "material": "vacuum",
+      "name": "line_air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.010762,
+        "size_x_m": 0.07,
+        "size_y_m": 0.05,
+        "size_z_m": 0.021524
+      },
+      "primitive_type": "box",
+      "priority": 0
+    },
+    {
+      "kind": "primitive",
+      "material": "substrate_er3p55",
+      "name": "line_substrate",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.000762,
+        "size_x_m": 0.05,
+        "size_y_m": 0.03,
+        "size_z_m": 0.001524
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "line_ground_plane",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.0,
+        "size_x_m": 0.05,
+        "size_y_m": 0.03,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "line_strip",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.05,
+        "size_y_m": 0.00341,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "vacuum",
+      "name": "filter_air_box",
+      "params": {
+        "center_x_m": 0.03676,
+        "center_y_m": 0.00795,
+        "center_z_m": 0.010762,
+        "size_x_m": 0.12352,
+        "size_y_m": 0.0599,
+        "size_z_m": 0.021524
+      },
+      "primitive_type": "box",
+      "priority": 0
+    },
+    {
+      "kind": "primitive",
+      "material": "substrate_er3p55",
+      "name": "filter_substrate",
+      "params": {
+        "center_x_m": 0.03676,
+        "center_y_m": 0.00795,
+        "center_z_m": 0.000762,
+        "size_x_m": 0.10352,
+        "size_y_m": 0.0399,
+        "size_z_m": 0.001524
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_ground_plane",
+      "params": {
+        "center_x_m": 0.03676,
+        "center_y_m": 0.00795,
+        "center_z_m": 0.0,
+        "size_x_m": 0.10352,
+        "size_y_m": 0.0399,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_feed_in",
+      "params": {
+        "center_x_m": -0.0075,
+        "center_y_m": 0.0,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.015,
+        "size_y_m": 0.00341,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec1_strip_a",
+      "params": {
+        "center_x_m": 0.009275,
+        "center_y_m": 0.0,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01855,
+        "size_y_m": 0.00271,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec1_strip_b",
+      "params": {
+        "center_x_m": 0.009275,
+        "center_y_m": 0.00307,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01855,
+        "size_y_m": 0.00271,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec2_strip_a",
+      "params": {
+        "center_x_m": 0.027655,
+        "center_y_m": 0.00307,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01821,
+        "size_y_m": 0.0033,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec2_strip_b",
+      "params": {
+        "center_x_m": 0.027655,
+        "center_y_m": 0.00795,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01821,
+        "size_y_m": 0.0033,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec3_strip_a",
+      "params": {
+        "center_x_m": 0.045865,
+        "center_y_m": 0.00795,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01821,
+        "size_y_m": 0.0033,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec3_strip_b",
+      "params": {
+        "center_x_m": 0.045865,
+        "center_y_m": 0.01283,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01821,
+        "size_y_m": 0.0033,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec4_strip_a",
+      "params": {
+        "center_x_m": 0.064245,
+        "center_y_m": 0.01283,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01855,
+        "size_y_m": 0.00271,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_sec4_strip_b",
+      "params": {
+        "center_x_m": 0.064245,
+        "center_y_m": 0.0159,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.01855,
+        "size_y_m": 0.00271,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "filter_feed_out",
+      "params": {
+        "center_x_m": 0.08102,
+        "center_y_m": 0.0159,
+        "center_z_m": 0.001524,
+        "size_x_m": 0.015,
+        "size_y_m": 0.00341,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    }
+  ],
+  "known_risks": [
+    "Ideal coupled-line network edges ignore unequal even/odd phase velocities, modal dispersion, dielectric/conductor loss, and residual open-end error, so the +/-2 % analytical comparison is tight.",
+    "Kirschning-Jansen formulas were transcribed from Qucs technical documentation and cross-checked with an independent finite-difference solve to about 2.5 %.",
+    "KiCad PCB and GDSII source files are pending creation at task 4-05; layout_rectangles defines their normative geometry."
+  ],
+  "layout_rectangles": [
+    {
+      "layer": "F.Cu",
+      "name": "filter_feed_in",
+      "x_max_m": 0.0,
+      "x_min_m": -0.015,
+      "y_max_m": 0.001705,
+      "y_min_m": -0.001705
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec1_strip_a",
+      "x_max_m": 0.01855,
+      "x_min_m": 0.0,
+      "y_max_m": 0.001355,
+      "y_min_m": -0.001355
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec1_strip_b",
+      "x_max_m": 0.01855,
+      "x_min_m": 0.0,
+      "y_max_m": 0.004425,
+      "y_min_m": 0.001715
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec2_strip_a",
+      "x_max_m": 0.03676,
+      "x_min_m": 0.01855,
+      "y_max_m": 0.00472,
+      "y_min_m": 0.00142
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec2_strip_b",
+      "x_max_m": 0.03676,
+      "x_min_m": 0.01855,
+      "y_max_m": 0.0096,
+      "y_min_m": 0.0063
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec3_strip_a",
+      "x_max_m": 0.05497,
+      "x_min_m": 0.03676,
+      "y_max_m": 0.0096,
+      "y_min_m": 0.0063
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec3_strip_b",
+      "x_max_m": 0.05497,
+      "x_min_m": 0.03676,
+      "y_max_m": 0.01448,
+      "y_min_m": 0.01118
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec4_strip_a",
+      "x_max_m": 0.07352,
+      "x_min_m": 0.05497,
+      "y_max_m": 0.014185,
+      "y_min_m": 0.011475
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_sec4_strip_b",
+      "x_max_m": 0.07352,
+      "x_min_m": 0.05497,
+      "y_max_m": 0.017255,
+      "y_min_m": 0.014545
+    },
+    {
+      "layer": "F.Cu",
+      "name": "filter_feed_out",
+      "x_max_m": 0.08852,
+      "x_min_m": 0.07352,
+      "y_max_m": 0.017605,
+      "y_min_m": 0.014195
+    }
+  ],
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 3.55,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "substrate_er3p55",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0027
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    }
+  ],
+  "measured_quantities": [
+    {
+      "description": "Diagnostic count emitted by 2.5D KiCad/GDSII import",
+      "id": "eda_import_diagnostics_count",
+      "method": "Run emengine/eda/import on the 4-05 KiCad and GDSII files; count emitted diagnostics.",
+      "result_query": null,
+      "source": "eda_import_result",
+      "unit": "count"
+    },
+    {
+      "description": "Maximum coordinate deviation between imported F.Cu rectangles and layout_rectangles",
+      "id": "eda_import_max_geom_error_m",
+      "method": "Match each imported F.Cu conductor rectangle to layout_rectangles by name/centroid and take max |coord_imported - coord_normative|.",
+      "result_query": null,
+      "source": "eda_import_result",
+      "unit": "m"
+    },
+    {
+      "description": "Maximum |S11| in dB on 50 ohm line (openEMS, 1-6 GHz)",
+      "id": "line_s11_max_db_openems",
+      "method": "From openems_line sparam payload, report max over 251 frequencies of 20*log10(|S11(f)|).",
+      "result_query": "sparam",
+      "unit": "dB"
+    },
+    {
+      "description": "Maximum |S11| in dB on 50 ohm line (EMerge, 1-6 GHz)",
+      "id": "line_s11_max_db_emerge",
+      "method": "From emerge_line sparam payload, report max over 251 frequencies of 20*log10(|S11(f)|).",
+      "result_query": "sparam",
+      "unit": "dB"
+    },
+    {
+      "description": "Lower 3.0103 dB passband edge of filter (openEMS)",
+      "id": "f_low_3db_openems_hz",
+      "method": "Compute |S21|_dB = 20*log10(|S21|) across 1.8-3.0 GHz (601 pts); find outermost lower crossing of max(|S21|_dB) - 3.0103 dB using linear interpolation.",
+      "result_query": "sparam",
+      "unit": "Hz"
+    },
+    {
+      "description": "Upper 3.0103 dB passband edge of filter (openEMS)",
+      "id": "f_high_3db_openems_hz",
+      "method": "Compute |S21|_dB = 20*log10(|S21|) across 1.8-3.0 GHz (601 pts); find outermost upper crossing of max(|S21|_dB) - 3.0103 dB using linear interpolation.",
+      "result_query": "sparam",
+      "unit": "Hz"
+    },
+    {
+      "description": "Lower 3.0103 dB passband edge of filter (EMerge)",
+      "id": "f_low_3db_emerge_hz",
+      "method": "Compute |S21|_dB = 20*log10(|S21|) across 1.8-3.0 GHz (601 pts); find outermost lower crossing of max(|S21|_dB) - 3.0103 dB using linear interpolation.",
+      "result_query": "sparam",
+      "unit": "Hz"
+    },
+    {
+      "description": "Upper 3.0103 dB passband edge of filter (EMerge)",
+      "id": "f_high_3db_emerge_hz",
+      "method": "Compute |S21|_dB = 20*log10(|S21|) across 1.8-3.0 GHz (601 pts); find outermost upper crossing of max(|S21|_dB) - 3.0103 dB using linear interpolation.",
+      "result_query": "sparam",
+      "unit": "Hz"
+    },
+    {
+      "description": "Cross-solver relative difference at lower 3 dB passband edge",
+      "id": "f_low_3db_parity_rel_diff",
+      "method": "Compute |f_low_3db_openems_hz - f_low_3db_emerge_hz| / (0.5 * (f_low_3db_openems_hz + f_low_3db_emerge_hz)).",
+      "result_query": "sparam",
+      "unit": "relative"
+    },
+    {
+      "description": "Cross-solver relative difference at upper 3 dB passband edge",
+      "id": "f_high_3db_parity_rel_diff",
+      "method": "Compute |f_high_3db_openems_hz - f_high_3db_emerge_hz| / (0.5 * (f_high_3db_openems_hz + f_high_3db_emerge_hz)).",
+      "result_query": "sparam",
+      "unit": "relative"
+    }
+  ],
+  "parameters": {
+    "air_margin_top_m": 0.02,
+    "air_margin_xy_m": 0.01,
+    "eda_import_max_delta_m": 1e-09,
+    "er_substrate": 3.55,
+    "filter_f0_hz": 2400000000.0,
+    "filter_f_points": 601,
+    "filter_f_start_hz": 1800000000.0,
+    "filter_f_stop_hz": 3000000000.0,
+    "filter_feed_len_m": 0.015,
+    "filter_fractional_bw": 0.1,
+    "filter_ripple_db": 0.5,
+    "filter_sec1_l_m": 0.01855,
+    "filter_sec1_s_m": 0.00036,
+    "filter_sec1_w_m": 0.00271,
+    "filter_sec2_l_m": 0.01821,
+    "filter_sec2_s_m": 0.00158,
+    "filter_sec2_w_m": 0.0033,
+    "filter_sec3_l_m": 0.01821,
+    "filter_sec3_s_m": 0.00158,
+    "filter_sec3_w_m": 0.0033,
+    "filter_sec4_l_m": 0.01855,
+    "filter_sec4_s_m": 0.00036,
+    "filter_sec4_w_m": 0.00271,
+    "filter_substrate_x_max_m": 0.08852,
+    "filter_substrate_x_min_m": -0.015,
+    "filter_substrate_y_max_m": 0.0279,
+    "filter_substrate_y_min_m": -0.012,
+    "line_f_points": 251,
+    "line_f_start_hz": 1000000000.0,
+    "line_f_stop_hz": 6000000000.0,
+    "line_length_m": 0.05,
+    "line_substrate_x_m": 0.05,
+    "line_substrate_y_m": 0.03,
+    "nominal_copper_thickness_m": 3.5e-05,
+    "pml_layers": 8,
+    "substrate_thickness_h_m": 0.001524,
+    "tan_d_substrate": 0.0027,
+    "w50_m": 0.00341,
+    "z0_target_ohm": 50.0
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "id": "pass_eda_zero_diagnostics",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2%",
+      "quantity_id": "eda_import_diagnostics_count",
+      "reference_id": null,
+      "rule": "eda_import_diagnostics_count == 0",
+      "tolerance": 0.0,
+      "tolerance_unit": "count"
+    },
+    {
+      "blocking": true,
+      "id": "pass_eda_geom_match",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2%",
+      "quantity_id": "eda_import_max_geom_error_m",
+      "reference_id": null,
+      "rule": "eda_import_max_geom_error_m <= 1e-9",
+      "tolerance": 1e-09,
+      "tolerance_unit": "m"
+    },
+    {
+      "blocking": true,
+      "id": "pass_line_s11_openems",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2%",
+      "quantity_id": "line_s11_max_db_openems",
+      "reference_id": null,
+      "rule": "line_s11_max_db_openems < -15.0",
+      "tolerance": -15.0,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_line_s11_emerge",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2%",
+      "quantity_id": "line_s11_max_db_emerge",
+      "reference_id": null,
+      "rule": "line_s11_max_db_emerge < -15.0",
+      "tolerance": -15.0,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f_low_parity",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2%",
+      "quantity_id": "f_low_3db_parity_rel_diff",
+      "reference_id": null,
+      "rule": "|f_low_3db_openems_hz - f_low_3db_emerge_hz| / (0.5 * (f_low_3db_openems_hz + f_low_3db_emerge_hz)) <= 0.02",
+      "tolerance": 0.02,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f_high_parity",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2%",
+      "quantity_id": "f_high_3db_parity_rel_diff",
+      "reference_id": null,
+      "rule": "|f_high_3db_openems_hz - f_high_3db_emerge_hz| / (0.5 * (f_high_3db_openems_hz + f_high_3db_emerge_hz)) <= 0.02",
+      "tolerance": 0.02,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f_low_openems_vs_ref",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2% [analytical reference and tolerance applied per plan/design/benchmark-reference-register.md]",
+      "quantity_id": "f_low_3db_openems_hz",
+      "reference_id": "ref_filter_f_low_3db",
+      "rule": "|f_low_3db_openems_hz - ref_filter_f_low_3db| / ref_filter_f_low_3db <= 0.02",
+      "tolerance": 0.02,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f_low_emerge_vs_ref",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2% [analytical reference and tolerance applied per plan/design/benchmark-reference-register.md]",
+      "quantity_id": "f_low_3db_emerge_hz",
+      "reference_id": "ref_filter_f_low_3db",
+      "rule": "|f_low_3db_emerge_hz - ref_filter_f_low_3db| / ref_filter_f_low_3db <= 0.02",
+      "tolerance": 0.02,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f_high_openems_vs_ref",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2% [analytical reference and tolerance applied per plan/design/benchmark-reference-register.md]",
+      "quantity_id": "f_high_3db_openems_hz",
+      "reference_id": "ref_filter_f_high_3db",
+      "rule": "|f_high_3db_openems_hz - ref_filter_f_high_3db| / ref_filter_f_high_3db <= 0.02",
+      "tolerance": 0.02,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f_high_emerge_vs_ref",
+      "normative_source": "Clean 2.5D layer import; |S11| < -15 dB on the 50 Ω line; filter passband parity within ±2% [analytical reference and tolerance applied per plan/design/benchmark-reference-register.md]",
+      "quantity_id": "f_high_3db_emerge_hz",
+      "reference_id": "ref_filter_f_high_3db",
+      "rule": "|f_high_3db_emerge_hz - ref_filter_f_high_3db| / ref_filter_f_high_3db <= 0.02",
+      "tolerance": 0.02,
+      "tolerance_unit": "relative"
+    }
+  ],
+  "ports": [
+    {
+      "kind": "lumped_port",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            -0.025,
+            0.001705,
+            0.001524
+          ],
+          "min_m": [
+            -0.025,
+            -0.001705,
+            0.0
+          ]
+        },
+        "description": "50 ohm vertical lumped port at x = -0.025 m on 50 ohm line",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "line_port_1",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "kind": "lumped_port",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.025,
+            0.001705,
+            0.001524
+          ],
+          "min_m": [
+            0.025,
+            -0.001705,
+            0.0
+          ]
+        },
+        "description": "50 ohm vertical lumped port at x = +0.025 m on 50 ohm line",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "line_port_2",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "kind": "lumped_port",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            -0.015,
+            0.001705,
+            0.001524
+          ],
+          "min_m": [
+            -0.015,
+            -0.001705,
+            0.0
+          ]
+        },
+        "description": "50 ohm vertical lumped port at x = -0.015 m, yc = 0.0 m on filter input feed",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "filter_port_1",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "kind": "lumped_port",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.08852,
+            0.017605,
+            0.001524
+          ],
+          "min_m": [
+            0.08852,
+            0.014195,
+            0.0
+          ]
+        },
+        "description": "50 ohm vertical lumped port at x = +0.08852 m, yc = 0.0159 m on filter output feed",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "filter_port_2",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "post": {
+    "emc_limit_mask": null,
+    "measurement_distance_m": 3.0,
+    "nf2ff_3d_pattern": false,
+    "sar_averaging": null,
+    "smith_chart": true,
+    "touchstone_export": true
+  },
+  "probes": [],
+  "references": [
+    {
+      "formula": "Hammerstad-Jensen static microstrip Z0(W=0.00341 m, h=0.001524 m, er=3.55)",
+      "id": "ref_line_synthesized_z0",
+      "inputs": {
+        "eps_eff": 2.786573270239,
+        "w50_exact_m": 0.003409792718,
+        "w_deck_m": 0.00341
+      },
+      "kind": "analytical",
+      "note": "Reference is the synthesized 50 ohm geometry (Z0 = 49.9981 ohm); S11 < -15 dB is a design threshold check.",
+      "quantity_id": "line_s11_max_db_openems",
+      "source": "E. Hammerstad and O. Jensen, IEEE MTT-S, 1980",
+      "unit": "ohm",
+      "value": 49.99809941551,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "Outermost lower crossing where |S21(f)|_dB = -3.0103 dB for 4-section ideal coupled-line Chebyshev N=3, 0.5 dB ripple, Delta=0.10, f0=2.4 GHz",
+      "id": "ref_filter_f_low_3db",
+      "inputs": {
+        "g_prototype": [
+          1.0,
+          1.59633136766,
+          1.096680694896,
+          1.59633136766,
+          1.0
+        ],
+        "jz0_targets": [
+          0.313688367991,
+          0.118718459895,
+          0.118718459895,
+          0.313688367991
+        ],
+        "z0e_targets_ohm": [
+          70.6044380102,
+          56.640626630744,
+          56.640626630744,
+          70.6044380102
+        ],
+        "z0o_targets_ohm": [
+          39.235601211091,
+          44.768780641241,
+          44.768780641241,
+          39.235601211091
+        ]
+      },
+      "kind": "analytical",
+      "note": "Ideal coupled-line network edge; applies to both openEMS and EMerge.",
+      "quantity_id": "f_low_3db_openems_hz",
+      "source": "D. M. Pozar, Microwave Engineering, 4th ed., Wiley, 2011, sec. 8.7",
+      "unit": "Hz",
+      "value": 2260847326.824456,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "Outermost upper crossing where |S21(f)|_dB = -3.0103 dB for 4-section ideal coupled-line Chebyshev N=3, 0.5 dB ripple, Delta=0.10, f0=2.4 GHz",
+      "id": "ref_filter_f_high_3db",
+      "inputs": {
+        "g_prototype": [
+          1.0,
+          1.59633136766,
+          1.096680694896,
+          1.59633136766,
+          1.0
+        ],
+        "jz0_targets": [
+          0.313688367991,
+          0.118718459895,
+          0.118718459895,
+          0.313688367991
+        ],
+        "z0e_targets_ohm": [
+          70.6044380102,
+          56.640626630744,
+          56.640626630744,
+          70.6044380102
+        ],
+        "z0o_targets_ohm": [
+          39.235601211091,
+          44.768780641241,
+          44.768780641241,
+          39.235601211091
+        ]
+      },
+      "kind": "analytical",
+      "note": "Ideal coupled-line network edge; applies to both openEMS and EMerge.",
+      "quantity_id": "f_high_3db_openems_hz",
+      "source": "D. M. Pozar, Microwave Engineering, 4th ed., Wiley, 2011, sec. 8.7",
+      "unit": "Hz",
+      "value": 2539152673.1755443,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "Outermost 0.5 dB equal-ripple passband edges of ideal coupled-line network",
+      "id": "ref_filter_equal_ripple_info",
+      "inputs": {
+        "kj_sec1_4": {
+          "dl_m": 0.000613105542,
+          "eps_e": 2.907801526914,
+          "eps_o": 2.414737405758,
+          "l_phys_m": 0.01855,
+          "lq_m": 0.01916339358,
+          "z0e_ohm": 70.524476734916,
+          "z0o_ohm": 39.312060822273
+        },
+        "kj_sec2_3": {
+          "dl_m": 0.000629649639,
+          "eps_e": 2.953723113279,
+          "eps_o": 2.550493001038,
+          "l_phys_m": 0.01821,
+          "lq_m": 0.018836866646,
+          "z0e_ohm": 56.653709272053,
+          "z0o_ohm": 44.797237390553
+        }
+      },
+      "kind": "analytical",
+      "note": "Information-only reference capturing 0.5 dB ripple edges and Kirschning-Jansen realized modal impedances, effective permittivities, and lengths.",
+      "quantity_id": "f_low_3db_openems_hz",
+      "source": "Pozar sec. 8.7 + Kirschning-Jansen (1984) static synthesis",
+      "unit": "Hz",
+      "value": [
+        2280896651.347709,
+        2519103348.6522913
+      ],
+      "verification_status": "computed"
+    }
+  ],
+  "runs": [
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "line_bottom_pec",
+        "line_outer_pml"
+      ],
+      "engine": "openems",
+      "f_points": 251,
+      "f_start_hz": 1000000000.0,
+      "f_stop_hz": 6000000000.0,
+      "geometry_refs": [
+        "line_air_box",
+        "line_substrate",
+        "line_ground_plane",
+        "line_strip"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.004,
+            "min_cell_size_m": 9e-05,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.00267,
+            "min_cell_size_m": 6e-05,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.00178,
+            "min_cell_size_m": 4e-05,
+            "thirds_rule": true
+          }
+        }
+      ],
+      "port_refs": [
+        "line_port_1",
+        "line_port_2"
+      ],
+      "probe_refs": [],
+      "purpose": "4A: 50 ohm microstrip line return loss check with openEMS.",
+      "run_id": "openems_line",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "line_bottom_pec",
+        "line_outer_pml"
+      ],
+      "engine": "emerge",
+      "f_points": 251,
+      "f_start_hz": 1000000000.0,
+      "f_stop_hz": 6000000000.0,
+      "geometry_refs": [
+        "line_air_box",
+        "line_substrate",
+        "line_ground_plane",
+        "line_strip"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5
+          }
+        }
+      ],
+      "port_refs": [
+        "line_port_1",
+        "line_port_2"
+      ],
+      "probe_refs": [],
+      "purpose": "4A: 50 ohm microstrip line return loss check with EMerge.",
+      "run_id": "emerge_line",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "filter_bottom_pec",
+        "filter_outer_pml"
+      ],
+      "engine": "openems",
+      "f_points": 601,
+      "f_start_hz": 1800000000.0,
+      "f_stop_hz": 3000000000.0,
+      "geometry_refs": [
+        "filter_air_box",
+        "filter_substrate",
+        "filter_ground_plane",
+        "filter_feed_in",
+        "filter_sec1_strip_a",
+        "filter_sec1_strip_b",
+        "filter_sec2_strip_a",
+        "filter_sec2_strip_b",
+        "filter_sec3_strip_a",
+        "filter_sec3_strip_b",
+        "filter_sec4_strip_a",
+        "filter_sec4_strip_b",
+        "filter_feed_out"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.004,
+            "min_cell_size_m": 9e-05,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.00267,
+            "min_cell_size_m": 6e-05,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.00178,
+            "min_cell_size_m": 4e-05,
+            "thirds_rule": true
+          }
+        }
+      ],
+      "port_refs": [
+        "filter_port_1",
+        "filter_port_2"
+      ],
+      "probe_refs": [],
+      "purpose": "4B: 4-section coupled-line bandpass filter 3 dB passband edge extraction with openEMS.",
+      "run_id": "openems_filter",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "filter_bottom_pec",
+        "filter_outer_pml"
+      ],
+      "engine": "emerge",
+      "f_points": 601,
+      "f_start_hz": 1800000000.0,
+      "f_stop_hz": 3000000000.0,
+      "geometry_refs": [
+        "filter_air_box",
+        "filter_substrate",
+        "filter_ground_plane",
+        "filter_feed_in",
+        "filter_sec1_strip_a",
+        "filter_sec1_strip_b",
+        "filter_sec2_strip_a",
+        "filter_sec2_strip_b",
+        "filter_sec3_strip_a",
+        "filter_sec3_strip_b",
+        "filter_sec4_strip_a",
+        "filter_sec4_strip_b",
+        "filter_feed_out"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5
+          }
+        }
+      ],
+      "port_refs": [
+        "filter_port_1",
+        "filter_port_2"
+      ],
+      "probe_refs": [],
+      "purpose": "4B: 4-section coupled-line bandpass filter 3 dB passband edge extraction with EMerge.",
+      "run_id": "emerge_filter",
+      "solver_version": "pending 1R-08"
+    }
+  ],
+  "schema_version": "1.0.1",
+  "stackup": [
+    {
+      "conductors_as_sheets": true,
+      "kind": "conductor",
+      "material": "pec",
+      "name": "ground_plane",
+      "nominal_thickness_m": 3.5e-05,
+      "source_layer_name": "B.Cu",
+      "thickness_m": 0.0,
+      "z_bottom_m": 0.0
+    },
+    {
+      "kind": "dielectric",
+      "material": "substrate_er3p55",
+      "name": "dielectric_substrate",
+      "source_layer_name": null,
+      "thickness_m": 0.001524,
+      "z_bottom_m": 0.0
+    },
+    {
+      "conductors_as_sheets": true,
+      "kind": "conductor",
+      "material": "pec",
+      "name": "signal_layer",
+      "nominal_thickness_m": 3.5e-05,
+      "source_layer_name": "F.Cu",
+      "thickness_m": 0.0,
+      "z_bottom_m": 0.001524
+    }
+  ],
+  "title": "50 Ohm Microstrip Line and 2.4 GHz Coupled-Line Bandpass Filter",
+  "units": "SI"
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "wire_dipole_halfwave",
+  "error": {
+    "code": -32005,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32005,
+          "file_rel_path": "03_Boundaries_Ports/setup.json",
+          "json_pointer": "/ports/0/kind",
+          "message": "Engine 'emerge' does not support port kind 'voltage_gap_wire'.",
+          "node_id": null,
+          "quick_fix": {
+            "id": "switch_engine",
+            "title": "Switch the active solver to nec2c"
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "Engine 'emerge' does not support port kind 'voltage_gap_wire'."
+  },
+  "id": "errors-0005",
+  "kind": "request",
+  "method": "emengine/solve/start",
+  "params": {
+    "override_solver": "emerge",
+    "project_dir": "/emengine-fixtures/wire_dipole_halfwave"
+  }
+}

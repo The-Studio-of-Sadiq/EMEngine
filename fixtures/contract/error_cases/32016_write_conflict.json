@@ -1,0 +1,132 @@
+{
+  "case_id": "pcb_microstrip_50ohm",
+  "error": {
+    "code": -32016,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32016,
+          "file_rel_path": "01_Geometry/parameters.json",
+          "json_pointer": "",
+          "message": "parameters.json changed on disk since it was loaded; the save was rejected.",
+          "node_id": null,
+          "quick_fix": {
+            "id": "reload_module",
+            "title": "Reload parameters.json and reapply the edit"
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "parameters.json changed on disk since it was loaded; the save was rejected."
+  },
+  "id": "errors-0016",
+  "kind": "request",
+  "method": "emengine/module/save",
+  "params": {
+    "expected_etag": "80e8286873f970581f2f2b0628d099ebdd7f58fda1b14d39b383da778a72bd55",
+    "module": "parameters",
+    "payload": {
+      "parameters": [
+        {
+          "description": "Substrate relative permittivity",
+          "display_unit": "",
+          "evaluated_si": 3.55,
+          "expression": "3.55",
+          "id": "01a271d9-5c00-7cc0-8c45-160f58935ce3",
+          "name": "er_substrate"
+        },
+        {
+          "description": "Substrate thickness (60 mil)",
+          "display_unit": "mm",
+          "evaluated_si": 0.001524,
+          "expression": "1.524mm",
+          "id": "01a271d9-5c00-7b39-b98a-1610b4cd8d63",
+          "name": "substrate_h"
+        },
+        {
+          "description": "Substrate thickness entered in mil",
+          "display_unit": "mil",
+          "evaluated_si": 0.001524,
+          "expression": "60mil",
+          "id": "01a271d9-5c00-71cc-ba80-7e9f61bad26a",
+          "name": "substrate_h_mil"
+        },
+        {
+          "description": "50 ohm microstrip width",
+          "display_unit": "mm",
+          "evaluated_si": 0.00341,
+          "expression": "3.41mm",
+          "id": "01a271d9-5c00-76eb-90e8-8686cabe431f",
+          "name": "w50"
+        },
+        {
+          "description": "Line length between the two ports",
+          "display_unit": "mm",
+          "evaluated_si": 0.05,
+          "expression": "50mm",
+          "id": "01a271d9-5c00-771e-af76-59dcce8f7771",
+          "name": "line_length"
+        },
+        {
+          "description": "Substrate width across the line",
+          "display_unit": "mm",
+          "evaluated_si": 0.03,
+          "expression": "30mm",
+          "id": "01a271d9-5c00-7ae0-be05-a75fb34dd467",
+          "name": "substrate_y"
+        },
+        {
+          "description": "Nominal copper thickness (modelled as a sheet)",
+          "display_unit": "um",
+          "evaluated_si": 3.5e-05,
+          "expression": "35um",
+          "id": "01a271d9-5c00-79d1-af10-4ae265af7268",
+          "name": "copper_t"
+        },
+        {
+          "description": "Air margin above the substrate",
+          "display_unit": "mm",
+          "evaluated_si": 0.02,
+          "expression": "20mm",
+          "id": "01a271d9-5c00-7482-b75b-9513468431d8",
+          "name": "air_top"
+        },
+        {
+          "description": "Sweep start frequency",
+          "display_unit": "GHz",
+          "evaluated_si": 1000000000.0,
+          "expression": "1GHz",
+          "id": "01a271d9-5c00-7970-a82c-b8fbb8bcf199",
+          "name": "f_start"
+        },
+        {
+          "description": "Sweep stop frequency",
+          "display_unit": "GHz",
+          "evaluated_si": 6000000000.0,
+          "expression": "6GHz",
+          "id": "01a271d9-5c00-7a3c-a5b9-facee23bce3f",
+          "name": "f_stop"
+        },
+        {
+          "description": "Effective permittivity of the 50 ohm line (Hammerstad-Jensen, deck 04 reference)",
+          "display_unit": "",
+          "evaluated_si": 2.786573270239,
+          "expression": "2.786573270239",
+          "id": "01a271d9-5c00-7430-aaa3-1d2f07e3b35d",
+          "name": "eps_eff"
+        },
+        {
+          "description": "Guided wavelength at the stop frequency",
+          "display_unit": "mm",
+          "evaluated_si": 0.029931895416,
+          "expression": "c0 / f_stop / sqrt(eps_eff)",
+          "id": "01a271d9-5c00-70e6-8c8c-89d6fad9768a",
+          "name": "lambda_g_stop"
+        }
+      ],
+      "schema_version": "1.0.1"
+    },
+    "project_dir": "/emengine-fixtures/pcb_microstrip_50ohm"
+  }
+}

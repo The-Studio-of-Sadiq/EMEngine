@@ -1,0 +1,9 @@
+{
+  "emc_limit_mask": null,
+  "measurement_distance_m": 3.0,
+  "nf2ff_3d_pattern": true,
+  "sar_averaging": null,
+  "schema_version": "1.0.1",
+  "smith_chart": true,
+  "touchstone_export": true
+}

@@ -1,0 +1,5 @@
+! EMEngine reference fixture wire_dipole_halfwave: nec2c 1.3.1, mesh level finer_2
+! deck benchmarks/decks/01_dipole.json deck_hash a20999c28e785719cf6d9b6e181cd2ec119b9cb9d3b8f4a770590294346089e8
+! S11 = (Zin - z0) / (Zin + z0), Zin = feed-segment impedance printed by nec2c
+# Hz S RI R 50
+299792458.0 0.296210114217 0.244159996489

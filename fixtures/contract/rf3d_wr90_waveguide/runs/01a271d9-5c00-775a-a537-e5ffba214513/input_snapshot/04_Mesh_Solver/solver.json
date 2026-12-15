@@ -1,0 +1,20 @@
+{
+  "adaptive_sweep": false,
+  "analysis_type": "driven_frequency",
+  "engine": "emerge",
+  "f_points": 43,
+  "f_start_hz": 8200000000.0,
+  "f_stop_hz": 12400000000.0,
+  "hardware": {
+    "gpu_backend": "auto",
+    "ssh_profile_id": null,
+    "threads": 0
+  },
+  "mesh_settings": {
+    "amr_max_passes": 0,
+    "element_order": 2,
+    "elements_per_wavelength": 10.0,
+    "max_element_size_m": 0.004
+  },
+  "schema_version": "1.0.1"
+}

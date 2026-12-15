@@ -1,0 +1,791 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {
+    "BooleanNode": {
+      "additionalProperties": false,
+      "description": "Boolean CSG operation combining target and tool geometry nodes.",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "boolean",
+          "default": "boolean",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "union",
+            "cut",
+            "intersect"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "target_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "tool_ids": {
+          "items": {
+            "format": "uuid7",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+            "type": "string"
+          },
+          "title": "Tool Ids",
+          "type": "array"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "operation",
+        "target_id",
+        "tool_ids",
+        "kind"
+      ],
+      "title": "BooleanNode",
+      "type": "object"
+    },
+    "ImportCadNode": {
+      "additionalProperties": false,
+      "description": "External 3D CAD file import node (STEP, IGES, STL).",
+      "properties": {
+        "file_rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Rel Path",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "step",
+            "iges",
+            "stl"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "import_cad",
+          "default": "import_cad",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "scale_to_m": {
+          "default": 1.0,
+          "title": "Scale To M",
+          "type": "number"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "format",
+        "file_rel_path",
+        "kind"
+      ],
+      "title": "ImportCadNode",
+      "type": "object"
+    },
+    "ImportEdaNode": {
+      "additionalProperties": false,
+      "description": "2.5D layered EDA board or layout import node (KiCad, GDSII).",
+      "properties": {
+        "conductors_as_sheets": {
+          "default": true,
+          "title": "Conductors As Sheets",
+          "type": "boolean"
+        },
+        "file_rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Rel Path",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "kicad_pcb",
+            "gdsii"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "import_eda",
+          "default": "import_eda",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "sheet_thickness_override_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet Thickness Override M"
+        },
+        "stackup_ref": {
+          "anyOf": [
+            {
+              "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stackup Ref"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "format",
+        "file_rel_path",
+        "kind"
+      ],
+      "title": "ImportEdaNode",
+      "type": "object"
+    },
+    "PrimitiveNode": {
+      "additionalProperties": false,
+      "description": "Parametric 3D geometry primitive in SI metres.\n\nCoordinate conventions:\n- ``box`` is centred on ``center_*`` (omitted ``center_*`` means ``0.0``).\n- ``cylinder`` and ``cone`` have their axis along ``+Z`` with ``center_*``\n  at the centre of the base face (omitted ``center_*`` means ``0.0``).\n- ``sphere`` is centred on ``center_*`` (omitted ``center_*`` means ``0.0``).\n- ``polygon_extrude`` defines vertices ``x<i>_m``, ``y<i>_m`` in the XY\n  plane at ``z_base_m`` (default ``0.0``), extruded along ``+Z`` by ``height_m``.",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "primitive",
+          "default": "primitive",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "primitive_type": {
+          "enum": [
+            "box",
+            "cylinder",
+            "cone",
+            "sphere",
+            "wire_segment",
+            "polygon_extrude"
+          ],
+          "title": "Primitive Type",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "primitive_type",
+        "params",
+        "kind"
+      ],
+      "title": "PrimitiveNode",
+      "type": "object"
+    },
+    "TransformNode": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "transform_type": {
+                "const": "translate"
+              }
+            },
+            "required": [
+              "transform_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "translation_m": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "translation_m"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transform_type": {
+                "const": "rotate"
+              }
+            },
+            "required": [
+              "transform_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rotation_angle_deg": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "rotation_axis": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "rotation_axis",
+              "rotation_angle_deg"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transform_type": {
+                "const": "linear_array"
+              }
+            },
+            "required": [
+              "transform_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "array_count": {
+                "type": "integer"
+              },
+              "array_spacing_m": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "array_count",
+              "array_spacing_m"
+            ]
+          }
+        }
+      ],
+      "description": "Geometric transformation or linear array applied to a target node.\n\nConventions (CD-048, CD-049):\n- ``translate`` moves the target by ``translation_m``.\n- ``rotate`` turns the target about the line through the world origin\n  ``(0, 0, 0)`` along ``rotation_axis`` (any non-zero length), by the\n  right-hand rule. ``rotation_angle_deg`` is in degrees whether it is a\n  number or an expression: the number an expression evaluates to is taken\n  as degrees with no conversion, so a unit suffix is rejected in it (the\n  language turns ``90deg`` into radians) and a referenced parameter that\n  holds radians must be written ``theta*180/pi``.\n- ``linear_array`` is the union of ``array_count`` instances; instance\n  ``k`` (``0 .. array_count-1``) is the target moved by ``k * array_spacing_m``.\n- ``mirror`` has no plane data in 1.0.1; ``project/validate`` answers\n  ``UNSUPPORTED_FEATURE`` for it until the plane is defined.",
+      "properties": {
+        "array_count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Array Count"
+        },
+        "array_spacing_m": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Array Spacing M"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "transform",
+          "default": "transform",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "rotation_angle_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation Angle Deg"
+        },
+        "rotation_axis": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation Axis"
+        },
+        "target_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "transform_type": {
+          "enum": [
+            "translate",
+            "rotate",
+            "mirror",
+            "linear_array"
+          ],
+          "title": "Transform Type",
+          "type": "string"
+        },
+        "translation_m": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Translation M"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "target_id",
+        "transform_type",
+        "kind"
+      ],
+      "title": "TransformNode",
+      "type": "object"
+    },
+    "VoxelPhantomNode": {
+      "additionalProperties": false,
+      "description": "3D voxelized bio-electromagnetic phantom import node.",
+      "properties": {
+        "file_rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "File Rel Path",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "nifti",
+            "hdf5",
+            "raw"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "voxel_phantom",
+          "default": "voxel_phantom",
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "format": "uuid7",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "tissue_material_map": {
+          "additionalProperties": {
+            "format": "uuid7",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+            "type": "string"
+          },
+          "propertyNames": {
+            "pattern": "^(0|-?[1-9][0-9]*)$(?!\\n)"
+          },
+          "title": "Tissue Material Map",
+          "type": "object"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "voxel_pitch_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Voxel Pitch M",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "format",
+        "file_rel_path",
+        "voxel_pitch_m",
+        "tissue_material_map",
+        "kind"
+      ],
+      "title": "VoxelPhantomNode",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root container for ``01_Geometry/geometry.json``.",
+  "properties": {
+    "nodes": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "boolean": "#/$defs/BooleanNode",
+            "import_cad": "#/$defs/ImportCadNode",
+            "import_eda": "#/$defs/ImportEdaNode",
+            "primitive": "#/$defs/PrimitiveNode",
+            "transform": "#/$defs/TransformNode",
+            "voxel_phantom": "#/$defs/VoxelPhantomNode"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/PrimitiveNode"
+          },
+          {
+            "$ref": "#/$defs/BooleanNode"
+          },
+          {
+            "$ref": "#/$defs/TransformNode"
+          },
+          {
+            "$ref": "#/$defs/ImportCadNode"
+          },
+          {
+            "$ref": "#/$defs/ImportEdaNode"
+          },
+          {
+            "$ref": "#/$defs/VoxelPhantomNode"
+          }
+        ]
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.1",
+      "default": "1.0.1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "title": "GeometryDAG",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

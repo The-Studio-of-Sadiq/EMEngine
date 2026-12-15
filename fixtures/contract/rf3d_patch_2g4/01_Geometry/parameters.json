@@ -1,0 +1,85 @@
+{
+  "parameters": [
+    {
+      "description": "Design resonance frequency",
+      "display_unit": "GHz",
+      "evaluated_si": 2400000000.0,
+      "expression": "2.4GHz",
+      "id": "01a271d9-5c00-7769-8619-2bcfe6b4afee",
+      "name": "f0"
+    },
+    {
+      "description": "Substrate relative permittivity",
+      "display_unit": "",
+      "evaluated_si": 2.2,
+      "expression": "2.2",
+      "id": "01a271d9-5c00-795b-a5bd-e9c3d1ff0962",
+      "name": "er_substrate"
+    },
+    {
+      "description": "Substrate thickness",
+      "display_unit": "mm",
+      "evaluated_si": 0.001575,
+      "expression": "1.575mm",
+      "id": "01a271d9-5c00-7944-a569-07060a9ca48b",
+      "name": "substrate_h"
+    },
+    {
+      "description": "Square substrate and ground edge length",
+      "display_unit": "mm",
+      "evaluated_si": 0.1,
+      "expression": "100mm",
+      "id": "01a271d9-5c00-7237-a431-44821eee198a",
+      "name": "substrate_size"
+    },
+    {
+      "description": "Patch width along x",
+      "display_unit": "mm",
+      "evaluated_si": 0.04938,
+      "expression": "49.38mm",
+      "id": "01a271d9-5c00-7887-9e6a-d4e7744efa93",
+      "name": "patch_w"
+    },
+    {
+      "description": "Patch resonant length along y",
+      "display_unit": "mm",
+      "evaluated_si": 0.04133,
+      "expression": "41.33mm",
+      "id": "01a271d9-5c00-74a5-889e-c1000a7c60f9",
+      "name": "patch_l"
+    },
+    {
+      "description": "50 ohm feed line width",
+      "display_unit": "mm",
+      "evaluated_si": 0.00486,
+      "expression": "4.86mm",
+      "id": "01a271d9-5c00-79f8-a74c-31642d8352aa",
+      "name": "feed_w"
+    },
+    {
+      "description": "Inset feed depth",
+      "display_unit": "mm",
+      "evaluated_si": 0.01449,
+      "expression": "14.49mm",
+      "id": "01a271d9-5c00-7ebb-96e5-eacbe8a4806e",
+      "name": "inset_y0"
+    },
+    {
+      "description": "Free-space wavelength at f0",
+      "display_unit": "mm",
+      "evaluated_si": 0.124913524167,
+      "expression": "c0 / f0",
+      "id": "01a271d9-5c00-7d35-96e5-53eca78ed3d5",
+      "name": "lambda0"
+    },
+    {
+      "description": "Wavelength in the substrate",
+      "display_unit": "mm",
+      "evaluated_si": 0.084216680813,
+      "expression": "lambda0 / sqrt(er_substrate)",
+      "id": "01a271d9-5c00-7cf9-996f-ce38eb830a29",
+      "name": "lambda_d"
+    }
+  ],
+  "schema_version": "1.0.1"
+}

@@ -1,0 +1,242 @@
+[32m2026-12-14 16:16:05.407 +06:00[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m60[0m - [1mEMerge v3.0.10[0m
+[32m2026-12-14 16:16:05.408 +06:00[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m61[0m - [1mImporting modules[0m
+[32m0:00:02.833402[0m  [1mINFO   [0m: [1mSetting frequency as [8.20e+09 8.30e+09 8.40e+09 8.50e+09 8.60e+09 8.70e+09 8.80e+09 8.90e+09
+ 9.00e+09 9.10e+09 9.20e+09 9.30e+09 9.40e+09 9.50e+09 9.60e+09 9.70e+09
+ 9.80e+09 9.90e+09 1.00e+10 1.01e+10 1.02e+10 1.03e+10 1.04e+10 1.05e+10
+ 1.06e+10 1.07e+10 1.08e+10 1.09e+10 1.10e+10 1.11e+10 1.12e+10 1.13e+10
+ 1.14e+10 1.15e+10 1.16e+10 1.17e+10 1.18e+10 1.19e+10 1.20e+10 1.21e+10
+ 1.22e+10 1.23e+10 1.24e+10]Hz.[0m
+[32m0:00:02.836288[0m  [1mINFO   [0m: [1m  Generating default boundary conditions.[0m
+[32m0:00:02.836288[0m  [1mINFO   [0m: [1mAdding PEC to surface tags [1, 2, 3, 4, 5, 6](dim = 2)[0m
+[32m0:00:02.836288[0m  [1mINFO   [0m: [1mStarting mesh generation phase.[0m
+[32m0:00:02.836288[0m  [1mINFO   [0m: [1mGlobal maximum mesh size: 2.67e+03 um (physical)[0m
+[32m0:00:02.836288[0m  [1mINFO   [0m: [1mCalling GMSH mesher[0m
+[32m0:00:03.011790[0m  [1mINFO   [0m: [1mGenerating internal mesh data.[0m
+[32m0:00:03.064367[0m  [1mINFO   [0m: [1mFinalized mesh data generation![0m
+[32m0:00:03.065368[0m  [1mINFO   [0m: [1mGMSH Meshing complete! (◮13704, ▲29223)[0m
+[32m0:00:03.070454[0m  [1mINFO   [0m: [1mAdding RectangularWaveguide to surface tags [5](dim = 2)[0m
+[32m0:00:03.071460[0m  [1mINFO   [0m: [1mAdding RectangularWaveguide to surface tags [6](dim = 2)[0m
+[32m0:00:03.071460[0m  [1mINFO   [0m: [1mAdding PEC to surface tags [1, 2, 3, 4](dim = 2)[0m
+[32m0:00:03.072460[0m  [1mINFO   [0m: [1mStarting frequency domain simulation (#tets = 13,704)[0m
+[32m0:00:03.072460[0m  [1mINFO   [0m: [1mUsing 2nd Order Mixed (Volakis) basis functions.[0m
+[32m0:00:03.074965[0m  [1mINFO   [0m: [1mPrecomputing group 0.[0m
+[32m0:00:03.478112[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:03.494930[0m  [1mINFO   [0m: [1m[p00/t00-j001] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:04.700372[0m  [1mINFO   [0m: [1m[p00/t00-j001] Elapsed time taken: 1.205 seconds[0m
+[32m0:00:04.707895[0m  [1mINFO   [0m: [1mPrecomputing group 1.[0m
+[32m0:00:04.748795[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:04.762138[0m  [1mINFO   [0m: [1m[p00/t00-j002] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:05.166675[0m  [1mINFO   [0m: [1m[p00/t00-j002] Elapsed time taken: 0.405 seconds[0m
+[32m0:00:05.174199[0m  [1mINFO   [0m: [1mPrecomputing group 2.[0m
+[32m0:00:05.215059[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:05.228453[0m  [1mINFO   [0m: [1m[p00/t00-j003] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:05.634799[0m  [1mINFO   [0m: [1m[p00/t00-j003] Elapsed time taken: 0.406 seconds[0m
+[32m0:00:05.642326[0m  [1mINFO   [0m: [1mPrecomputing group 3.[0m
+[32m0:00:05.682647[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:05.697772[0m  [1mINFO   [0m: [1m[p00/t00-j004] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:06.108141[0m  [1mINFO   [0m: [1m[p00/t00-j004] Elapsed time taken: 0.410 seconds[0m
+[32m0:00:06.117649[0m  [1mINFO   [0m: [1mPrecomputing group 4.[0m
+[32m0:00:06.164493[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:06.180902[0m  [1mINFO   [0m: [1m[p00/t00-j005] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:06.622599[0m  [1mINFO   [0m: [1m[p00/t00-j005] Elapsed time taken: 0.442 seconds[0m
+[32m0:00:06.631185[0m  [1mINFO   [0m: [1mPrecomputing group 5.[0m
+[32m0:00:06.673491[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:06.688772[0m  [1mINFO   [0m: [1m[p00/t00-j006] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:07.117743[0m  [1mINFO   [0m: [1m[p00/t00-j006] Elapsed time taken: 0.429 seconds[0m
+[32m0:00:07.126262[0m  [1mINFO   [0m: [1mPrecomputing group 6.[0m
+[32m0:00:07.170838[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:07.185254[0m  [1mINFO   [0m: [1m[p00/t00-j007] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:07.603153[0m  [1mINFO   [0m: [1m[p00/t00-j007] Elapsed time taken: 0.418 seconds[0m
+[32m0:00:07.611668[0m  [1mINFO   [0m: [1mPrecomputing group 7.[0m
+[32m0:00:07.663172[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:07.681385[0m  [1mINFO   [0m: [1m[p00/t00-j008] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:08.138718[0m  [1mINFO   [0m: [1m[p00/t00-j008] Elapsed time taken: 0.457 seconds[0m
+[32m0:00:08.146247[0m  [1mINFO   [0m: [1mPrecomputing group 8.[0m
+[32m0:00:08.188817[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:08.204016[0m  [1mINFO   [0m: [1m[p00/t00-j009] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:08.683585[0m  [1mINFO   [0m: [1m[p00/t00-j009] Elapsed time taken: 0.480 seconds[0m
+[32m0:00:08.691099[0m  [1mINFO   [0m: [1mPrecomputing group 9.[0m
+[32m0:00:08.744166[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:08.761988[0m  [1mINFO   [0m: [1m[p00/t00-j010] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:09.213454[0m  [1mINFO   [0m: [1m[p00/t00-j010] Elapsed time taken: 0.451 seconds[0m
+[32m0:00:09.220962[0m  [1mINFO   [0m: [1mPrecomputing group 10.[0m
+[32m0:00:09.273191[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:09.290018[0m  [1mINFO   [0m: [1m[p00/t00-j011] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:09.782253[0m  [1mINFO   [0m: [1m[p00/t00-j011] Elapsed time taken: 0.492 seconds[0m
+[32m0:00:09.791803[0m  [1mINFO   [0m: [1mPrecomputing group 11.[0m
+[32m0:00:09.848037[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:09.865463[0m  [1mINFO   [0m: [1m[p00/t00-j012] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:10.347934[0m  [1mINFO   [0m: [1m[p00/t00-j012] Elapsed time taken: 0.482 seconds[0m
+[32m0:00:10.358459[0m  [1mINFO   [0m: [1mPrecomputing group 12.[0m
+[32m0:00:10.417913[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:10.437640[0m  [1mINFO   [0m: [1m[p00/t00-j013] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:10.928166[0m  [1mINFO   [0m: [1m[p00/t00-j013] Elapsed time taken: 0.491 seconds[0m
+[32m0:00:10.957925[0m  [1mINFO   [0m: [1mPrecomputing group 13.[0m
+[32m0:00:11.022037[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:11.043577[0m  [1mINFO   [0m: [1m[p00/t00-j014] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:11.558260[0m  [1mINFO   [0m: [1m[p00/t00-j014] Elapsed time taken: 0.515 seconds[0m
+[32m0:00:11.569883[0m  [1mINFO   [0m: [1mPrecomputing group 14.[0m
+[32m0:00:11.634824[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:11.657964[0m  [1mINFO   [0m: [1m[p00/t00-j015] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:12.223752[0m  [1mINFO   [0m: [1m[p00/t00-j015] Elapsed time taken: 0.566 seconds[0m
+[32m0:00:12.237765[0m  [1mINFO   [0m: [1mPrecomputing group 15.[0m
+[32m0:00:12.295114[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:12.318669[0m  [1mINFO   [0m: [1m[p00/t00-j016] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:12.881269[0m  [1mINFO   [0m: [1m[p00/t00-j016] Elapsed time taken: 0.563 seconds[0m
+[32m0:00:12.893507[0m  [1mINFO   [0m: [1mPrecomputing group 16.[0m
+[32m0:00:12.956261[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:12.976115[0m  [1mINFO   [0m: [1m[p00/t00-j017] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:13.452139[0m  [1mINFO   [0m: [1m[p00/t00-j017] Elapsed time taken: 0.476 seconds[0m
+[32m0:00:13.461844[0m  [1mINFO   [0m: [1mPrecomputing group 17.[0m
+[32m0:00:13.505091[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:13.520690[0m  [1mINFO   [0m: [1m[p00/t00-j018] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:13.948715[0m  [1mINFO   [0m: [1m[p00/t00-j018] Elapsed time taken: 0.428 seconds[0m
+[32m0:00:13.955712[0m  [1mINFO   [0m: [1mPrecomputing group 18.[0m
+[32m0:00:13.997660[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:14.012398[0m  [1mINFO   [0m: [1m[p00/t00-j019] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:14.440647[0m  [1mINFO   [0m: [1m[p00/t00-j019] Elapsed time taken: 0.428 seconds[0m
+[32m0:00:14.448689[0m  [1mINFO   [0m: [1mPrecomputing group 19.[0m
+[32m0:00:14.490168[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:14.504219[0m  [1mINFO   [0m: [1m[p00/t00-j020] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:14.945881[0m  [1mINFO   [0m: [1m[p00/t00-j020] Elapsed time taken: 0.442 seconds[0m
+[32m0:00:14.954530[0m  [1mINFO   [0m: [1mPrecomputing group 20.[0m
+[32m0:00:15.003836[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:15.021177[0m  [1mINFO   [0m: [1m[p00/t00-j021] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:15.490554[0m  [1mINFO   [0m: [1m[p00/t00-j021] Elapsed time taken: 0.470 seconds[0m
+[32m0:00:15.501706[0m  [1mINFO   [0m: [1mPrecomputing group 21.[0m
+[32m0:00:15.549638[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:15.566193[0m  [1mINFO   [0m: [1m[p00/t00-j022] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:16.025173[0m  [1mINFO   [0m: [1m[p00/t00-j022] Elapsed time taken: 0.459 seconds[0m
+[32m0:00:16.034584[0m  [1mINFO   [0m: [1mPrecomputing group 22.[0m
+[32m0:00:16.083148[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:16.100439[0m  [1mINFO   [0m: [1m[p00/t00-j023] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:16.561099[0m  [1mINFO   [0m: [1m[p00/t00-j023] Elapsed time taken: 0.461 seconds[0m
+[32m0:00:16.573085[0m  [1mINFO   [0m: [1mPrecomputing group 23.[0m
+[32m0:00:16.626937[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:16.644746[0m  [1mINFO   [0m: [1m[p00/t00-j024] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:17.143031[0m  [1mINFO   [0m: [1m[p00/t00-j024] Elapsed time taken: 0.498 seconds[0m
+[32m0:00:17.153820[0m  [1mINFO   [0m: [1mPrecomputing group 24.[0m
+[32m0:00:17.209914[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:17.228183[0m  [1mINFO   [0m: [1m[p00/t00-j025] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:17.724812[0m  [1mINFO   [0m: [1m[p00/t00-j025] Elapsed time taken: 0.497 seconds[0m
+[32m0:00:17.737764[0m  [1mINFO   [0m: [1mPrecomputing group 25.[0m
+[32m0:00:17.790020[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:17.836240[0m  [1mINFO   [0m: [1m[p00/t00-j026] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:18.458231[0m  [1mINFO   [0m: [1m[p00/t00-j026] Elapsed time taken: 0.621 seconds[0m
+[32m0:00:18.473303[0m  [1mINFO   [0m: [1mPrecomputing group 26.[0m
+[32m0:00:18.546352[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:18.573155[0m  [1mINFO   [0m: [1m[p00/t00-j027] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:19.142359[0m  [1mINFO   [0m: [1m[p00/t00-j027] Elapsed time taken: 0.569 seconds[0m
+[32m0:00:19.154878[0m  [1mINFO   [0m: [1mPrecomputing group 27.[0m
+[32m0:00:19.217671[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:19.237559[0m  [1mINFO   [0m: [1m[p00/t00-j028] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:19.720779[0m  [1mINFO   [0m: [1m[p00/t00-j028] Elapsed time taken: 0.483 seconds[0m
+[32m0:00:19.732403[0m  [1mINFO   [0m: [1mPrecomputing group 28.[0m
+[32m0:00:19.787643[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:19.803515[0m  [1mINFO   [0m: [1m[p00/t00-j029] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:20.232765[0m  [1mINFO   [0m: [1m[p00/t00-j029] Elapsed time taken: 0.429 seconds[0m
+[32m0:00:20.239271[0m  [1mINFO   [0m: [1mPrecomputing group 29.[0m
+[32m0:00:20.279970[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:20.294136[0m  [1mINFO   [0m: [1m[p00/t00-j030] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:20.719606[0m  [1mINFO   [0m: [1m[p00/t00-j030] Elapsed time taken: 0.425 seconds[0m
+[32m0:00:20.727605[0m  [1mINFO   [0m: [1mPrecomputing group 30.[0m
+[32m0:00:20.771875[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:20.786328[0m  [1mINFO   [0m: [1m[p00/t00-j031] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:21.226173[0m  [1mINFO   [0m: [1m[p00/t00-j031] Elapsed time taken: 0.440 seconds[0m
+[32m0:00:21.233182[0m  [1mINFO   [0m: [1mPrecomputing group 31.[0m
+[32m0:00:21.274859[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:21.288927[0m  [1mINFO   [0m: [1m[p00/t00-j032] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:21.716417[0m  [1mINFO   [0m: [1m[p00/t00-j032] Elapsed time taken: 0.427 seconds[0m
+[32m0:00:21.723923[0m  [1mINFO   [0m: [1mPrecomputing group 32.[0m
+[32m0:00:21.765363[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:21.779444[0m  [1mINFO   [0m: [1m[p00/t00-j033] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:22.208307[0m  [1mINFO   [0m: [1m[p00/t00-j033] Elapsed time taken: 0.429 seconds[0m
+[32m0:00:22.218081[0m  [1mINFO   [0m: [1mPrecomputing group 33.[0m
+[32m0:00:22.263110[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:22.277671[0m  [1mINFO   [0m: [1m[p00/t00-j034] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:22.771646[0m  [1mINFO   [0m: [1m[p00/t00-j034] Elapsed time taken: 0.494 seconds[0m
+[32m0:00:22.779155[0m  [1mINFO   [0m: [1mPrecomputing group 34.[0m
+[32m0:00:22.826980[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:22.842997[0m  [1mINFO   [0m: [1m[p00/t00-j035] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:23.313713[0m  [1mINFO   [0m: [1m[p00/t00-j035] Elapsed time taken: 0.471 seconds[0m
+[32m0:00:23.321681[0m  [1mINFO   [0m: [1mPrecomputing group 35.[0m
+[32m0:00:23.372074[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:23.386881[0m  [1mINFO   [0m: [1m[p00/t00-j036] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:23.828335[0m  [1mINFO   [0m: [1m[p00/t00-j036] Elapsed time taken: 0.441 seconds[0m
+[32m0:00:23.835454[0m  [1mINFO   [0m: [1mPrecomputing group 36.[0m
+[32m0:00:23.875822[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:23.891051[0m  [1mINFO   [0m: [1m[p00/t00-j037] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:24.353204[0m  [1mINFO   [0m: [1m[p00/t00-j037] Elapsed time taken: 0.461 seconds[0m
+[32m0:00:24.360309[0m  [1mINFO   [0m: [1mPrecomputing group 37.[0m
+[32m0:00:24.400864[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:24.415082[0m  [1mINFO   [0m: [1m[p00/t00-j038] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:24.883818[0m  [1mINFO   [0m: [1m[p00/t00-j038] Elapsed time taken: 0.469 seconds[0m
+[32m0:00:24.891602[0m  [1mINFO   [0m: [1mPrecomputing group 38.[0m
+[32m0:00:24.930917[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:24.946388[0m  [1mINFO   [0m: [1m[p00/t00-j039] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:25.403346[0m  [1mINFO   [0m: [1m[p00/t00-j039] Elapsed time taken: 0.457 seconds[0m
+[32m0:00:25.413957[0m  [1mINFO   [0m: [1mPrecomputing group 39.[0m
+[32m0:00:25.458815[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:25.472440[0m  [1mINFO   [0m: [1m[p00/t00-j040] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:26.006935[0m  [1mINFO   [0m: [1m[p00/t00-j040] Elapsed time taken: 0.534 seconds[0m
+[32m0:00:26.015897[0m  [1mINFO   [0m: [1mPrecomputing group 40.[0m
+[32m0:00:26.071937[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:26.089184[0m  [1mINFO   [0m: [1m[p00/t00-j041] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:26.589960[0m  [1mINFO   [0m: [1m[p00/t00-j041] Elapsed time taken: 0.501 seconds[0m
+[32m0:00:26.598975[0m  [1mINFO   [0m: [1mPrecomputing group 41.[0m
+[32m0:00:26.655032[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:26.673124[0m  [1mINFO   [0m: [1m[p00/t00-j042] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:27.156126[0m  [1mINFO   [0m: [1m[p00/t00-j042] Elapsed time taken: 0.483 seconds[0m
+[32m0:00:27.166187[0m  [1mINFO   [0m: [1mPrecomputing group 42.[0m
+[32m0:00:27.226211[0m  [1mINFO   [0m: [1mStarting serial solve of 1 jobs.[0m
+[32m0:00:27.246863[0m  [1mINFO   [0m: [1m[p00/t00-j043] Calling SPARTA Solver (CPU, 0.3.9).[0m
+[32m0:00:27.855832[0m  [1mINFO   [0m: [1m[p00/t00-j043] Elapsed time taken: 0.609 seconds[0m
+[32m0:00:27.931643[0m  [1mINFO   [0m: [1mSolving complete[0m
+[32m0:00:27.938358[0m  [1mINFO   [0m: [1mComputing S-parameters[0m
+[32m0:00:27.946879[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.200 GHz[0m
+[32m0:00:27.964686[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.300 GHz[0m
+[32m0:00:27.981907[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.400 GHz[0m
+[32m0:00:27.997638[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.500 GHz[0m
+[32m0:00:28.016711[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.600 GHz[0m
+[32m0:00:28.033981[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.700 GHz[0m
+[32m0:00:28.051985[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.800 GHz[0m
+[32m0:00:28.069814[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 8.900 GHz[0m
+[32m0:00:28.088292[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.000 GHz[0m
+[32m0:00:28.109824[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.100 GHz[0m
+[32m0:00:28.127844[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.200 GHz[0m
+[32m0:00:28.145410[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.300 GHz[0m
+[32m0:00:28.161168[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.400 GHz[0m
+[32m0:00:28.175688[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.500 GHz[0m
+[32m0:00:28.189577[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.600 GHz[0m
+[32m0:00:28.204177[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.700 GHz[0m
+[32m0:00:28.216675[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.800 GHz[0m
+[32m0:00:28.230310[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 9.900 GHz[0m
+[32m0:00:28.246337[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.000 GHz[0m
+[32m0:00:28.258104[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.100 GHz[0m
+[32m0:00:28.274624[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.200 GHz[0m
+[32m0:00:28.292232[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.300 GHz[0m
+[32m0:00:28.305791[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.400 GHz[0m
+[32m0:00:28.318835[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.500 GHz[0m
+[32m0:00:28.331958[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.600 GHz[0m
+[32m0:00:28.346067[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.700 GHz[0m
+[32m0:00:28.360488[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.800 GHz[0m
+[32m0:00:28.372519[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 10.900 GHz[0m
+[32m0:00:28.388080[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.000 GHz[0m
+[32m0:00:28.402243[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.100 GHz[0m
+[32m0:00:28.411136[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.200 GHz[0m
+[32m0:00:28.426042[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.300 GHz[0m
+[32m0:00:28.439199[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.400 GHz[0m
+[32m0:00:28.452117[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.500 GHz[0m
+[32m0:00:28.465762[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.600 GHz[0m
+[32m0:00:28.478994[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.700 GHz[0m
+[32m0:00:28.492385[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.800 GHz[0m
+[32m0:00:28.509860[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 11.900 GHz[0m
+[32m0:00:28.521989[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 12.000 GHz[0m
+[32m0:00:28.534693[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 12.100 GHz[0m
+[32m0:00:28.546858[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 12.200 GHz[0m
+[32m0:00:28.559821[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 12.300 GHz[0m
+[32m0:00:28.573102[0m  [1mINFO   [0m: [1mPost Processing simulation frequency = 12.400 GHz[0m
+[32m0:00:28.579788[0m  [1mINFO   [0m: [1mSimulation Complete![0m
+[32m0:00:28.579788[0m  [1mINFO   [0m: [1mElapsed time = 25.51 seconds.[0m
+[32m0:00:28.608412[0m  [1mINFO   [0m: [1mSelected entry: freq=10300000000.0[0m
+[32m0:00:28.608412[0m  [1mINFO   [0m: [1mInterpolating 3072 field points[0m

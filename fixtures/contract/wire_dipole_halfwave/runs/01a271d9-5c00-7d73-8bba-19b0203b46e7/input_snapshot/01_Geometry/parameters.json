@@ -1,0 +1,61 @@
+{
+  "parameters": [
+    {
+      "description": "Design frequency (wavelength exactly 1 m)",
+      "display_unit": "MHz",
+      "evaluated_si": 299792458.0,
+      "expression": "299.792458MHz",
+      "id": "01a271d9-5c00-7d5e-8ca7-d164af44def5",
+      "name": "freq"
+    },
+    {
+      "description": "Free-space wavelength",
+      "display_unit": "m",
+      "evaluated_si": 1.0,
+      "expression": "c0 / freq",
+      "id": "01a271d9-5c00-726c-bd77-56057beb0922",
+      "name": "wavelength"
+    },
+    {
+      "description": "Exact half-wavelength dipole length",
+      "display_unit": "m",
+      "evaluated_si": 0.5,
+      "expression": "0.5 * wavelength",
+      "id": "01a271d9-5c00-7021-85a4-86b3624b09da",
+      "name": "dipole_length"
+    },
+    {
+      "description": "Wire radius",
+      "display_unit": "um",
+      "evaluated_si": 1e-06,
+      "expression": "1um",
+      "id": "01a271d9-5c00-7874-b41c-afdf674c4172",
+      "name": "wire_radius"
+    },
+    {
+      "description": "Base-level segment count (odd, feed on the centre segment)",
+      "display_unit": "",
+      "evaluated_si": 21.0,
+      "expression": "21",
+      "id": "01a271d9-5c00-75d9-93a2-6e6b2ba60a71",
+      "name": "segment_count"
+    },
+    {
+      "description": "Segment length",
+      "display_unit": "mm",
+      "evaluated_si": 0.02380952381,
+      "expression": "dipole_length / segment_count",
+      "id": "01a271d9-5c00-76e4-9445-0df473c27877",
+      "name": "segment_length"
+    },
+    {
+      "description": "Reference impedance",
+      "display_unit": "ohm",
+      "evaluated_si": 50.0,
+      "expression": "50",
+      "id": "01a271d9-5c00-7ed0-96c1-c1a1bde1e527",
+      "name": "z0_target"
+    }
+  ],
+  "schema_version": "1.0.1"
+}

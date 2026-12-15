@@ -1,0 +1,90 @@
+{
+  "$comment": "GENERATED FILE - DO NOT EDIT. Regenerate with: python -m emengine.schema.export",
+  "$defs": {
+    "StackupLayer": {
+      "additionalProperties": false,
+      "description": "Single physical layer in a multilayer PCB/RFIC stackup.",
+      "properties": {
+        "id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "conductor",
+            "dielectric",
+            "via_drill"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "material_id": {
+          "format": "uuid7",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?!\\n)",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "source_layer_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Layer Name"
+        },
+        "thickness_m": {
+          "title": "Thickness M",
+          "type": "number"
+        },
+        "z_bottom_m": {
+          "title": "Z Bottom M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "thickness_m",
+        "z_bottom_m",
+        "material_id"
+      ],
+      "title": "StackupLayer",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root container for ``01_Geometry/stackup.json``.",
+  "properties": {
+    "layers": {
+      "items": {
+        "$ref": "#/$defs/StackupLayer"
+      },
+      "title": "Layers",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.1",
+      "default": "1.0.1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "layers"
+  ],
+  "title": "StackupSpec",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

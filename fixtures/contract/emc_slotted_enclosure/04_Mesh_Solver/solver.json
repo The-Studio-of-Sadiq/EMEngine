@@ -1,0 +1,21 @@
+{
+  "adaptive_sweep": true,
+  "analysis_type": "time_domain_broadband",
+  "engine": "openems",
+  "f_points": 901,
+  "f_start_hz": 100000000.0,
+  "f_stop_hz": 1000000000.0,
+  "hardware": {
+    "gpu_backend": "auto",
+    "ssh_profile_id": null,
+    "threads": 0
+  },
+  "mesh_settings": {
+    "cells_per_wavelength": 20.0,
+    "end_criteria_db": -60.0,
+    "max_cell_size_m": 0.005,
+    "max_timesteps": 2000000,
+    "min_cell_size_m": 0.0005
+  },
+  "schema_version": "1.0.1"
+}

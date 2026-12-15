@@ -1,0 +1,32 @@
+{
+  "layers": [
+    {
+      "id": "01a271d9-5c00-79cc-8399-9d9b8c045b95",
+      "kind": "conductor",
+      "material_id": "01a271d9-5c00-7a5a-838b-45bf522b2dfe",
+      "name": "ground_plane",
+      "source_layer_name": "B.Cu",
+      "thickness_m": 0.0,
+      "z_bottom_m": 0.0
+    },
+    {
+      "id": "01a271d9-5c00-7520-9e27-12124d92984f",
+      "kind": "dielectric",
+      "material_id": "01a271d9-5c00-755c-bcfe-262a2615d238",
+      "name": "dielectric_substrate",
+      "source_layer_name": null,
+      "thickness_m": 0.001524,
+      "z_bottom_m": 0.0
+    },
+    {
+      "id": "01a271d9-5c00-70ab-ae1d-ead32bba965a",
+      "kind": "conductor",
+      "material_id": "01a271d9-5c00-7a5a-838b-45bf522b2dfe",
+      "name": "signal_layer",
+      "source_layer_name": "F.Cu",
+      "thickness_m": 0.0,
+      "z_bottom_m": 0.001524
+    }
+  ],
+  "schema_version": "1.0.1"
+}

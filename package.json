@@ -1,0 +1,1 @@
+{"name":"emengine-codegen","private":true,"scripts":{"codegen":"node scripts/codegen_ts.mjs","codegen:check":"node scripts/codegen_ts.mjs --check","codegen:typecheck":"tsc --noEmit --strict -p tsconfig.codegen.json"},"devDependencies":{"json-schema-to-typescript":"15.0.4","typescript":"5.9.3"}}

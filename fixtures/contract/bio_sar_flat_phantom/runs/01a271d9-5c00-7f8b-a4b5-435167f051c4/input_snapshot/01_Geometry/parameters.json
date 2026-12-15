@@ -1,0 +1,93 @@
+{
+  "parameters": [
+    {
+      "description": "SAR evaluation frequency",
+      "display_unit": "MHz",
+      "evaluated_si": 900000000.0,
+      "expression": "900MHz",
+      "id": "01a271d9-5c00-77f8-95f4-d3e2245fa55d",
+      "name": "f0"
+    },
+    {
+      "description": "Head liquid width along x",
+      "display_unit": "mm",
+      "evaluated_si": 0.24,
+      "expression": "240mm",
+      "id": "01a271d9-5c00-7b7f-a16c-878cd81a875a",
+      "name": "liquid_x"
+    },
+    {
+      "description": "Head liquid length along y",
+      "display_unit": "mm",
+      "evaluated_si": 0.16,
+      "expression": "160mm",
+      "id": "01a271d9-5c00-7bbc-90d4-5ff90c786a6e",
+      "name": "liquid_y"
+    },
+    {
+      "description": "Head liquid depth along z",
+      "display_unit": "mm",
+      "evaluated_si": 0.15,
+      "expression": "150mm",
+      "id": "01a271d9-5c00-72ff-844d-07e22f26b933",
+      "name": "liquid_depth"
+    },
+    {
+      "description": "Phantom shell thickness",
+      "display_unit": "mm",
+      "evaluated_si": 0.002,
+      "expression": "2mm",
+      "id": "01a271d9-5c00-7260-b4ad-1b964bdf8ea9",
+      "name": "shell_t"
+    },
+    {
+      "description": "Length of one dipole arm",
+      "display_unit": "mm",
+      "evaluated_si": 0.074,
+      "expression": "74mm",
+      "id": "01a271d9-5c00-7d02-a8ba-3d5bb2ce5a28",
+      "name": "dipole_arm_length"
+    },
+    {
+      "description": "Dipole arm radius",
+      "display_unit": "mm",
+      "evaluated_si": 0.0018,
+      "expression": "1.8mm",
+      "id": "01a271d9-5c00-7a8c-850d-6c170e2cacd5",
+      "name": "dipole_radius"
+    },
+    {
+      "description": "Feed gap between the arms",
+      "display_unit": "mm",
+      "evaluated_si": 0.001,
+      "expression": "1mm",
+      "id": "01a271d9-5c00-7951-a200-934e316332a1",
+      "name": "dipole_gap"
+    },
+    {
+      "description": "Dipole axis to liquid surface distance",
+      "display_unit": "mm",
+      "evaluated_si": 0.015,
+      "expression": "15mm",
+      "id": "01a271d9-5c00-73b3-adb9-9bc45222cd32",
+      "name": "dipole_distance"
+    },
+    {
+      "description": "Arm centre offset along x",
+      "display_unit": "mm",
+      "evaluated_si": 0.0375,
+      "expression": "dipole_gap / 2 + dipole_arm_length / 2",
+      "id": "01a271d9-5c00-74c3-a4c2-bc6341388319",
+      "name": "arm_center_x"
+    },
+    {
+      "description": "Rotation that lays the +Z cylinder along x",
+      "display_unit": "deg",
+      "evaluated_si": 1.570796326795,
+      "expression": "90deg",
+      "id": "01a271d9-5c00-76da-a476-4d03a7d1a52d",
+      "name": "arm_rotation"
+    }
+  ],
+  "schema_version": "1.0.1"
+}

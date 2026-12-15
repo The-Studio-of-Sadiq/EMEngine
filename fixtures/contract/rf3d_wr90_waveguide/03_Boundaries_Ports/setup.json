@@ -1,0 +1,173 @@
+{
+  "boundaries": [
+    {
+      "assigned_faces": [
+        {
+          "area_si": 0.000508,
+          "centroid_si": [
+            -0.01143,
+            0.0,
+            0.025
+          ],
+          "node_id": "01a271d9-5c00-799f-b104-6a382d1db86d",
+          "normal_si": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-x"
+        },
+        {
+          "area_si": 0.000508,
+          "centroid_si": [
+            0.01143,
+            0.0,
+            0.025
+          ],
+          "node_id": "01a271d9-5c00-799f-b104-6a382d1db86d",
+          "normal_si": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+x"
+        },
+        {
+          "area_si": 0.001143,
+          "centroid_si": [
+            0.0,
+            -0.00508,
+            0.025
+          ],
+          "node_id": "01a271d9-5c00-799f-b104-6a382d1db86d",
+          "normal_si": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-y"
+        },
+        {
+          "area_si": 0.001143,
+          "centroid_si": [
+            0.0,
+            0.00508,
+            0.025
+          ],
+          "node_id": "01a271d9-5c00-799f-b104-6a382d1db86d",
+          "normal_si": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+y"
+        }
+      ],
+      "id": "01a271d9-5c00-727d-b64f-8725114cdb5e",
+      "kind": "pec",
+      "name": "wg_pec_walls",
+      "pml_layers": 0
+    },
+    {
+      "assigned_faces": [],
+      "id": "01a271d9-5c00-7e94-afbe-7346f30761f7",
+      "kind": "pmc",
+      "name": "h_plane_symmetry_unassigned",
+      "pml_layers": 0
+    }
+  ],
+  "ports": [
+    {
+      "id": "01a271d9-5c00-7a5a-943e-85805097cd3f",
+      "incidence_direction_si": null,
+      "kind": "waveport",
+      "mode_count": 1,
+      "name": "waveport_1",
+      "phase_deg": 0.0,
+      "polarization_si": null,
+      "target": {
+        "area_si": 0.0002322576,
+        "centroid_si": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_id": "01a271d9-5c00-799f-b104-6a382d1db86d",
+        "normal_si": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "selector_kind": "semantic_tag",
+        "semantic_tag": "-z"
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "id": "01a271d9-5c00-7316-a5ac-26cf4a7b0b9f",
+      "incidence_direction_si": null,
+      "kind": "waveport",
+      "mode_count": 1,
+      "name": "waveport_2",
+      "phase_deg": 0.0,
+      "polarization_si": null,
+      "target": {
+        "area_si": 0.0002322576,
+        "centroid_si": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "node_id": "01a271d9-5c00-799f-b104-6a382d1db86d",
+        "normal_si": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "selector_kind": "semantic_tag",
+        "semantic_tag": "+z"
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "probes": [
+    {
+      "bbox_si": null,
+      "id": "01a271d9-5c00-71ee-9d7e-f4b3b923c689",
+      "kind": "e_field_point",
+      "name": "e_center",
+      "position_si": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "sar_mass_g": null
+    },
+    {
+      "bbox_si": {
+        "max_m": [
+          0.01143,
+          0.00508,
+          0.05
+        ],
+        "min_m": [
+          -0.01143,
+          -0.00508,
+          0.0
+        ]
+      },
+      "id": "01a271d9-5c00-7186-8128-e7ad81d0392c",
+      "kind": "field_box_3d",
+      "name": "core_field_box",
+      "position_si": null,
+      "sar_mass_g": null
+    }
+  ],
+  "schema_version": "1.0.1"
+}

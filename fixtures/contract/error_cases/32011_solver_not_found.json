@@ -1,0 +1,30 @@
+{
+  "case_id": "rf3d_wr90_waveguide",
+  "error": {
+    "code": -32011,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32011,
+          "file_rel_path": "04_Mesh_Solver/solver.json",
+          "json_pointer": "/engine",
+          "message": "Runtime 'emerge' is not installed; run Check Python Runtime for details.",
+          "node_id": null,
+          "quick_fix": {
+            "id": "check_runtime",
+            "title": "Run Check Python Runtime"
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "Runtime 'emerge' is not installed; run Check Python Runtime for details."
+  },
+  "id": "errors-0011",
+  "kind": "request",
+  "method": "emengine/solve/start",
+  "params": {
+    "override_solver": null,
+    "project_dir": "/emengine-fixtures/rf3d_wr90_waveguide"
+  }
+}

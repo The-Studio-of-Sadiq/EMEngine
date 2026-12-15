@@ -1,0 +1,13 @@
+{
+  "active_solver": "openems",
+  "created_at": "2026-12-14T00:00:00Z",
+  "domain_profile": "emc_emi",
+  "name": "emc_slotted_enclosure",
+  "project_id": "01a271d9-5c00-7024-8778-06eb359b589f",
+  "schema_version": "1.0.1",
+  "units_display": {
+    "angle": "deg",
+    "frequency": "GHz",
+    "length": "mm"
+  }
+}

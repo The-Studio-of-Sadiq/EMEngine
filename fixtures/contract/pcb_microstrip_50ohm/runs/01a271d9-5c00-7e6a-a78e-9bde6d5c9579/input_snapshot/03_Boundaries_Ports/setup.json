@@ -1,0 +1,181 @@
+{
+  "boundaries": [
+    {
+      "assigned_faces": [
+        {
+          "area_si": 0.0035,
+          "centroid_si": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+          "normal_si": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-z"
+        }
+      ],
+      "id": "01a271d9-5c00-7dd5-b55d-b85314036fe6",
+      "kind": "pec",
+      "name": "line_bottom_pec",
+      "pml_layers": 0
+    },
+    {
+      "assigned_faces": [
+        {
+          "area_si": 0.0010762,
+          "centroid_si": [
+            -0.035,
+            0.0,
+            0.010762
+          ],
+          "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+          "normal_si": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-x"
+        },
+        {
+          "area_si": 0.0010762,
+          "centroid_si": [
+            0.035,
+            0.0,
+            0.010762
+          ],
+          "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+          "normal_si": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+x"
+        },
+        {
+          "area_si": 0.00150668,
+          "centroid_si": [
+            0.0,
+            -0.025,
+            0.010762
+          ],
+          "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+          "normal_si": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "-y"
+        },
+        {
+          "area_si": 0.00150668,
+          "centroid_si": [
+            0.0,
+            0.025,
+            0.010762
+          ],
+          "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+          "normal_si": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+y"
+        },
+        {
+          "area_si": 0.0035,
+          "centroid_si": [
+            0.0,
+            0.0,
+            0.021524
+          ],
+          "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+          "normal_si": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "selector_kind": "semantic_tag",
+          "semantic_tag": "+z"
+        }
+      ],
+      "id": "01a271d9-5c00-71f6-bea3-3bd7208c1c65",
+      "kind": "pml",
+      "name": "line_outer_pml",
+      "pml_layers": 8
+    },
+    {
+      "assigned_faces": [],
+      "id": "01a271d9-5c00-70ac-bce4-6ed260f525ca",
+      "kind": "impedance",
+      "name": "ground_finite_conductivity_unassigned",
+      "pml_layers": 0
+    }
+  ],
+  "ports": [
+    {
+      "id": "01a271d9-5c00-79a7-bfad-7010f77b515f",
+      "incidence_direction_si": null,
+      "kind": "lumped_port",
+      "mode_count": 1,
+      "name": "line_port_1",
+      "phase_deg": 0.0,
+      "polarization_si": null,
+      "target": {
+        "area_si": 5.19684e-06,
+        "centroid_si": [
+          -0.025,
+          0.0,
+          0.000762
+        ],
+        "node_id": "01a271d9-5c00-7fc6-9721-4f082b616ee7",
+        "normal_si": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "selector_kind": "geometric_signature",
+        "semantic_tag": null
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    },
+    {
+      "id": "01a271d9-5c00-7b9a-b1a9-e83dd6e4ba9a",
+      "incidence_direction_si": null,
+      "kind": "lumped_port",
+      "mode_count": 1,
+      "name": "line_port_2",
+      "phase_deg": 0.0,
+      "polarization_si": null,
+      "target": {
+        "area_si": 5.19684e-06,
+        "centroid_si": [
+          0.025,
+          0.0,
+          0.000762
+        ],
+        "node_id": "01a271d9-5c00-7fc6-9721-4f082b616ee7",
+        "normal_si": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "selector_kind": "geometric_signature",
+        "semantic_tag": null
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "probes": [],
+  "schema_version": "1.0.1"
+}

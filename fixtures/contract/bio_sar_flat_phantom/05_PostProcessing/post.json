@@ -1,0 +1,9 @@
+{
+  "emc_limit_mask": null,
+  "measurement_distance_m": 3.0,
+  "nf2ff_3d_pattern": false,
+  "sar_averaging": "ieee_1528_1g",
+  "schema_version": "1.0.1",
+  "smith_chart": true,
+  "touchstone_export": true
+}

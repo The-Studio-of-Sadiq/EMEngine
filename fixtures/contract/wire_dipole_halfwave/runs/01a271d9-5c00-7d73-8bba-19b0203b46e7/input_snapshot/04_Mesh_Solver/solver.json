@@ -1,0 +1,18 @@
+{
+  "adaptive_sweep": false,
+  "analysis_type": "driven_frequency",
+  "engine": "nec2c",
+  "f_points": 21,
+  "f_start_hz": 269813212.2,
+  "f_stop_hz": 329771703.8,
+  "hardware": {
+    "gpu_backend": "auto",
+    "ssh_profile_id": null,
+    "threads": 0
+  },
+  "mesh_settings": {
+    "min_segments_per_wire": 21,
+    "segments_per_wavelength": 42.0
+  },
+  "schema_version": "1.0.1"
+}

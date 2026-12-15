@@ -1,0 +1,402 @@
+{
+  "bbox_si": {
+    "max_m": [
+      0.17,
+      0.13,
+      0.2
+    ],
+    "min_m": [
+      -0.17,
+      -0.13,
+      -0.0668
+    ]
+  },
+  "build_ms": 48.5,
+  "face_map": {
+    "0": {
+      "area_si": 0.069368,
+      "centroid_si": [
+        -0.17,
+        0.0,
+        0.0666
+      ],
+      "node_id": "01a271d9-5c00-76d8-811c-91ef76868e96",
+      "normal_si": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-x"
+    },
+    "1": {
+      "area_si": 0.069368,
+      "centroid_si": [
+        0.17,
+        0.0,
+        0.0666
+      ],
+      "node_id": "01a271d9-5c00-76d8-811c-91ef76868e96",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+x"
+    },
+    "10": {
+      "area_si": 0.0384,
+      "centroid_si": [
+        0.0,
+        0.0,
+        -0.002
+      ],
+      "node_id": "01a271d9-5c00-7921-ba8f-d4bc49c633b4",
+      "normal_si": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-z"
+    },
+    "11": {
+      "area_si": 0.0384,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node_id": "01a271d9-5c00-7921-ba8f-d4bc49c633b4",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+z"
+    },
+    "12": {
+      "area_si": 0.024,
+      "centroid_si": [
+        -0.12,
+        0.0,
+        0.075
+      ],
+      "node_id": "01a271d9-5c00-7960-8bab-bc229a293844",
+      "normal_si": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-x"
+    },
+    "13": {
+      "area_si": 0.024,
+      "centroid_si": [
+        0.12,
+        0.0,
+        0.075
+      ],
+      "node_id": "01a271d9-5c00-7960-8bab-bc229a293844",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+x"
+    },
+    "14": {
+      "area_si": 0.036,
+      "centroid_si": [
+        0.0,
+        -0.08,
+        0.075
+      ],
+      "node_id": "01a271d9-5c00-7960-8bab-bc229a293844",
+      "normal_si": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-y"
+    },
+    "15": {
+      "area_si": 0.036,
+      "centroid_si": [
+        0.0,
+        0.08,
+        0.075
+      ],
+      "node_id": "01a271d9-5c00-7960-8bab-bc229a293844",
+      "normal_si": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+y"
+    },
+    "16": {
+      "area_si": 0.0384,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node_id": "01a271d9-5c00-7960-8bab-bc229a293844",
+      "normal_si": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-z"
+    },
+    "17": {
+      "area_si": 0.0384,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "node_id": "01a271d9-5c00-7960-8bab-bc229a293844",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+z"
+    },
+    "18": {
+      "area_si": 0.000831552989,
+      "centroid_si": [
+        0.0375,
+        0.0,
+        -0.015
+      ],
+      "node_id": "01a271d9-5c00-7098-9db9-7d0e0cfc68b0",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "dipole_arm_pos_raw:side"
+    },
+    "19": {
+      "area_si": 9.919155e-06,
+      "centroid_si": [
+        0.0005,
+        0.0,
+        -0.015
+      ],
+      "node_id": "01a271d9-5c00-7098-9db9-7d0e0cfc68b0",
+      "normal_si": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "dipole_arm_pos_raw:bottom"
+    },
+    "2": {
+      "area_si": 0.090712,
+      "centroid_si": [
+        0.0,
+        -0.13,
+        0.0666
+      ],
+      "node_id": "01a271d9-5c00-76d8-811c-91ef76868e96",
+      "normal_si": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-y"
+    },
+    "20": {
+      "area_si": 9.919155e-06,
+      "centroid_si": [
+        0.0745,
+        0.0,
+        -0.015
+      ],
+      "node_id": "01a271d9-5c00-7098-9db9-7d0e0cfc68b0",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "dipole_arm_pos_raw:top"
+    },
+    "21": {
+      "area_si": 0.000831552989,
+      "centroid_si": [
+        -0.0375,
+        0.0,
+        -0.015
+      ],
+      "node_id": "01a271d9-5c00-73ea-9ff3-9ea2bf452102",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "dipole_arm_neg_raw:side"
+    },
+    "22": {
+      "area_si": 9.919155e-06,
+      "centroid_si": [
+        -0.0745,
+        0.0,
+        -0.015
+      ],
+      "node_id": "01a271d9-5c00-73ea-9ff3-9ea2bf452102",
+      "normal_si": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "dipole_arm_neg_raw:bottom"
+    },
+    "23": {
+      "area_si": 9.919155e-06,
+      "centroid_si": [
+        -0.0005,
+        0.0,
+        -0.015
+      ],
+      "node_id": "01a271d9-5c00-73ea-9ff3-9ea2bf452102",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "dipole_arm_neg_raw:top"
+    },
+    "3": {
+      "area_si": 0.090712,
+      "centroid_si": [
+        0.0,
+        0.13,
+        0.0666
+      ],
+      "node_id": "01a271d9-5c00-76d8-811c-91ef76868e96",
+      "normal_si": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+y"
+    },
+    "4": {
+      "area_si": 0.0884,
+      "centroid_si": [
+        0.0,
+        0.0,
+        -0.0668
+      ],
+      "node_id": "01a271d9-5c00-76d8-811c-91ef76868e96",
+      "normal_si": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-z"
+    },
+    "5": {
+      "area_si": 0.0884,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "node_id": "01a271d9-5c00-76d8-811c-91ef76868e96",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+z"
+    },
+    "6": {
+      "area_si": 0.00032,
+      "centroid_si": [
+        -0.12,
+        0.0,
+        -0.001
+      ],
+      "node_id": "01a271d9-5c00-7921-ba8f-d4bc49c633b4",
+      "normal_si": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-x"
+    },
+    "7": {
+      "area_si": 0.00032,
+      "centroid_si": [
+        0.12,
+        0.0,
+        -0.001
+      ],
+      "node_id": "01a271d9-5c00-7921-ba8f-d4bc49c633b4",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+x"
+    },
+    "8": {
+      "area_si": 0.00048,
+      "centroid_si": [
+        0.0,
+        -0.08,
+        -0.001
+      ],
+      "node_id": "01a271d9-5c00-7921-ba8f-d4bc49c633b4",
+      "normal_si": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-y"
+    },
+    "9": {
+      "area_si": 0.00048,
+      "centroid_si": [
+        0.0,
+        0.08,
+        -0.001
+      ],
+      "node_id": "01a271d9-5c00-7921-ba8f-d4bc49c633b4",
+      "normal_si": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+y"
+    }
+  },
+  "mesh_binary_path": "expected/mesh.glb"
+}

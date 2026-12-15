@@ -1,0 +1,52 @@
+{
+  "nodes": [
+    {
+      "id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-70cc-8f3d-b0546f3c310f",
+      "name": "line_air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.010762,
+        "size_x_m": 0.07,
+        "size_y_m": 0.05,
+        "size_z_m": 0.021524
+      },
+      "primitive_type": "box",
+      "priority": 0,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-774a-9552-d7b507e324d9",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-755c-bcfe-262a2615d238",
+      "name": "line_substrate",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": "substrate_h / 2",
+        "size_x_m": "line_length",
+        "size_y_m": "substrate_y",
+        "size_z_m": "substrate_h"
+      },
+      "primitive_type": "box",
+      "priority": 1,
+      "visible": true
+    },
+    {
+      "conductors_as_sheets": true,
+      "file_rel_path": "01_Geometry/imports/microstrip_50ohm.kicad_pcb",
+      "format": "kicad_pcb",
+      "id": "01a271d9-5c00-7fc6-9721-4f082b616ee7",
+      "kind": "import_eda",
+      "material_id": "01a271d9-5c00-7a5a-838b-45bf522b2dfe",
+      "name": "line_layout",
+      "priority": 2,
+      "sheet_thickness_override_m": null,
+      "stackup_ref": "01_Geometry/stackup.json",
+      "visible": true
+    }
+  ],
+  "schema_version": "1.0.1"
+}

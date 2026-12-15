@@ -1,0 +1,30 @@
+{
+  "case_id": "rf3d_patch_2g4",
+  "error": {
+    "code": -32007,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32007,
+          "file_rel_path": "04_Mesh_Solver/solver.json",
+          "json_pointer": "/mesh_settings/min_cell_size_m",
+          "message": "Mesh generation failed: min_cell_size_m is larger than the substrate thickness.",
+          "node_id": null,
+          "quick_fix": {
+            "id": "reduce_min_cell",
+            "title": "Set min_cell_size_m to 0.0002 m"
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "Mesh generation failed: min_cell_size_m is larger than the substrate thickness."
+  },
+  "id": "errors-0007",
+  "kind": "request",
+  "method": "emengine/mesh/preview",
+  "params": {
+    "project_dir": "/emengine-fixtures/rf3d_patch_2g4",
+    "solver_engine": "openems"
+  }
+}

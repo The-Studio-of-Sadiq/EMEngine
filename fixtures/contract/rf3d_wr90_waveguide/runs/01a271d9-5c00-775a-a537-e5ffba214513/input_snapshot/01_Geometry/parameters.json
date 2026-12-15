@@ -1,0 +1,69 @@
+{
+  "parameters": [
+    {
+      "description": "Broad wall width a of WR-90",
+      "display_unit": "mm",
+      "evaluated_si": 0.02286,
+      "expression": "22.86mm",
+      "id": "01a271d9-5c00-7244-a480-658c08198329",
+      "name": "wg_width_a"
+    },
+    {
+      "description": "Narrow wall height b of WR-90",
+      "display_unit": "mm",
+      "evaluated_si": 0.01016,
+      "expression": "10.16mm",
+      "id": "01a271d9-5c00-75c3-a0ac-1c7288fc3be4",
+      "name": "wg_height_b"
+    },
+    {
+      "description": "Waveguide section length between the two waveports",
+      "display_unit": "mm",
+      "evaluated_si": 0.05,
+      "expression": "50mm",
+      "id": "01a271d9-5c00-7fb7-a96b-b4c7169957ba",
+      "name": "wg_length"
+    },
+    {
+      "description": "Sweep start frequency",
+      "display_unit": "GHz",
+      "evaluated_si": 8200000000.0,
+      "expression": "8200MHz",
+      "id": "01a271d9-5c00-7395-99eb-c293c6bb9eb5",
+      "name": "f_start"
+    },
+    {
+      "description": "Sweep stop frequency",
+      "display_unit": "GHz",
+      "evaluated_si": 12400000000.0,
+      "expression": "12400MHz",
+      "id": "01a271d9-5c00-7bb3-8feb-384f3e917fde",
+      "name": "f_stop"
+    },
+    {
+      "description": "Band centre frequency",
+      "display_unit": "GHz",
+      "evaluated_si": 10300000000.0,
+      "expression": "(f_start + f_stop) / 2",
+      "id": "01a271d9-5c00-775f-a8e0-5cbb6881e022",
+      "name": "f_center"
+    },
+    {
+      "description": "Analytic TE10 cutoff frequency",
+      "display_unit": "GHz",
+      "evaluated_si": 6557140376.202975,
+      "expression": "c0 / (2 * wg_width_a)",
+      "id": "01a271d9-5c00-7aea-bb08-ff2e821dce43",
+      "name": "fc_te10"
+    },
+    {
+      "description": "TE10 guide wavelength at band centre",
+      "display_unit": "mm",
+      "evaluated_si": 0.03774218001,
+      "expression": "c0 / f_center / sqrt(1 - (fc_te10 / f_center) ** 2)",
+      "id": "01a271d9-5c00-7594-8fca-976e0c4b6d88",
+      "name": "lambda_g_center"
+    }
+  ],
+  "schema_version": "1.0.1"
+}

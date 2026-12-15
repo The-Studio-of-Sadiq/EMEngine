@@ -1,0 +1,4 @@
+EMEngine synthetic contract fixture: bio_sar_flat_phantom
+engine=openems version=synthetic-contract-1.0.1
+No solver was executed; this log exists so that log tailing can be exercised.
+exit_code=0

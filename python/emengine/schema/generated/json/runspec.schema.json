@@ -1,0 +1,419 @@
+{
+  "$defs": {
+    "ExpectedArtifact": {
+      "additionalProperties": false,
+      "description": "Artifact expected to be produced by a runner shim in ``outputs/``.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "mesh",
+            "mesh_preview",
+            "touchstone",
+            "sparam",
+            "radiation",
+            "field_slice",
+            "sar",
+            "emc",
+            "log",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rel_path": {
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Rel Path",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "rel_path"
+      ],
+      "title": "ExpectedArtifact",
+      "type": "object"
+    },
+    "RunPaths": {
+      "additionalProperties": false,
+      "description": "Run-directory-relative paths passed to a runner shim in ``run_spec.json``.",
+      "properties": {
+        "events_file": {
+          "default": "progress.jsonl",
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Events File",
+          "type": "string"
+        },
+        "input_snapshot_dir": {
+          "default": "input_snapshot",
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Input Snapshot Dir",
+          "type": "string"
+        },
+        "metadata_file": {
+          "default": "metadata.json",
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Metadata File",
+          "type": "string"
+        },
+        "output_dir": {
+          "default": "outputs",
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Output Dir",
+          "type": "string"
+        },
+        "raw_log_file": {
+          "default": "solver_raw.log",
+          "pattern": "^(?!~)(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9\\u00b2\\u00b3\\u00b9]|[Ll][Pp][Tt][0-9\\u00b2\\u00b3\\u00b9]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:[./]|$))[^/\\\\:\\x00-\\x1f]*[^/\\\\:\\x00-\\x1f. ])*$(?!\\n)",
+          "title": "Raw Log File",
+          "type": "string"
+        }
+      },
+      "title": "RunPaths",
+      "type": "object"
+    },
+    "SolverConfig": {
+      "additionalProperties": false,
+      "description": "Root container for ``04_Mesh_Solver/solver.json``.\n\nWhich ``analysis_type`` an ``engine`` supports is ``CAPABILITY_MATRIX``\n(CD-053). ``eigenmode`` has no mode-count setting and no ``results/load``\npayload in 1.0.1; both are deferred (CD-053).",
+      "properties": {
+        "adaptive_sweep": {
+          "default": true,
+          "title": "Adaptive Sweep",
+          "type": "boolean"
+        },
+        "analysis_type": {
+          "enum": [
+            "driven_frequency",
+            "eigenmode",
+            "time_domain_broadband"
+          ],
+          "title": "Analysis Type",
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "emerge",
+            "openems",
+            "nec2c",
+            "palace_local",
+            "palace_ssh"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "f_points": {
+          "title": "F Points",
+          "type": "integer"
+        },
+        "f_start_hz": {
+          "title": "F Start Hz",
+          "type": "number"
+        },
+        "f_stop_hz": {
+          "title": "F Stop Hz",
+          "type": "number"
+        },
+        "hardware": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Hardware",
+          "type": "object"
+        },
+        "mesh_settings": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Mesh Settings",
+          "type": "object"
+        },
+        "schema_version": {
+          "const": "1.0.1",
+          "default": "1.0.1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "analysis_type",
+        "f_start_hz",
+        "f_stop_hz",
+        "f_points"
+      ],
+      "title": "SolverConfig",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "properties": {
+        "solver": {
+          "properties": {
+            "hardware": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$(?!\\n)",
+                    "type": "string"
+                  }
+                ]
+              },
+              "properties": {
+                "threads": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "gpu_backend",
+                  "ssh_profile_id",
+                  "threads"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "engine": {
+            "const": "emerge"
+          }
+        },
+        "required": [
+          "engine"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runner": {
+            "enum": [
+              "emerge",
+              "gmsh"
+            ]
+          },
+          "solver": {
+            "properties": {
+              "engine": {
+                "const": "emerge"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "engine": {
+            "const": "nec2c"
+          }
+        },
+        "required": [
+          "engine"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runner": {
+            "enum": [
+              "gmsh",
+              "nec2c"
+            ]
+          },
+          "solver": {
+            "properties": {
+              "engine": {
+                "const": "nec2c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "engine": {
+            "const": "openems"
+          }
+        },
+        "required": [
+          "engine"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runner": {
+            "enum": [
+              "gmsh",
+              "openems"
+            ]
+          },
+          "solver": {
+            "properties": {
+              "engine": {
+                "const": "openems"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "engine": {
+            "const": "palace_local"
+          }
+        },
+        "required": [
+          "engine"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runner": {
+            "enum": [
+              "gmsh",
+              "palace"
+            ]
+          },
+          "solver": {
+            "properties": {
+              "engine": {
+                "const": "palace_local"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "engine": {
+            "const": "palace_ssh"
+          }
+        },
+        "required": [
+          "engine"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runner": {
+            "enum": [
+              "gmsh",
+              "palace"
+            ]
+          },
+          "solver": {
+            "properties": {
+              "engine": {
+                "const": "palace_ssh"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Self-contained execution specification written to ``runs/<run_id>/run_spec.json``.",
+  "properties": {
+    "engine": {
+      "enum": [
+        "emerge",
+        "openems",
+        "nec2c",
+        "palace_local",
+        "palace_ssh"
+      ],
+      "title": "Engine",
+      "type": "string"
+    },
+    "expected_artifacts": {
+      "items": {
+        "$ref": "#/$defs/ExpectedArtifact"
+      },
+      "title": "Expected Artifacts",
+      "type": "array"
+    },
+    "paths": {
+      "$ref": "#/$defs/RunPaths"
+    },
+    "run_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$(?!\\n)",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "runner": {
+      "enum": [
+        "emerge",
+        "openems",
+        "nec2c",
+        "palace",
+        "gmsh"
+      ],
+      "title": "Runner",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.1",
+      "default": "1.0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "solver": {
+      "$ref": "#/$defs/SolverConfig"
+    }
+  },
+  "required": [
+    "run_id",
+    "runner",
+    "engine",
+    "solver"
+  ],
+  "title": "RunSpec",
+  "type": "object",
+  "x-emengine-schema-version": "1.0.1"
+}

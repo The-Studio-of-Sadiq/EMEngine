@@ -1,0 +1,40 @@
+# EMEngine .gitignore (CD-094, owner decision I6, 2026-12-15)
+
+# Solver runtimes: binaries, venvs and downloads of separately licensed tools.
+# Only the MIT compatibility shim for building nec2c is kept.
+/runtimes/*
+!/runtimes/nec2c/
+/runtimes/nec2c/*
+!/runtimes/nec2c/win_compat/
+
+# Third-party material and local tool state kept out of the repository.
+/elephant-goldfish-model/
+/.commandcode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+/python/.venv/
+*.egg-info/
+/python/build/
+/python/dist/
+.pytest_cache/
+.pytesttmp/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Reference generator work and staging directories
+/fixtures/reference/.*.staging.*/
+/fixtures/reference/**/.*.lock
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store

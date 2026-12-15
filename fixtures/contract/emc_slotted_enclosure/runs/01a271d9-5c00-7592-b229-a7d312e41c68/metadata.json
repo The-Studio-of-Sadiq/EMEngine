@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mesh_settings_hash": "bc044f3092d4a0a8de890890c4bcbcb26be139ea344593234c8b003ff06cc635",
+  "peak_rss_mb": 2188.0,
+  "platform": "synthetic",
+  "run_id": "01a271d9-5c00-7592-b229-a7d312e41c68",
+  "schema_version": "1.0.1",
+  "solver_engine": "openems",
+  "solver_version": "synthetic-contract-1.0.1",
+  "status": "completed",
+  "timestamp": "2026-12-14T00:00:19Z",
+  "wall_time_s": 2040.0
+}

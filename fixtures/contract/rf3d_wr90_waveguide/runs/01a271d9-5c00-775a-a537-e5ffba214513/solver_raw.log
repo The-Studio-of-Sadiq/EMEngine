@@ -1,0 +1,4 @@
+EMEngine synthetic contract fixture: rf3d_wr90_waveguide
+engine=emerge version=synthetic-contract-1.0.1
+No solver was executed; this log exists so that log tailing can be exercised.
+exit_code=0

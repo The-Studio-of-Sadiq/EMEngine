@@ -1,0 +1,544 @@
+{
+  "case_id": "wire_dipole_halfwave",
+  "command_lines": [
+    "<repo>/runtimes/nec2c/bin/nec2c.exe -v",
+    "<repo>/runtimes/nec2c/bin/nec2c.exe -i dipole.nec -o dipole.out",
+    "<repo>/runtimes/nec2c/bin/nec2c.exe -i dipole.nec -o dipole.out",
+    "<repo>/runtimes/nec2c/bin/nec2c.exe -i dipole.nec -o dipole.out"
+  ],
+  "convergence": {
+    "checks": [
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": 0.000898156825,
+        "finer_1": 76.755000000008,
+        "finer_2": 76.823999999898,
+        "max_change": 0.015,
+        "passed": true,
+        "quantity_id": "zin_re_ohm",
+        "status": "evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": 0.002068275829,
+        "finer_1": 43.907000000091,
+        "finer_2": 43.998000000022,
+        "max_change": 0.015,
+        "passed": true,
+        "quantity_id": "zin_im_ohm",
+        "status": "evaluated",
+        "unit": "relative"
+      }
+    ],
+    "levels": [
+      "finer_1",
+      "finer_2"
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "date": "2026-12-14",
+  "deck_file": "benchmarks/decks/01_dipole.json",
+  "deck_hash": "a20999c28e785719cf6d9b6e181cd2ec119b9cb9d3b8f4a770590294346089e8",
+  "deck_run_id": "nec2c_halfwave_dipole",
+  "details": {
+    "gain_definition": "NEC power gain = 4*pi*U / P_in (power accepted at the feed; no mismatch loss)",
+    "gain_floor": {
+      "meaning": "upper bound of the gain of a sample nec2c prints at its marker",
+      "nec2c_floor_linear": 0.0,
+      "nec2c_print_marker_db": -999.99,
+      "stored_value_dbi": -200.0
+    },
+    "measurement_freq_hz": 299792458.0,
+    "nec_cards": "CM, CE, GW, GE 0, EX 0, FR 0, RP 0 (XNDA 1001), EN",
+    "pattern_grid": {
+      "phi_count": 73,
+      "phi_start_deg": 0.0,
+      "phi_step_deg": 5.0,
+      "source": "fallback constant in the case module; not in the deck",
+      "theta_count": 181,
+      "theta_start_deg": 0.0,
+      "theta_step_deg": 1.0
+    },
+    "port": {
+      "kind": "voltage_gap_wire",
+      "name": "feed_gap",
+      "voltage_im_v": 0.0,
+      "voltage_re_v": 1.0,
+      "z0_ohm": 50.0
+    },
+    "sweep_hz": [
+      299792458.0
+    ],
+    "wire": {
+      "length_m": 0.5,
+      "name": "dipole_wire",
+      "radius_m": 1e-06
+    }
+  },
+  "dropped_raw": [],
+  "generator": "tools/reference/generate.py",
+  "host": {
+    "logical_cpus": 8,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "ram_gb": 15.8
+  },
+  "measured_quantities": {
+    "pattern_null_depth_db": 202.160555041974,
+    "pattern_peak_theta_offset_deg": 6e-12,
+    "pattern_phi_variation_db": 0.0,
+    "pattern_theta_asymmetry_db": 0.0,
+    "peak_gain_dbi": 2.160555041974,
+    "zin_im_ohm": 43.998000000022,
+    "zin_re_ohm": 76.823999999898
+  },
+  "mesh_level": "finer_2",
+  "mesh_levels": {
+    "base": {
+      "command_line": "<repo>/runtimes/nec2c/bin/nec2c.exe -i dipole.nec -o dipole.out",
+      "cross_checks": {
+        "feed_power_from_v_i_w": 0.00491985,
+        "feed_power_rel_diff_to_printed": 1.0162808e-05,
+        "gain_samples_at_print_floor": 146,
+        "gain_vs_printed_table_limit_db": 0.01,
+        "gain_vs_printed_table_max_db": 0.005015838262
+      },
+      "exit_code": 0,
+      "far_field": {
+        "gain_floor_sample_theta_indices": [
+          0,
+          180
+        ],
+        "gain_floor_samples": 146,
+        "gain_floor_stored_value_dbi": -200.0,
+        "mismatch_loss_db": 0.686374649944,
+        "peak_power_gain_dbi": 2.156984914257,
+        "peak_realized_gain_dbi": 1.470610264313,
+        "s11_magnitude": 0.382344672049
+      },
+      "measured_quantities": {
+        "pattern_null_depth_db": 202.156984914257,
+        "pattern_peak_theta_offset_deg": 6e-12,
+        "pattern_phi_variation_db": 0.0,
+        "pattern_theta_asymmetry_db": 0.0,
+        "peak_gain_dbi": 2.156984914257,
+        "zin_im_ohm": 43.755000000061,
+        "zin_re_ohm": 76.652000000041
+      },
+      "measured_quantity_bounds": {
+        "pattern_null_depth_db": "lower_bound"
+      },
+      "mesh": {
+        "feed_segment": 11,
+        "segment_count": 21,
+        "segment_length_m": 0.02380952381,
+        "segments_reported_by_solver": 21
+      },
+      "mesh_settings": {
+        "min_segments_per_wire": 21,
+        "segments_per_wavelength": 42.0
+      },
+      "mesh_settings_hash": "7ac652519d1fa3f22244fff9fb270b419a4d63bcd438a2de845a455996671f90",
+      "peak_commit_mb": 0.734375,
+      "peak_rss_mb": 5.04296875,
+      "raw_files": [
+        "raw/base/dipole.nec",
+        "raw/base/dipole.out"
+      ],
+      "solver_printed": {
+        "average_power_gain": 0.99921,
+        "average_solid_angle_pi_sr": 4.0,
+        "efficiency_percent": 100.0,
+        "feed_current_im_a": -0.0056168,
+        "feed_current_re_a": 0.0098397,
+        "frequency_mhz": 299.79,
+        "input_power_w": 0.0049199,
+        "radiated_power_w": 0.0049199,
+        "structure_loss_w": 0.0,
+        "wavelength_m": 1.0,
+        "zin_im_ohm": 43.755,
+        "zin_re_ohm": 76.652
+      },
+      "wall_time_s": 0.056332700013
+    },
+    "finer_1": {
+      "command_line": "<repo>/runtimes/nec2c/bin/nec2c.exe -i dipole.nec -o dipole.out",
+      "cross_checks": {
+        "feed_power_from_v_i_w": 0.00490815,
+        "feed_power_rel_diff_to_printed": 1.0187241e-05,
+        "gain_samples_at_print_floor": 146,
+        "gain_vs_printed_table_limit_db": 0.01,
+        "gain_vs_printed_table_max_db": 0.004973796059
+      },
+      "exit_code": 0,
+      "far_field": {
+        "gain_floor_sample_theta_indices": [
+          0,
+          180
+        ],
+        "gain_floor_samples": 146,
+        "gain_floor_stored_value_dbi": -200.0,
+        "mismatch_loss_db": 0.690068450592,
+        "peak_power_gain_dbi": 2.159800189029,
+        "peak_realized_gain_dbi": 1.469731738437,
+        "s11_magnitude": 0.383292749566
+      },
+      "measured_quantities": {
+        "pattern_null_depth_db": 202.159800189029,
+        "pattern_peak_theta_offset_deg": 6e-12,
+        "pattern_phi_variation_db": 0.0,
+        "pattern_theta_asymmetry_db": 0.0,
+        "peak_gain_dbi": 2.159800189029,
+        "zin_im_ohm": 43.907000000091,
+        "zin_re_ohm": 76.755000000008
+      },
+      "measured_quantity_bounds": {
+        "pattern_null_depth_db": "lower_bound"
+      },
+      "mesh": {
+        "feed_segment": 21,
+        "segment_count": 41,
+        "segment_length_m": 0.012195121951,
+        "segments_reported_by_solver": 41
+      },
+      "mesh_settings": {
+        "min_segments_per_wire": 41,
+        "segments_per_wavelength": 82.0
+      },
+      "mesh_settings_hash": "68850e5edaaa418ce7aaa7c0be7a548182a49821492f40d313227a3286336789",
+      "peak_commit_mb": 0.76171875,
+      "peak_rss_mb": 5.0625,
+      "raw_files": [
+        "raw/finer_1/dipole.nec",
+        "raw/finer_1/dipole.out"
+      ],
+      "solver_printed": {
+        "average_power_gain": 0.99978,
+        "average_solid_angle_pi_sr": 4.0,
+        "efficiency_percent": 100.0,
+        "feed_current_im_a": -0.0056153,
+        "feed_current_re_a": 0.0098163,
+        "frequency_mhz": 299.79,
+        "input_power_w": 0.0049081,
+        "radiated_power_w": 0.0049081,
+        "structure_loss_w": 0.0,
+        "wavelength_m": 1.0,
+        "zin_im_ohm": 43.907,
+        "zin_re_ohm": 76.755
+      },
+      "wall_time_s": 0.054841100005
+    },
+    "finer_2": {
+      "command_line": "<repo>/runtimes/nec2c/bin/nec2c.exe -i dipole.nec -o dipole.out",
+      "cross_checks": {
+        "feed_power_from_v_i_w": 0.0049009,
+        "feed_power_rel_diff_to_printed": 0.0,
+        "gain_samples_at_print_floor": 146,
+        "gain_vs_printed_table_limit_db": 0.01,
+        "gain_vs_printed_table_max_db": 0.004981043918
+      },
+      "exit_code": 0,
+      "far_field": {
+        "gain_floor_sample_theta_indices": [
+          0,
+          180
+        ],
+        "gain_floor_samples": 146,
+        "gain_floor_stored_value_dbi": -200.0,
+        "mismatch_loss_db": 0.692315138307,
+        "peak_power_gain_dbi": 2.160555041974,
+        "peak_realized_gain_dbi": 1.468239903667,
+        "s11_magnitude": 0.383867862226
+      },
+      "measured_quantities": {
+        "pattern_null_depth_db": 202.160555041974,
+        "pattern_peak_theta_offset_deg": 6e-12,
+        "pattern_phi_variation_db": 0.0,
+        "pattern_theta_asymmetry_db": 0.0,
+        "peak_gain_dbi": 2.160555041974,
+        "zin_im_ohm": 43.998000000022,
+        "zin_re_ohm": 76.823999999898
+      },
+      "measured_quantity_bounds": {
+        "pattern_null_depth_db": "lower_bound"
+      },
+      "mesh": {
+        "feed_segment": 41,
+        "segment_count": 81,
+        "segment_length_m": 0.006172839506,
+        "segments_reported_by_solver": 81
+      },
+      "mesh_settings": {
+        "min_segments_per_wire": 81,
+        "segments_per_wavelength": 162.0
+      },
+      "mesh_settings_hash": "8a0a4865e1431822ab5572756cf63166fa64b9b29d7b3b8bd02ad9fe28c4a73c",
+      "peak_commit_mb": 0.8515625,
+      "peak_rss_mb": 5.15625,
+      "raw_files": [
+        "raw/finer_2/dipole.nec",
+        "raw/finer_2/dipole.out"
+      ],
+      "solver_printed": {
+        "average_power_gain": 0.99993,
+        "average_solid_angle_pi_sr": 4.0,
+        "efficiency_percent": 100.0,
+        "feed_current_im_a": -0.0056136,
+        "feed_current_re_a": 0.0098018,
+        "frequency_mhz": 299.79,
+        "input_power_w": 0.0049009,
+        "radiated_power_w": 0.0049009,
+        "structure_loss_w": 0.0,
+        "wavelength_m": 1.0,
+        "zin_im_ohm": 43.998,
+        "zin_re_ohm": 76.824
+      },
+      "wall_time_s": 0.068212400016
+    }
+  },
+  "mesh_levels_not_completed": {},
+  "mesh_settings": {
+    "min_segments_per_wire": 81,
+    "segments_per_wavelength": 162.0
+  },
+  "notes": [
+    "Z_in is the feed-segment impedance printed by nec2c (5 significant digits); S11 is referenced to the deck port z0_target_ohm = 50.0 ohm; zin_re_ohm and zin_im_ohm are computed back from the stored S11.",
+    "gain_dbi and peak_gain_dbi are NEC power gain (relative to the power accepted at the feed, no mismatch loss to z0; the same definition as the IEEE gain of the patch reference units), computed from the printed far-field magnitudes and input power with eta0 from the deck, and cross-checked against nec2c's printed 2-decimal gain table. Deck 01 words peak_gain_dbi as 'realized gain'; the peak realized gain (power gain times 1 - |S11|^2, z0 from the deck port) is recorded per level in mesh_levels.<level>.far_field and is not what the payload carries.",
+    "nec2c prints the marker -999.99 dB where the linear gain is below 1e-20 (the wire axis, theta = 0 and pi). The marker is not stored: such a sample carries -200.0 dBi in gain_dbi, the largest gain that rule allows (an upper bound). pattern_null_depth_db is therefore a lower bound of the null depth, not a computed field level; see mesh_levels.<level>.measured_quantity_bounds and far_field.gain_floor_samples.",
+    "The far-field angular grid is not defined by the deck; this case uses a fixed fallback grid (see details.pattern_grid).",
+    "pattern_peak_theta_offset_deg: if several theta samples tie exactly for the maximum, the one farthest from pi/2 is reported.",
+    "nec2c computes the wavelength with its compiled constant CVEL = 299.8 MHz*m instead of c0 = 299792458.0 m/s, so at the deck frequency the solver's wavelength is 1.000025157 m and the 0.5 m wire is 0.499987422 wavelengths long in the solver, against 0.500000000 from the deck constants."
+  ],
+  "outputs": {
+    "mesh": "mesh.glb",
+    "radiation": "outputs/radiation.json",
+    "sparam": "outputs/sparam.json",
+    "touchstone": "outputs/sparam.s1p"
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "bound": 0.03,
+      "id": "pass_zin_re",
+      "measured": 76.823999999898,
+      "missing": [],
+      "operator": "<=",
+      "passed": false,
+      "quantity_id": "zin_re_ohm",
+      "quantity_mesh_levels": {
+        "zin_re_ohm": "finer_2"
+      },
+      "reference_id": "ref_zin_re",
+      "reference_value": 73.079010236018,
+      "rule": "|zin_re_ohm - ref_zin_re| / ref_zin_re <= 0.03",
+      "rule_holds_at_evaluated_levels": false,
+      "status": "evaluated",
+      "tolerance": 0.03,
+      "tolerance_unit": "relative",
+      "value": 0.051245764711
+    },
+    {
+      "blocking": true,
+      "bound": 0.03,
+      "id": "pass_zin_im",
+      "measured": 43.998000000022,
+      "missing": [],
+      "operator": "<=",
+      "passed": false,
+      "quantity_id": "zin_im_ohm",
+      "quantity_mesh_levels": {
+        "zin_im_ohm": "finer_2"
+      },
+      "reference_id": "ref_zin_im",
+      "reference_value": 42.515114676924,
+      "rule": "|zin_im_ohm - ref_zin_im| / ref_zin_im <= 0.03",
+      "rule_holds_at_evaluated_levels": false,
+      "status": "evaluated",
+      "tolerance": 0.03,
+      "tolerance_unit": "relative",
+      "value": 0.034879015013
+    },
+    {
+      "blocking": true,
+      "bound": 0.05,
+      "id": "pass_pattern_phi_uniformity",
+      "measured": 0.0,
+      "missing": [],
+      "operator": "<=",
+      "passed": true,
+      "quantity_id": "pattern_phi_variation_db",
+      "quantity_mesh_levels": {
+        "pattern_phi_variation_db": "finer_2"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "pattern_phi_variation_db <= 0.05",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": 0.05,
+      "tolerance_unit": "dB",
+      "value": 0.0
+    },
+    {
+      "blocking": true,
+      "bound": 0.05,
+      "id": "pass_pattern_theta_symmetry",
+      "measured": 0.0,
+      "missing": [],
+      "operator": "<=",
+      "passed": true,
+      "quantity_id": "pattern_theta_asymmetry_db",
+      "quantity_mesh_levels": {
+        "pattern_theta_asymmetry_db": "finer_2"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "pattern_theta_asymmetry_db <= 0.05",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": 0.05,
+      "tolerance_unit": "dB",
+      "value": 0.0
+    },
+    {
+      "blocking": true,
+      "bound": 30.0,
+      "id": "pass_pattern_null_depth",
+      "measured": 202.160555041974,
+      "missing": [],
+      "operator": ">=",
+      "passed": true,
+      "quantity_id": "pattern_null_depth_db",
+      "quantity_mesh_levels": {
+        "pattern_null_depth_db": "finer_2"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "pattern_null_depth_db >= 30.0",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": 30.0,
+      "tolerance_unit": "dB",
+      "value": 202.160555041974
+    },
+    {
+      "blocking": true,
+      "bound": 1.0,
+      "id": "pass_pattern_peak_theta",
+      "measured": 6e-12,
+      "missing": [],
+      "operator": "<=",
+      "passed": true,
+      "quantity_id": "pattern_peak_theta_offset_deg",
+      "quantity_mesh_levels": {
+        "pattern_peak_theta_offset_deg": "finer_2"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "pattern_peak_theta_offset_deg <= 1.0",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": 1.0,
+      "tolerance_unit": "deg",
+      "value": 6e-12
+    }
+  ],
+  "peak_rss_completed_levels_mb": 5.15625,
+  "peak_rss_mb": 5.15625,
+  "platform": "Windows-11-10.0.26300-SP0 (AMD64)",
+  "provenance": "reference",
+  "record_format": "emengine.reference_run/1",
+  "references": [
+    {
+      "formula": "R = (eta0 / (4 * pi)) * (gamma + ln(2 * pi) - Ci(2 * pi))",
+      "id": "ref_zin_re",
+      "inputs": {
+        "dipole_length_wavelengths": 0.5,
+        "eta0_ohm": 376.73031341203
+      },
+      "kind": "analytical",
+      "note": "Applies only to exact half-wavelength length L = lambda/2 (0.5 m at 299.792458 MHz), NOT to the shorter resonant length where X_in = 0.",
+      "quantity_id": "zin_re_ohm",
+      "source": "Induced-EMF method for infinitely thin sinusoidal-current dipole of exact length L = lambda/2",
+      "unit": "ohm",
+      "value": 73.079010236018,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "X = (eta0 / (4 * pi)) * Si(2 * pi)",
+      "id": "ref_zin_im",
+      "inputs": {
+        "dipole_length_wavelengths": 0.5,
+        "eta0_ohm": 376.73031341203
+      },
+      "kind": "analytical",
+      "note": "Applies only to exact half-wavelength length L = lambda/2 (0.5 m at 299.792458 MHz), NOT to the shorter resonant length where X_in = 0.",
+      "quantity_id": "zin_im_ohm",
+      "source": "Induced-EMF method for infinitely thin sinusoidal-current dipole of exact length L = lambda/2",
+      "unit": "ohm",
+      "value": 42.515114676924,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "D = 10 * log10(eta0 / (pi * R))",
+      "id": "ref_peak_directivity",
+      "inputs": {
+        "eta0_ohm": 376.73031341203,
+        "r_ohm": 73.079010236018
+      },
+      "kind": "analytical",
+      "note": "Information-only reference (lossless PEC dipole gain equals directivity).",
+      "quantity_id": "peak_gain_dbi",
+      "source": "Induced-EMF directivity of exact half-wave dipole",
+      "unit": "dBi",
+      "value": 2.150880374549,
+      "verification_status": "computed"
+    }
+  ],
+  "reported_level_is_deck_reported_level": true,
+  "runtime": {
+    "build": "static MinGW-w64 gcc build of the unmodified Debian upstream source plus runtimes/nec2c/win_compat/sys/times.h",
+    "compiled_constants": {
+      "CVEL_mhz_m": 299.8,
+      "ETA_ohm": 376.73,
+      "source": "<repo>/runtimes/nec2c/nec2c-1.3.1/nec2c.h"
+    },
+    "executable": "<repo>/runtimes/nec2c/bin/nec2c.exe",
+    "executable_sha256": "1693137806b25a17a2bf38e6d238a43d6feb2b36571633fede1ff30d13759858",
+    "executable_sha256_matches_pinned": true,
+    "executable_sha256_pinned": "1693137806b25a17a2bf38e6d238a43d6feb2b36571633fede1ff30d13759858",
+    "source_tarball": "nec2c_1.3.1.orig.tar.bz2",
+    "source_tarball_check": {
+      "file": "<repo>/runtimes/_downloads/nec2c_1.3.1.orig.tar.bz2",
+      "present": true,
+      "sha256": "271bd2ea6037f896912139a66e3abb75981c72315bab5221fcf384a1736d0337",
+      "sha256_pinned": "271bd2ea6037f896912139a66e3abb75981c72315bab5221fcf384a1736d0337",
+      "verified_at_run_time": true
+    },
+    "source_tarball_sha256_declared": "271bd2ea6037f896912139a66e3abb75981c72315bab5221fcf384a1736d0337",
+    "source_tarball_sha256_verified_at_run_time": true
+  },
+  "schema_version": "1.0.1",
+  "solver": "nec2c",
+  "solver_version": "nec2c 1.3.1",
+  "solver_version_source": "stdout of 'nec2c.exe -v' at run time",
+  "started": "2026-12-14T10:15:56Z",
+  "status": "completed",
+  "timestamp": "2026-12-14T10:15:56Z",
+  "verdict": {
+    "blocking_criteria_passed": false,
+    "convergence_failed": [],
+    "convergence_not_evaluated": [],
+    "convergence_passed": true,
+    "criteria_evaluated_below_reported_level": [],
+    "criteria_failed": [
+      "pass_zin_im",
+      "pass_zin_re"
+    ],
+    "criteria_not_evaluated": []
+  },
+  "wall_time_completed_levels_s": 0.179386200034,
+  "wall_time_s": 0.179386200034
+}

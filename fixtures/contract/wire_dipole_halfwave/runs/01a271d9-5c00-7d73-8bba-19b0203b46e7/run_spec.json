@@ -1,0 +1,58 @@
+{
+  "engine": "nec2c",
+  "expected_artifacts": [
+    {
+      "kind": "field_slice",
+      "rel_path": "outputs/field_slice.f32",
+      "required": true
+    },
+    {
+      "kind": "field_slice",
+      "rel_path": "outputs/field_slice.json",
+      "required": true
+    },
+    {
+      "kind": "radiation",
+      "rel_path": "outputs/radiation.json",
+      "required": true
+    },
+    {
+      "kind": "sparam",
+      "rel_path": "outputs/sparam.json",
+      "required": true
+    },
+    {
+      "kind": "touchstone",
+      "rel_path": "outputs/sparam.s1p",
+      "required": true
+    }
+  ],
+  "paths": {
+    "events_file": "progress.jsonl",
+    "input_snapshot_dir": "input_snapshot",
+    "metadata_file": "metadata.json",
+    "output_dir": "outputs",
+    "raw_log_file": "solver_raw.log"
+  },
+  "run_id": "01a271d9-5c00-7d73-8bba-19b0203b46e7",
+  "runner": "nec2c",
+  "schema_version": "1.0.1",
+  "solver": {
+    "adaptive_sweep": false,
+    "analysis_type": "driven_frequency",
+    "engine": "nec2c",
+    "f_points": 21,
+    "f_start_hz": 269813212.2,
+    "f_stop_hz": 329771703.8,
+    "hardware": {
+      "gpu_backend": "auto",
+      "ssh_profile_id": null,
+      "threads": 0
+    },
+    "mesh_settings": {
+      "min_segments_per_wire": 21,
+      "segments_per_wavelength": 42.0
+    },
+    "schema_version": "1.0.1"
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "benchmark_id": 3,
+  "boundaries": [
+    {
+      "applies_to": "All six outer faces of air_box (x = +/-0.095 m, y = +/-0.095 m, z = -0.04 m and +0.08 m)",
+      "kind": "pml",
+      "name": "radiation_pml",
+      "pml_layers": 8
+    }
+  ],
+  "case_id": "rf3d_patch_2g4",
+  "constants": {
+    "c0_m_s": 299792458.0,
+    "eta0_ohm": 376.73031341203
+  },
+  "convergence": {
+    "limits": [
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.0075,
+        "quantity_id": "f0_openems_hz",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.0075,
+        "quantity_id": "f0_emerge_hz",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.25,
+        "quantity_id": "peak_gain_openems_dbi",
+        "unit": "dB"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "max_change": 0.25,
+        "quantity_id": "peak_gain_emerge_dbi",
+        "unit": "dB"
+      }
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "deck_format": "emengine.benchmark_deck/1",
+  "deck_hash": "04d5f3cfba7df0c749726c72616e352ec368f1ac4e8cbbb22e5b47c400394906",
+  "domain_profile": "rf_3d",
+  "geometry": [
+    {
+      "kind": "primitive",
+      "material": "vacuum",
+      "name": "air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.02,
+        "size_x_m": 0.19,
+        "size_y_m": 0.19,
+        "size_z_m": 0.12
+      },
+      "primitive_type": "box",
+      "priority": 0
+    },
+    {
+      "kind": "primitive",
+      "material": "substrate_er2p2",
+      "name": "substrate",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.0007875,
+        "size_x_m": 0.1,
+        "size_y_m": 0.1,
+        "size_z_m": 0.001575
+      },
+      "primitive_type": "box",
+      "priority": 1
+    },
+    {
+      "kind": "primitive",
+      "material": "pec",
+      "name": "ground_plane",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.0,
+        "size_x_m": 0.1,
+        "size_y_m": 0.1,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": null,
+      "name": "patch_blank",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.001575,
+        "size_x_m": 0.04938,
+        "size_y_m": 0.04133,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": null,
+      "name": "inset_notch_left",
+      "params": {
+        "center_x_m": -0.00293,
+        "center_y_m": -0.01342,
+        "center_z_m": 0.001575,
+        "size_x_m": 0.001,
+        "size_y_m": 0.01449,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "primitive",
+      "material": null,
+      "name": "inset_notch_right",
+      "params": {
+        "center_x_m": 0.00293,
+        "center_y_m": -0.01342,
+        "center_z_m": 0.001575,
+        "size_x_m": 0.001,
+        "size_y_m": 0.01449,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "boolean",
+      "material": null,
+      "name": "patch_notched",
+      "operation": "cut",
+      "priority": 2,
+      "target": "patch_blank",
+      "tools": [
+        "inset_notch_left",
+        "inset_notch_right"
+      ]
+    },
+    {
+      "kind": "primitive",
+      "material": null,
+      "name": "inset_feed_line",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": -0.0280875,
+        "center_z_m": 0.001575,
+        "size_x_m": 0.00486,
+        "size_y_m": 0.043825,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2
+    },
+    {
+      "kind": "boolean",
+      "material": "pec",
+      "name": "patch_conductor",
+      "operation": "union",
+      "priority": 2,
+      "target": "patch_notched",
+      "tools": [
+        "inset_feed_line"
+      ]
+    }
+  ],
+  "known_risks": [
+    "The Balanis transmission-line model ignores the inset notches and fringing perturbation at the feed junction, and is itself only accurate to about 1-2 %.",
+    "Peak gain currently has no independent published measurement or commercial solver run matching this exact deck; openEMS-vs-EMerge parity is a cross-check only and remains a Gate 4 limitation until signed off in benchmark-reference-register.md."
+  ],
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 2.2,
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "substrate_er2p2",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0009
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    }
+  ],
+  "measured_quantities": [
+    {
+      "description": "openEMS resonant frequency at minimum |S11|",
+      "id": "f0_openems_hz",
+      "method": "Find discrete minimum of 20*log10(|S11(f)|) over 2.0-2.8 GHz (401 pts) and apply 3-point parabolic interpolation in dB.",
+      "result_query": "sparam",
+      "unit": "Hz"
+    },
+    {
+      "description": "EMerge resonant frequency at minimum |S11|",
+      "id": "f0_emerge_hz",
+      "method": "Find discrete minimum of 20*log10(|S11(f)|) over 2.0-2.8 GHz (401 pts) and apply 3-point parabolic interpolation in dB.",
+      "result_query": "sparam",
+      "unit": "Hz"
+    },
+    {
+      "description": "Cross-solver relative difference in resonant frequency",
+      "id": "f0_parity_rel_diff",
+      "method": "Compute |f0_openems_hz - f0_emerge_hz| / (0.5 * (f0_openems_hz + f0_emerge_hz)).",
+      "result_query": "sparam",
+      "unit": "relative"
+    },
+    {
+      "description": "openEMS peak realized/IEEE gain evaluated at f0_openems_hz",
+      "id": "peak_gain_openems_dbi",
+      "method": "Query radiation payload at f0_openems_hz and read peak_gain_dbi.",
+      "result_query": "radiation",
+      "unit": "dBi"
+    },
+    {
+      "description": "EMerge peak realized/IEEE gain evaluated at f0_emerge_hz",
+      "id": "peak_gain_emerge_dbi",
+      "method": "Query radiation payload at f0_emerge_hz and read peak_gain_dbi.",
+      "result_query": "radiation",
+      "unit": "dBi"
+    },
+    {
+      "description": "Cross-solver absolute difference in peak gain",
+      "id": "peak_gain_parity_diff_db",
+      "method": "Compute |peak_gain_openems_dbi - peak_gain_emerge_dbi|.",
+      "result_query": "radiation",
+      "unit": "dB"
+    }
+  ],
+  "parameters": {
+    "air_box_x_max_m": 0.095,
+    "air_box_x_min_m": -0.095,
+    "air_box_y_max_m": 0.095,
+    "air_box_y_min_m": -0.095,
+    "air_box_z_max_m": 0.08,
+    "air_box_z_min_m": -0.04,
+    "er_substrate": 2.2,
+    "f_points": 401,
+    "f_start_hz": 2000000000.0,
+    "f_stop_hz": 2800000000.0,
+    "feed_line_width_m": 0.00486,
+    "inset_notch_width_m": 0.001,
+    "inset_y0_m": 0.01449,
+    "nf2ff_x_max_m": 0.085,
+    "nf2ff_x_min_m": -0.085,
+    "nf2ff_y_max_m": 0.085,
+    "nf2ff_y_min_m": -0.085,
+    "nf2ff_z_max_m": 0.07,
+    "nf2ff_z_min_m": -0.03,
+    "patch_length_l_m": 0.04133,
+    "patch_width_w_m": 0.04938,
+    "pml_layers": 8,
+    "substrate_length_y_m": 0.1,
+    "substrate_thickness_h_m": 0.001575,
+    "substrate_width_x_m": 0.1,
+    "tan_d_substrate": 0.0009,
+    "z0_target_ohm": 50.0
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "id": "pass_f0_parity",
+      "normative_source": "Resonant f0 within ±1.5%; peak gain within ±0.5 dB",
+      "quantity_id": "f0_parity_rel_diff",
+      "reference_id": null,
+      "rule": "|f0_openems_hz - f0_emerge_hz| / (0.5 * (f0_openems_hz + f0_emerge_hz)) <= 0.015",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_gain_parity",
+      "normative_source": "Resonant f0 within ±1.5%; peak gain within ±0.5 dB",
+      "quantity_id": "peak_gain_parity_diff_db",
+      "reference_id": "ref_peak_gain",
+      "rule": "|peak_gain_openems_dbi - peak_gain_emerge_dbi| <= 0.5",
+      "tolerance": 0.5,
+      "tolerance_unit": "dB"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f0_openems_vs_ref",
+      "normative_source": "Resonant f0 within ±1.5%; peak gain within ±0.5 dB [analytical reference and tolerance applied per plan/design/benchmark-reference-register.md]",
+      "quantity_id": "f0_openems_hz",
+      "reference_id": "ref_f0",
+      "rule": "|f0_openems_hz - ref_f0| / ref_f0 <= 0.015",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative"
+    },
+    {
+      "blocking": true,
+      "id": "pass_f0_emerge_vs_ref",
+      "normative_source": "Resonant f0 within ±1.5%; peak gain within ±0.5 dB [analytical reference and tolerance applied per plan/design/benchmark-reference-register.md]",
+      "quantity_id": "f0_emerge_hz",
+      "reference_id": "ref_f0",
+      "rule": "|f0_emerge_hz - ref_f0| / ref_f0 <= 0.015",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative"
+    }
+  ],
+  "ports": [
+    {
+      "kind": "lumped_port",
+      "location": {
+        "bbox_si": {
+          "max_m": [
+            0.00243,
+            -0.05,
+            0.001575
+          ],
+          "min_m": [
+            -0.00243,
+            -0.05,
+            0.0
+          ]
+        },
+        "description": "50 ohm vertical lumped port at substrate edge y = -0.05 m bridging ground_plane (z = 0) and inset_feed_line (z = 0.001575 m)",
+        "direction_si": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mode_count": 1,
+      "name": "feed_port",
+      "phase_deg": 0.0,
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "post": {
+    "emc_limit_mask": null,
+    "measurement_distance_m": 3.0,
+    "nf2ff_3d_pattern": true,
+    "sar_averaging": null,
+    "smith_chart": true,
+    "touchstone_export": true
+  },
+  "probes": [
+    {
+      "bbox_si": {
+        "max_m": [
+          0.085,
+          0.085,
+          0.07
+        ],
+        "min_m": [
+          -0.085,
+          -0.085,
+          -0.03
+        ]
+      },
+      "kind": "nf2ff_box",
+      "name": "nf2ff_box"
+    }
+  ],
+  "references": [
+    {
+      "formula": "f0 = c0 / (2 * (L + 2 * dL) * sqrt(eps_reff)) with Hammerstad length extension dL",
+      "id": "ref_f0",
+      "inputs": {
+        "dl_m": 0.000830308472,
+        "eps_reff": 2.110246503025,
+        "er": 2.2,
+        "h_m": 0.001575,
+        "l_m": 0.04133,
+        "rin0_ohm": 244.736421431024,
+        "w50_exact_m": 0.004855393005,
+        "w_m": 0.04938,
+        "y0_exact_m": 0.014494915113
+      },
+      "kind": "analytical",
+      "note": "Computed directly for the deck dimensions and substrate er = 2.2; applies equally to both openEMS and EMerge.",
+      "quantity_id": "f0_openems_hz",
+      "source": "C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed., Wiley, 2016, ch. 14 (transmission-line model)",
+      "unit": "Hz",
+      "value": 2400216600.264658,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "openEMS vs EMerge cross-solver parity check",
+      "id": "ref_peak_gain",
+      "inputs": {},
+      "kind": "parity",
+      "note": "No independently confirmed published measurement or commercial run matches this deck; openEMS-vs-EMerge parity is the only anchor until the human signs the register; Gate 4 limitation.",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Cross-solver parity anchor (pending human sign-off in benchmark-reference-register.md)",
+      "unit": "dBi",
+      "value": null,
+      "verification_status": "PENDING_HUMAN_SIGNOFF"
+    },
+    {
+      "formula": "D2 = 10 * log10(((2*pi*W/lambda0)^2 / (120*pi^2*G1)) * 2 / (1 + G12/G1))",
+      "id": "ref_balanis_directivity_info",
+      "inputs": {
+        "f0_hz": 2400216600.264658,
+        "g12_s": 0.000470119315,
+        "g1_s": 0.001572894949
+      },
+      "kind": "analytical",
+      "note": "Information-only reference: directivity is not gain (excludes dielectric loss and finite-ground diffraction).",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Balanis ch. 14 two-slot array directivity model",
+      "unit": "dBi",
+      "value": 7.075989775148,
+      "verification_status": "computed"
+    }
+  ],
+  "runs": [
+    {
+      "adaptive_sweep": false,
+      "analysis_type": "time_domain_broadband",
+      "boundary_refs": [
+        "radiation_pml"
+      ],
+      "engine": "openems",
+      "f_points": 401,
+      "f_start_hz": 2000000000.0,
+      "f_stop_hz": 2800000000.0,
+      "geometry_refs": [
+        "air_box",
+        "substrate",
+        "ground_plane",
+        "patch_conductor"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "cells_per_wavelength": 20.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.004,
+            "min_cell_size_m": 0.0002,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "cells_per_wavelength": 30.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.00267,
+            "min_cell_size_m": 0.00013,
+            "thirds_rule": true
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "cells_per_wavelength": 45.0,
+            "end_criteria_db": -50.0,
+            "max_cell_size_m": 0.00178,
+            "min_cell_size_m": 9e-05,
+            "thirds_rule": true
+          }
+        }
+      ],
+      "port_refs": [
+        "feed_port"
+      ],
+      "probe_refs": [
+        "nf2ff_box"
+      ],
+      "purpose": "Broadband FDTD simulation of inset-fed 2.4 GHz patch antenna for S11 resonance and NF2FF peak gain.",
+      "run_id": "openems_patch_2g4",
+      "solver_version": "pending 1R-08"
+    },
+    {
+      "adaptive_sweep": true,
+      "analysis_type": "driven_frequency",
+      "boundary_refs": [
+        "radiation_pml"
+      ],
+      "engine": "emerge",
+      "f_points": 401,
+      "f_start_hz": 2000000000.0,
+      "f_stop_hz": 2800000000.0,
+      "geometry_refs": [
+        "air_box",
+        "substrate",
+        "ground_plane",
+        "patch_conductor"
+      ],
+      "mesh_levels": [
+        {
+          "level": "base",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 10.0
+          }
+        },
+        {
+          "level": "finer_1",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 15.0
+          }
+        },
+        {
+          "level": "finer_2",
+          "mesh_settings": {
+            "amr_max_passes": 0,
+            "element_order": 2,
+            "elements_per_wavelength": 22.5
+          }
+        }
+      ],
+      "port_refs": [
+        "feed_port"
+      ],
+      "probe_refs": [
+        "nf2ff_box"
+      ],
+      "purpose": "Frequency-domain FEM simulation of inset-fed 2.4 GHz patch antenna for S11 resonance and NF2FF peak gain.",
+      "run_id": "emerge_patch_2g4",
+      "solver_version": "pending 1R-08"
+    }
+  ],
+  "schema_version": "1.0.1",
+  "title": "2.4 GHz Inset-Fed Microstrip Patch Antenna",
+  "units": "SI"
+}

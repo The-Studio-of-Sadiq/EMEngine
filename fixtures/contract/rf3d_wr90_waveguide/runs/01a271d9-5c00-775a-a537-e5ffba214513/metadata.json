@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mesh_settings_hash": "7255d5d3857132c7509b31016384560401d0b91f2839703a87a185cf613a91e2",
+  "peak_rss_mb": 796.0,
+  "platform": "synthetic",
+  "run_id": "01a271d9-5c00-775a-a537-e5ffba214513",
+  "schema_version": "1.0.1",
+  "solver_engine": "emerge",
+  "solver_version": "synthetic-contract-1.0.1",
+  "status": "completed",
+  "timestamp": "2026-12-14T00:00:19Z",
+  "wall_time_s": 41.5
+}

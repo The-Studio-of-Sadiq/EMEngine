@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "mesh_settings_hash": "7ac652519d1fa3f22244fff9fb270b419a4d63bcd438a2de845a455996671f90",
+  "peak_rss_mb": 22.0,
+  "platform": "synthetic",
+  "run_id": "01a271d9-5c00-7d73-8bba-19b0203b46e7",
+  "schema_version": "1.0.1",
+  "solver_engine": "nec2c",
+  "solver_version": "synthetic-contract-1.0.1",
+  "status": "completed",
+  "timestamp": "2026-12-14T00:00:19Z",
+  "wall_time_s": 0.8
+}

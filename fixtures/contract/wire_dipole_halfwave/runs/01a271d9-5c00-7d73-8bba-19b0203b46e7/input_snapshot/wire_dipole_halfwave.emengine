@@ -1,0 +1,13 @@
+{
+  "active_solver": "nec2c",
+  "created_at": "2026-12-14T00:00:00Z",
+  "domain_profile": "rf_3d",
+  "name": "wire_dipole_halfwave",
+  "project_id": "01a271d9-5c00-7f83-8ea3-46f88b7daa67",
+  "schema_version": "1.0.1",
+  "units_display": {
+    "angle": "deg",
+    "frequency": "GHz",
+    "length": "mm"
+  }
+}

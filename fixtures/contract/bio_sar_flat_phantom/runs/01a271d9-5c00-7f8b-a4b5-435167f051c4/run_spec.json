@@ -1,0 +1,66 @@
+{
+  "engine": "openems",
+  "expected_artifacts": [
+    {
+      "kind": "field_slice",
+      "rel_path": "outputs/field_slice.f32",
+      "required": true
+    },
+    {
+      "kind": "field_slice",
+      "rel_path": "outputs/field_slice.json",
+      "required": true
+    },
+    {
+      "kind": "sar",
+      "rel_path": "outputs/sar.json",
+      "required": true
+    },
+    {
+      "kind": "sar",
+      "rel_path": "outputs/sar_volume.f32",
+      "required": true
+    },
+    {
+      "kind": "sparam",
+      "rel_path": "outputs/sparam.json",
+      "required": true
+    },
+    {
+      "kind": "touchstone",
+      "rel_path": "outputs/sparam.s1p",
+      "required": true
+    }
+  ],
+  "paths": {
+    "events_file": "progress.jsonl",
+    "input_snapshot_dir": "input_snapshot",
+    "metadata_file": "metadata.json",
+    "output_dir": "outputs",
+    "raw_log_file": "solver_raw.log"
+  },
+  "run_id": "01a271d9-5c00-7f8b-a4b5-435167f051c4",
+  "runner": "openems",
+  "schema_version": "1.0.1",
+  "solver": {
+    "adaptive_sweep": false,
+    "analysis_type": "time_domain_broadband",
+    "engine": "openems",
+    "f_points": 1,
+    "f_start_hz": 900000000.0,
+    "f_stop_hz": 900000000.0,
+    "hardware": {
+      "gpu_backend": "auto",
+      "ssh_profile_id": null,
+      "threads": 0
+    },
+    "mesh_settings": {
+      "cells_per_wavelength": 20.0,
+      "end_criteria_db": -50.0,
+      "max_cell_size_m": 0.002,
+      "min_cell_size_m": 0.0005,
+      "thirds_rule": true
+    },
+    "schema_version": "1.0.1"
+  }
+}

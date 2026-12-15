@@ -1,0 +1,242 @@
+{
+  "bbox_si": {
+    "max_m": [
+      0.035,
+      0.025,
+      0.021524
+    ],
+    "min_m": [
+      -0.035,
+      -0.025,
+      0.0
+    ]
+  },
+  "build_ms": 33.5,
+  "face_map": {
+    "0": {
+      "area_si": 0.0010762,
+      "centroid_si": [
+        -0.035,
+        0.0,
+        0.010762
+      ],
+      "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+      "normal_si": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-x"
+    },
+    "1": {
+      "area_si": 0.0010762,
+      "centroid_si": [
+        0.035,
+        0.0,
+        0.010762
+      ],
+      "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+x"
+    },
+    "10": {
+      "area_si": 0.0015,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node_id": "01a271d9-5c00-774a-9552-d7b507e324d9",
+      "normal_si": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-z"
+    },
+    "11": {
+      "area_si": 0.0015,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.001524
+      ],
+      "node_id": "01a271d9-5c00-774a-9552-d7b507e324d9",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+z"
+    },
+    "12": {
+      "area_si": 0.0015,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node_id": "01a271d9-5c00-7fc6-9721-4f082b616ee7",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "B.Cu:line_ground_plane"
+    },
+    "13": {
+      "area_si": 0.0001705,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.001524
+      ],
+      "node_id": "01a271d9-5c00-7fc6-9721-4f082b616ee7",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "F.Cu:line_strip"
+    },
+    "2": {
+      "area_si": 0.00150668,
+      "centroid_si": [
+        0.0,
+        -0.025,
+        0.010762
+      ],
+      "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+      "normal_si": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-y"
+    },
+    "3": {
+      "area_si": 0.00150668,
+      "centroid_si": [
+        0.0,
+        0.025,
+        0.010762
+      ],
+      "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+      "normal_si": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+y"
+    },
+    "4": {
+      "area_si": 0.0035,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+      "normal_si": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-z"
+    },
+    "5": {
+      "area_si": 0.0035,
+      "centroid_si": [
+        0.0,
+        0.0,
+        0.021524
+      ],
+      "node_id": "01a271d9-5c00-77ff-86f9-77c4c8772261",
+      "normal_si": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+z"
+    },
+    "6": {
+      "area_si": 4.572e-05,
+      "centroid_si": [
+        -0.025,
+        0.0,
+        0.000762
+      ],
+      "node_id": "01a271d9-5c00-774a-9552-d7b507e324d9",
+      "normal_si": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-x"
+    },
+    "7": {
+      "area_si": 4.572e-05,
+      "centroid_si": [
+        0.025,
+        0.0,
+        0.000762
+      ],
+      "node_id": "01a271d9-5c00-774a-9552-d7b507e324d9",
+      "normal_si": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+x"
+    },
+    "8": {
+      "area_si": 7.62e-05,
+      "centroid_si": [
+        0.0,
+        -0.015,
+        0.000762
+      ],
+      "node_id": "01a271d9-5c00-774a-9552-d7b507e324d9",
+      "normal_si": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "-y"
+    },
+    "9": {
+      "area_si": 7.62e-05,
+      "centroid_si": [
+        0.0,
+        0.015,
+        0.000762
+      ],
+      "node_id": "01a271d9-5c00-774a-9552-d7b507e324d9",
+      "normal_si": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "selector_kind": "semantic_tag",
+      "semantic_tag": "+y"
+    }
+  },
+  "mesh_binary_path": "expected/mesh.glb"
+}

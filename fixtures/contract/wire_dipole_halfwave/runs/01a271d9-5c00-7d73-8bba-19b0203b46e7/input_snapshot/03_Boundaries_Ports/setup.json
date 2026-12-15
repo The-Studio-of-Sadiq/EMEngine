@@ -1,0 +1,47 @@
+{
+  "boundaries": [],
+  "ports": [
+    {
+      "id": "01a271d9-5c00-7b85-8ed4-d475caefd357",
+      "incidence_direction_si": null,
+      "kind": "voltage_gap_wire",
+      "mode_count": 1,
+      "name": "feed_gap",
+      "phase_deg": 0.0,
+      "polarization_si": null,
+      "target": {
+        "area_si": 2.828427e-06,
+        "centroid_si": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_id": "01a271d9-5c00-7a15-9317-a2e7a91aa1f0",
+        "normal_si": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "selector_kind": "semantic_tag",
+        "semantic_tag": "side"
+      },
+      "voltage_v": 1.0,
+      "z0_target_ohm": 50.0
+    }
+  ],
+  "probes": [
+    {
+      "bbox_si": null,
+      "id": "01a271d9-5c00-7598-aace-5404800a3f79",
+      "kind": "e_field_point",
+      "name": "e_broadside_3m",
+      "position_si": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "sar_mass_g": null
+    }
+  ],
+  "schema_version": "1.0.1"
+}

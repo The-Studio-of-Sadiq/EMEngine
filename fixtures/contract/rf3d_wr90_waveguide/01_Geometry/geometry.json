@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {
+      "id": "01a271d9-5c00-799f-b104-6a382d1db86d",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-79ab-87c3-40a970cb6841",
+      "name": "wr90_vacuum_core",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": "wg_length / 2",
+        "size_x_m": "wg_width_a",
+        "size_y_m": "wg_height_b",
+        "size_z_m": "wg_length"
+      },
+      "primitive_type": "box",
+      "priority": 0,
+      "visible": true
+    }
+  ],
+  "schema_version": "1.0.1"
+}

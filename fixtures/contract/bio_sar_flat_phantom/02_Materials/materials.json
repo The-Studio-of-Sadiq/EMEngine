@@ -1,0 +1,72 @@
+{
+  "materials": [
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "id": "01a271d9-5c00-7bf5-bb63-30a74dbf256c",
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "vacuum",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 1.0,
+      "id": "01a271d9-5c00-7c0c-9362-56972148e60a",
+      "kind": "pec",
+      "mu_r": 1.0,
+      "name": "pec",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": null,
+      "dispersive_poles": [],
+      "eps_r": 3.7,
+      "id": "01a271d9-5c00-7c17-8aa1-3023a72dcf74",
+      "kind": "isotropic",
+      "mu_r": 1.0,
+      "name": "phantom_shell",
+      "sigma_s_m": 0.0,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": 1000.0,
+      "dispersive_poles": [
+        {
+          "alpha": 0.0,
+          "delta_eps": 37.576746043823,
+          "tau_s": 8e-12
+        }
+      ],
+      "eps_r": 4.0,
+      "id": "01a271d9-5c00-7ee0-b323-2e756b94c7af",
+      "kind": "dispersive_cole_cole",
+      "mu_r": 1.0,
+      "name": "head_liquid_900",
+      "sigma_s_m": 0.885059514205,
+      "tan_d": 0.0
+    },
+    {
+      "density_kg_m3": 1090.0,
+      "dispersive_poles": [
+        {
+          "alpha": 0.0,
+          "delta_eps": 51.0,
+          "tau_s": 7e-12
+        }
+      ],
+      "eps_r": 4.0,
+      "id": "01a271d9-5c00-71b6-aec2-e6534738ae73",
+      "kind": "dispersive_debye",
+      "mu_r": 1.0,
+      "name": "muscle_debye_900",
+      "sigma_s_m": 0.7,
+      "tan_d": 0.0
+    }
+  ],
+  "schema_version": "1.0.1"
+}

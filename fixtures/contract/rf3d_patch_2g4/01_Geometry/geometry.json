@@ -1,0 +1,151 @@
+{
+  "nodes": [
+    {
+      "id": "01a271d9-5c00-7537-8835-e20770ee3ca1",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7cd4-842b-a28b41db3387",
+      "name": "air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.02,
+        "size_x_m": 0.19,
+        "size_y_m": 0.19,
+        "size_z_m": 0.12
+      },
+      "primitive_type": "box",
+      "priority": 0,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7ca7-84ed-2aa7c14ac9a8",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-73b3-a79c-fd0a0d37753d",
+      "name": "substrate",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": "substrate_h / 2",
+        "size_x_m": "substrate_size",
+        "size_y_m": "substrate_size",
+        "size_z_m": "substrate_h"
+      },
+      "primitive_type": "box",
+      "priority": 1,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7024-81cf-7eb7211371af",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7a24-b387-2498796abe00",
+      "name": "ground_plane",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.0,
+        "size_x_m": 0.1,
+        "size_y_m": 0.1,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7cb3-adf6-389ac0bd679a",
+      "kind": "primitive",
+      "material_id": null,
+      "name": "patch_blank",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": "substrate_h",
+        "size_x_m": "patch_w",
+        "size_y_m": "patch_l",
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-78d4-8ada-806c1fa37953",
+      "kind": "primitive",
+      "material_id": null,
+      "name": "inset_notch_left",
+      "params": {
+        "center_x_m": -0.00293,
+        "center_y_m": -0.01342,
+        "center_z_m": 0.001575,
+        "size_x_m": 0.001,
+        "size_y_m": 0.01449,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-79c0-b269-38954f323b57",
+      "kind": "primitive",
+      "material_id": null,
+      "name": "inset_notch_right",
+      "params": {
+        "center_x_m": 0.00293,
+        "center_y_m": -0.01342,
+        "center_z_m": 0.001575,
+        "size_x_m": 0.001,
+        "size_y_m": 0.01449,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7e62-8970-b3e547adb127",
+      "kind": "boolean",
+      "material_id": null,
+      "name": "patch_notched",
+      "operation": "cut",
+      "priority": 2,
+      "target_id": "01a271d9-5c00-7cb3-adf6-389ac0bd679a",
+      "tool_ids": [
+        "01a271d9-5c00-78d4-8ada-806c1fa37953",
+        "01a271d9-5c00-79c0-b269-38954f323b57"
+      ],
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7659-936b-f587408387e5",
+      "kind": "primitive",
+      "material_id": null,
+      "name": "inset_feed_line",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": -0.0280875,
+        "center_z_m": 0.001575,
+        "size_x_m": 0.00486,
+        "size_y_m": 0.043825,
+        "size_z_m": 0.0
+      },
+      "primitive_type": "box",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7e2f-8ed1-c2a6bf23270c",
+      "kind": "boolean",
+      "material_id": "01a271d9-5c00-7a24-b387-2498796abe00",
+      "name": "patch_conductor",
+      "operation": "union",
+      "priority": 2,
+      "target_id": "01a271d9-5c00-7e62-8970-b3e547adb127",
+      "tool_ids": [
+        "01a271d9-5c00-7659-936b-f587408387e5"
+      ],
+      "visible": true
+    }
+  ],
+  "schema_version": "1.0.1"
+}

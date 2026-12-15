@@ -1,0 +1,195 @@
+{
+  "nodes": [
+    {
+      "id": "01a271d9-5c00-763b-aa5f-6ca1495e2263",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7cf2-b054-7fa82c4e751e",
+      "name": "air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.15,
+        "size_x_m": 0.603,
+        "size_y_m": 0.423,
+        "size_z_m": 0.603
+      },
+      "primitive_type": "box",
+      "priority": 0,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7bb4-95b7-337f3f2c1002",
+      "kind": "primitive",
+      "material_id": null,
+      "name": "enclosure_outer",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.15,
+        "size_x_m": 0.303,
+        "size_y_m": 0.123,
+        "size_z_m": 0.303
+      },
+      "primitive_type": "box",
+      "priority": 1,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7c2e-aa7d-581655c6ce4a",
+      "kind": "primitive",
+      "material_id": null,
+      "name": "cavity_inner",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": "cavity_d / 2",
+        "size_x_m": "cavity_a",
+        "size_y_m": "cavity_b",
+        "size_z_m": "cavity_d"
+      },
+      "primitive_type": "box",
+      "priority": 1,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-779d-814a-977c77336648",
+      "kind": "primitive",
+      "material_id": null,
+      "name": "front_slot",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.00075,
+        "size_x_m": "slot_l",
+        "size_y_m": "slot_w",
+        "size_z_m": "wall_t"
+      },
+      "primitive_type": "box",
+      "priority": 1,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7350-9df8-1deaea9fbc62",
+      "kind": "boolean",
+      "material_id": "01a271d9-5c00-77fe-8ddf-66526282e837",
+      "name": "slotted_enclosure",
+      "operation": "cut",
+      "priority": 1,
+      "target_id": "01a271d9-5c00-7bb4-95b7-337f3f2c1002",
+      "tool_ids": [
+        "01a271d9-5c00-7c2e-aa7d-581655c6ce4a",
+        "01a271d9-5c00-779d-814a-977c77336648"
+      ],
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7440-bdac-42d7e23ecfb2",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-77fe-8ddf-66526282e837",
+      "name": "emission_dipole_pos_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.0145,
+        "height_m": 0.029,
+        "radius_m": 0.001
+      },
+      "primitive_type": "cylinder",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-7341-a6c6-0586d0ab674c",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-77fe-8ddf-66526282e837",
+      "name": "emission_dipole_pos_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "target_id": "01a271d9-5c00-7440-bdac-42d7e23ecfb2",
+      "transform_type": "rotate",
+      "translation_m": null,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-7897-af2e-82355bb6e860",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-77fe-8ddf-66526282e837",
+      "name": "emission_dipole_pos",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target_id": "01a271d9-5c00-7341-a6c6-0586d0ab674c",
+      "transform_type": "translate",
+      "translation_m": [
+        0.0,
+        0.0155,
+        0.15
+      ],
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7a3c-8836-bcf2c617791c",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-77fe-8ddf-66526282e837",
+      "name": "emission_dipole_neg_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.0145,
+        "height_m": 0.029,
+        "radius_m": 0.001
+      },
+      "primitive_type": "cylinder",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-7a9a-914b-441552c123ed",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-77fe-8ddf-66526282e837",
+      "name": "emission_dipole_neg_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "target_id": "01a271d9-5c00-7a3c-8836-bcf2c617791c",
+      "transform_type": "rotate",
+      "translation_m": null,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-7231-a0ce-2254eaeb4549",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-77fe-8ddf-66526282e837",
+      "name": "emission_dipole_neg",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target_id": "01a271d9-5c00-7a9a-914b-441552c123ed",
+      "transform_type": "translate",
+      "translation_m": [
+        0.0,
+        -0.0155,
+        0.15
+      ],
+      "visible": true
+    }
+  ],
+  "schema_version": "1.0.1"
+}

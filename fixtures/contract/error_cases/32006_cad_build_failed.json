@@ -1,0 +1,27 @@
+{
+  "case_id": "emc_slotted_enclosure",
+  "error": {
+    "code": -32006,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32006,
+          "file_rel_path": "01_Geometry/geometry.json",
+          "json_pointer": "/nodes/4",
+          "message": "Boolean cut 'slotted_enclosure' produced an empty solid.",
+          "node_id": "01a271d9-5c00-7350-9df8-1deaea9fbc62",
+          "quick_fix": null,
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "Boolean cut 'slotted_enclosure' produced an empty solid."
+  },
+  "id": "errors-0006",
+  "kind": "request",
+  "method": "emengine/geometry/build",
+  "params": {
+    "changed_node_ids": null,
+    "project_dir": "/emengine-fixtures/emc_slotted_enclosure"
+  }
+}

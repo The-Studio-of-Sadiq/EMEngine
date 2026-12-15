@@ -1,0 +1,30 @@
+{
+  "case_id": "bio_sar_flat_phantom",
+  "error": {
+    "code": -32008,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32008,
+          "file_rel_path": "04_Mesh_Solver/solver.json",
+          "json_pointer": "/mesh_settings/max_cell_size_m",
+          "message": "Estimated memory 14200 MB exceeds the configured budget of 8192 MB; the run was not started.",
+          "node_id": null,
+          "quick_fix": {
+            "id": "coarsen_mesh",
+            "title": "Increase max_cell_size_m to 0.003 m"
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "Estimated memory 14200 MB exceeds the configured budget of 8192 MB; the run was not started."
+  },
+  "id": "errors-0008",
+  "kind": "request",
+  "method": "emengine/solve/start",
+  "params": {
+    "override_solver": null,
+    "project_dir": "/emengine-fixtures/bio_sar_flat_phantom"
+  }
+}

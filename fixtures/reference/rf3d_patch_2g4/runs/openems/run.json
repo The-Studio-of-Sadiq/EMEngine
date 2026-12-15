@@ -1,0 +1,1007 @@
+{
+  "case_id": "rf3d_patch_2g4",
+  "command_lines": [
+    "<repo>/runtimes/openems/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_openems.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_1 --workdir <external>/run --out <repo>/fixtures/reference/rf3d_patch_2g4/runs/openems/raw/finer_1/raw_result.json",
+    "<repo>/runtimes/openems/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_openems.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_2 --workdir <external>/setup --out <repo>/fixtures/reference/rf3d_patch_2g4/runs/openems/raw/finer_2/setup_result.json --setup-only",
+    "<repo>/runtimes/openems/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_openems.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_2 --workdir <external>/run --out <repo>/fixtures/reference/rf3d_patch_2g4/runs/openems/raw/finer_2/raw_result.json"
+  ],
+  "convergence": {
+    "checks": [
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": 0.000829982275,
+        "finer_1": 2387965611.667589,
+        "finer_2": 2389949227.1649146,
+        "max_change": 0.0075,
+        "passed": true,
+        "quantity_id": "f0_openems_hz",
+        "status": "evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.0075,
+        "passed": null,
+        "quantity_id": "f0_emerge_hz",
+        "status": "not_evaluated",
+        "unit": "relative"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": 0.004092856125,
+        "finer_1": 7.750696596409,
+        "finer_2": 7.754789452534,
+        "max_change": 0.25,
+        "passed": true,
+        "quantity_id": "peak_gain_openems_dbi",
+        "status": "evaluated",
+        "unit": "dB"
+      },
+      {
+        "basis": "explicit in execution-plan section 10",
+        "change": null,
+        "finer_1": null,
+        "finer_2": null,
+        "max_change": 0.25,
+        "passed": null,
+        "quantity_id": "peak_gain_emerge_dbi",
+        "status": "not_evaluated",
+        "unit": "dB"
+      }
+    ],
+    "levels": [
+      "finer_1",
+      "finer_2"
+    ],
+    "rule": "Two successively finer meshes (finer_1, finer_2): the measured quantity must change by no more than half of the benchmark tolerance."
+  },
+  "date": "2026-12-14",
+  "deck_file": "benchmarks/decks/03_patch.json",
+  "deck_hash": "04d5f3cfba7df0c749726c72616e352ec368f1ac4e8cbbb22e5b47c400394906",
+  "deck_run_id": "openems_patch_2g4",
+  "details": {
+    "fallbacks": [
+      {
+        "name": "gauss_excite_fc_hz",
+        "reason": "Gaussian pulse 20 dB half-bandwidth is not in the deck; (f_stop - f_start) / 2.",
+        "value": 400000000.0
+      },
+      {
+        "name": "nr_ts_limit",
+        "reason": "Timestep cap is not in the deck; large enough for the end criterion to stop the run.",
+        "value": 1000000
+      },
+      {
+        "name": "mesh_smooth_ratio",
+        "reason": "Mesh grading ratio is not in the deck; openEMS tutorial value.",
+        "value": 1.4
+      },
+      {
+        "name": "substrate_z_cells",
+        "reason": "Cells across the substrate are not in the deck; max(4, ceil(h / (2.5 * min_cell_size_m))).",
+        "value": 7
+      },
+      {
+        "name": "thirds_rule_edge_res_m",
+        "reason": "The deck sets thirds_rule but no edge cell size; max(min_cell, min(0.5 * max_cell, 3 * min_cell, 0.6 * smallest feature)).",
+        "value": 0.00027
+      },
+      {
+        "name": "port_priority",
+        "reason": "CSXCAD priority of the port primitives is not in the deck; above substrate and metal.",
+        "value": 5
+      },
+      {
+        "name": "port_placement",
+        "reason": "No mesh line is forced at the port's transverse coordinates (they are metal edges under the thirds rule); each zero-extent port coordinate is moved to the nearest mesh line.",
+        "value": {
+          "max_m": [
+            0.00243,
+            -0.04991,
+            0.001575
+          ],
+          "min_m": [
+            -0.00243,
+            -0.04991,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "pml_placement",
+        "reason": "The deck does not say whether the PML layers lie inside or outside air_box; they are appended outside, because the deck's NF2FF box is only 10 mm inside the air_box faces.",
+        "value": "outside air_box"
+      },
+      {
+        "name": "substrate_loss_model",
+        "reason": "FDTD has no constant-tan_d material; tan_d becomes a conductivity at the sweep centre.",
+        "value": {
+          "f_hz": 2400000000.0,
+          "kappa_s_m": 0.000264365653
+        }
+      },
+      {
+        "name": "nf2ff_angular_grid_deg",
+        "reason": "The far-field angular grid is not in the deck.",
+        "value": {
+          "phi_start_deg": 0.0,
+          "phi_step_deg": 5.0,
+          "phi_stop_deg": 360.0,
+          "theta_start_deg": 0.0,
+          "theta_step_deg": 2.0,
+          "theta_stop_deg": 180.0
+        }
+      },
+      {
+        "name": "nf2ff_phase_center_m",
+        "reason": "The NF2FF phase centre is not in the deck; origin.",
+        "value": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "gain_definition": "IEEE gain = directivity * Prad / P_accepted",
+    "geometry": {
+      "air_box_m": {
+        "max_m": [
+          0.095,
+          0.095,
+          0.08
+        ],
+        "min_m": [
+          -0.095,
+          -0.095,
+          -0.04
+        ]
+      },
+      "ground_plane_rects_m": [
+        [
+          -0.05,
+          -0.05,
+          0.05,
+          0.05
+        ]
+      ],
+      "ground_plane_z_m": 0.0,
+      "nf2ff_bbox_m": {
+        "max_m": [
+          0.085,
+          0.085,
+          0.07
+        ],
+        "min_m": [
+          -0.085,
+          -0.085,
+          -0.03
+        ]
+      },
+      "patch_rects_m": [
+        [
+          -0.00243,
+          -0.05,
+          0.00243,
+          -0.006175
+        ],
+        [
+          -0.02469,
+          -0.020665,
+          -0.00343,
+          -0.006175
+        ],
+        [
+          0.00343,
+          -0.020665,
+          0.02469,
+          -0.006175
+        ],
+        [
+          -0.02469,
+          -0.006175,
+          0.02469,
+          0.020665
+        ]
+      ],
+      "patch_z_m": 0.001575,
+      "substrate_box_m": {
+        "max_m": [
+          0.05,
+          0.05,
+          0.001575
+        ],
+        "min_m": [
+          -0.05,
+          -0.05,
+          0.0
+        ]
+      },
+      "substrate_eps_r": 2.2,
+      "substrate_kappa_s_m": 0.000264365653
+    },
+    "levels_completed": [
+      "finer_1",
+      "finer_2"
+    ],
+    "pattern_grid_deg": {
+      "format": "[first, last, count]",
+      "phi": [
+        0.0,
+        360.0,
+        73
+      ],
+      "source": "fallback constant in the solver script; not in the deck",
+      "theta": [
+        0.0,
+        180.0,
+        91
+      ]
+    },
+    "port": {
+      "kind": "lumped_port",
+      "name": "feed_port",
+      "voltage_v": 1.0,
+      "z0_ohm": 50.0
+    },
+    "sweep": {
+      "f_points": 401,
+      "f_start_hz": 2000000000.0,
+      "f_stop_hz": 2800000000.0
+    },
+    "time_limit": {
+      "kind": "guard against a run that has gone wrong; a time limit of the run, not a limit of the host",
+      "per_launch_time_limit_s": 21600.0,
+      "source": "--timeout-s"
+    }
+  },
+  "dropped_raw": [
+    "finer_1: et (239641 bytes) - openEMS work file, not kept",
+    "finer_1: ht (239681 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff.h5 (280434 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_E_0.h5 (39479852 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_E_1.h5 (39479852 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_E_2.h5 (41836612 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_E_3.h5 (41836612 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_E_4.h5 (77788788 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_E_5.h5 (77788788 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_H_0.h5 (39479852 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_H_1.h5 (39479852 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_H_2.h5 (41836612 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_H_3.h5 (41836612 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_H_4.h5 (77788788 bytes) - openEMS work file, not kept",
+    "finer_1: nf2ff_H_5.h5 (77788788 bytes) - openEMS work file, not kept",
+    "finer_1: port_it_1 (18882 bytes) - openEMS work file, not kept",
+    "finer_1: port_ut_1 (18842 bytes) - openEMS work file, not kept",
+    "finer_2: et (360574 bytes) - openEMS work file, not kept",
+    "finer_2: ht (360568 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff.h5 (280434 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_E_0.h5 (67729776 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_E_1.h5 (67729776 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_E_2.h5 (71825640 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_E_3.h5 (71825640 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_E_4.h5 (131502576 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_E_5.h5 (131502576 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_H_0.h5 (67729776 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_H_1.h5 (67729776 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_H_2.h5 (71825640 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_H_3.h5 (71825640 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_H_4.h5 (131502576 bytes) - openEMS work file, not kept",
+    "finer_2: nf2ff_H_5.h5 (131502576 bytes) - openEMS work file, not kept",
+    "finer_2: port_it_1 (18831 bytes) - openEMS work file, not kept",
+    "finer_2: port_ut_1 (18779 bytes) - openEMS work file, not kept"
+  ],
+  "generator": "tools/reference/generate.py",
+  "host": {
+    "logical_cpus": 8,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "ram_gb": 15.8
+  },
+  "measured_quantities": {
+    "f0_openems_hz": 2389949227.1649146,
+    "peak_gain_openems_dbi": 7.754789452534
+  },
+  "mesh_level": "finer_2",
+  "mesh_levels": {
+    "finer_1": {
+      "command_line": "<repo>/runtimes/openems/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_openems.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_1 --workdir <external>/run --out <repo>/fixtures/reference/rf3d_patch_2g4/runs/openems/raw/finer_1/raw_result.json",
+      "cross_checks": {
+        "dmax_vs_far_field_limit": 0.001,
+        "dmax_vs_far_field_rel_diff": 1.7599e-08,
+        "pattern_integral_over_prad": 0.99970216332
+      },
+      "exit_code": 0,
+      "far_field": {
+        "dmax_dbi": 8.027083535087,
+        "freq_hz": 2387965611.667589,
+        "p_accepted_text": "1.717276235e-25",
+        "p_incident_text": "1.717480644e-25",
+        "peak_direction_deg": {
+          "phi": 270.0,
+          "theta": 2.0
+        },
+        "peak_gain_dbi": 7.750696596409,
+        "peak_realized_gain_dbi": 7.750179682533,
+        "prad_text": "1.611392975e-25",
+        "radiation_efficiency": 0.938342325037,
+        "total_efficiency": 0.938230646597
+      },
+      "measured_quantities": {
+        "f0_openems_hz": 2387965611.667589,
+        "peak_gain_openems_dbi": 7.750696596409
+      },
+      "mesh": {
+        "cell_count": 1428162,
+        "delta_unit_m": 1.0,
+        "edge_res_m": 0.00039,
+        "grid_node_count": 1467840,
+        "lambda_min_medium_m": 0.072185726411,
+        "line_counts": [
+          139,
+          132,
+          80
+        ],
+        "max_cell_per_axis_m": [
+          0.002394773762,
+          0.002333146491,
+          0.002344708995
+        ],
+        "max_cell_size_m": 0.002394773762,
+        "max_cell_target_m": 0.00240619088,
+        "mesh_extent_with_pml_m": {
+          "max_m": [
+            0.113638757557,
+            0.113638757557,
+            0.098757671963
+          ],
+          "min_m": [
+            -0.113638757557,
+            -0.113638757557,
+            -0.058340581431
+          ]
+        },
+        "min_cell_per_axis_m": [
+          0.00039,
+          0.000359903062,
+          0.000315
+        ],
+        "min_cell_size_m": 0.000315,
+        "operator_cells_reported": 1467840,
+        "pml_cell_size_lo_hi_m": {
+          "x": [
+            0.002329844695,
+            0.002329844695
+          ],
+          "y": [
+            0.002329844695,
+            0.002329844695
+          ],
+          "z": [
+            0.002292572679,
+            0.002344708995
+          ]
+        },
+        "pml_inner_bounds_m": {
+          "max_m": [
+            0.095,
+            0.095,
+            0.08
+          ],
+          "min_m": [
+            -0.095,
+            -0.095,
+            -0.04
+          ]
+        },
+        "pml_layers": 8,
+        "pml_placement": "outside air_box: pml_layers cells appended beyond each air_box face",
+        "smooth_ratio": 1.4,
+        "substrate_z_cells": 5,
+        "thirds_rule": true,
+        "timestep_ps": 0.699041
+      },
+      "mesh_settings": {
+        "cells_per_wavelength": 30.0,
+        "end_criteria_db": -50.0,
+        "max_cell_size_m": 0.00267,
+        "min_cell_size_m": 0.00013,
+        "thirds_rule": true
+      },
+      "mesh_settings_hash": "80ff46f2b6661ba5f0530c740372f131335ea582eef113cf5e65c9fa571a31b9",
+      "nf2ff_box_snapped_to_mesh_m": {
+        "max_m": [
+          0.085680621222,
+          0.085680621222,
+          0.070621164018
+        ],
+        "min_m": [
+          -0.085680621222,
+          -0.085680621222,
+          -0.030829709284
+        ]
+      },
+      "peak_commit_mb": 477.87109375,
+      "peak_rss_mb": 275.47265625,
+      "port": {
+        "deck_bbox_m": {
+          "max_m": [
+            0.00243,
+            -0.05,
+            0.001575
+          ],
+          "min_m": [
+            -0.00243,
+            -0.05,
+            0.0
+          ]
+        },
+        "direction": "z",
+        "excite_v": 1.0,
+        "mesh_nodes_in_port_m": [
+          [
+            -0.0023,
+            -0.001772477064,
+            -0.001033944954,
+            0.0,
+            0.001033944954,
+            0.001772477064,
+            0.0023
+          ],
+          [
+            -0.04987
+          ],
+          [
+            0.0,
+            0.000315,
+            0.00063,
+            0.000945,
+            0.00126,
+            0.001575
+          ]
+        ],
+        "placed_at_m": {
+          "max_m": [
+            0.00243,
+            -0.04987,
+            0.001575
+          ],
+          "min_m": [
+            -0.00243,
+            -0.04987,
+            0.0
+          ]
+        },
+        "resistance_ohm": 50.0
+      },
+      "raw_files": [
+        "raw/finer_1/raw_result.json",
+        "raw/finer_1/solver.log"
+      ],
+      "resonance": {
+        "discrete_minimum_hz": 2388000000.0,
+        "discrete_minimum_index": 194,
+        "f0_hz": 2387965611.667589,
+        "f0_solver_script_hz": 2387965611.667589,
+        "s11_db_at_discrete_minimum": -39.146403625186,
+        "s11_db_at_f0": -39.243919656464,
+        "zin_im_ohm_at_discrete_minimum": -0.146249146446,
+        "zin_re_ohm_at_discrete_minimum": 48.918509350856
+      },
+      "simulation": {
+        "boundary": [
+          "PML_8",
+          "PML_8",
+          "PML_8",
+          "PML_8",
+          "PML_8",
+          "PML_8"
+        ],
+        "end_criteria_db": -50.0,
+        "end_criteria_linear": 1e-05,
+        "end_criteria_reached": true,
+        "engine_threads": 7,
+        "excitation_length_ts": 10246,
+        "gauss_f0_hz": 2400000000.0,
+        "gauss_fc_hz": 400000000.0,
+        "last_progress_energy_decay_db": -50.13,
+        "last_progress_timestep": 31500,
+        "lumped_rlc_active_cells": 0,
+        "nr_ts_limit": 1000000,
+        "pec_edges": 13429,
+        "progress_speed_mc_s_max": 69.3,
+        "progress_speed_mc_s_min": 6.3,
+        "simulated_time_ns": 22.0197915,
+        "solver_reported_run_time_s": 1031.75,
+        "solver_reported_speed_mc_s": 44.81,
+        "timestep_method": "Rennings_2",
+        "timesteps_run": 31500,
+        "voltage_excitations": 35
+      },
+      "solver_wall_times_s": {
+        "fdtd_run": 1037.90688059997,
+        "postprocess_nf2ff": 10.25484020001,
+        "postprocess_port": 0.041797699989,
+        "setup_and_mesh": 0.039211099967,
+        "total": 1048.257742199989
+      },
+      "wall_time_s": 1048.711625299999
+    },
+    "finer_2": {
+      "command_line": "<repo>/runtimes/openems/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_openems.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_2 --workdir <external>/run --out <repo>/fixtures/reference/rf3d_patch_2g4/runs/openems/raw/finer_2/raw_result.json",
+      "cross_checks": {
+        "dmax_vs_far_field_limit": 0.001,
+        "dmax_vs_far_field_rel_diff": 4.0839e-08,
+        "pattern_integral_over_prad": 0.999693065503
+      },
+      "estimate": {
+        "basis_cell_timesteps_per_s": 43344064.714162834,
+        "basis_level": "finer_1",
+        "basis_simulated_time_ns": 22.0197915,
+        "estimated_fdtd_wall_time_s": 3388.098176404183,
+        "estimated_timesteps": 47396,
+        "method": "ceil(basis simulated time / timestep) * cells / (basis cells * basis timesteps / basis FDTD wall time)",
+        "time_limit_s": 21600.0
+      },
+      "exit_code": 0,
+      "far_field": {
+        "dmax_dbi": 8.026959987834,
+        "freq_hz": 2389949227.164913,
+        "p_accepted_text": "1.821212202e-25",
+        "p_incident_text": "1.821332137e-25",
+        "peak_direction_deg": {
+          "phi": 270.0,
+          "theta": 2.0
+        },
+        "peak_gain_dbi": 7.754789452534,
+        "peak_realized_gain_dbi": 7.754503459331,
+        "prad_text": "1.710580425e-25",
+        "radiation_efficiency": 0.939253769025,
+        "total_efficiency": 0.939191918976
+      },
+      "measured_quantities": {
+        "f0_openems_hz": 2389949227.1649146,
+        "peak_gain_openems_dbi": 7.754789452534
+      },
+      "mesh": {
+        "cell_count": 3098446,
+        "delta_unit_m": 1.0,
+        "edge_res_m": 0.00027,
+        "grid_node_count": 3164720,
+        "lambda_min_medium_m": 0.072185726411,
+        "line_counts": [
+          179,
+          170,
+          104
+        ],
+        "max_cell_per_axis_m": [
+          0.001587289503,
+          0.001587289503,
+          0.001597919146
+        ],
+        "max_cell_size_m": 0.001597919146,
+        "max_cell_target_m": 0.001604127254,
+        "mesh_extent_with_pml_m": {
+          "max_m": [
+            0.107698316027,
+            0.107698316027,
+            0.092783353168
+          ],
+          "min_m": [
+            -0.107698316027,
+            -0.107698316027,
+            -0.052759448184
+          ]
+        },
+        "min_cell_per_axis_m": [
+          0.00027,
+          0.00027,
+          0.000225
+        ],
+        "min_cell_size_m": 0.000225,
+        "operator_cells_reported": 3164720,
+        "pml_cell_size_lo_hi_m": {
+          "x": [
+            0.001587289503,
+            0.001587289503
+          ],
+          "y": [
+            0.001587289503,
+            0.001587289503
+          ],
+          "z": [
+            0.001594931023,
+            0.001597919146
+          ]
+        },
+        "pml_inner_bounds_m": {
+          "max_m": [
+            0.095,
+            0.095,
+            0.08
+          ],
+          "min_m": [
+            -0.095,
+            -0.095,
+            -0.04
+          ]
+        },
+        "pml_layers": 8,
+        "pml_placement": "outside air_box: pml_layers cells appended beyond each air_box face",
+        "smooth_ratio": 1.4,
+        "substrate_z_cells": 7,
+        "thirds_rule": true,
+        "timestep_ps": 0.464594
+      },
+      "mesh_settings": {
+        "cells_per_wavelength": 45.0,
+        "end_criteria_db": -50.0,
+        "max_cell_size_m": 0.00178,
+        "min_cell_size_m": 9e-05,
+        "thirds_rule": true
+      },
+      "mesh_settings_hash": "6f035c6f4d4c01007343d67aee639fc8ab35ba93e20493409f320fc35ce8282f",
+      "nf2ff_box_snapped_to_mesh_m": {
+        "max_m": [
+          0.08547626298,
+          0.08547626298,
+          0.070412485124
+        ],
+        "min_m": [
+          -0.08547626298,
+          -0.08547626298,
+          -0.030430413862
+        ]
+      },
+      "peak_commit_mb": 709.5,
+      "peak_rss_mb": 506.78515625,
+      "port": {
+        "deck_bbox_m": {
+          "max_m": [
+            0.00243,
+            -0.05,
+            0.001575
+          ],
+          "min_m": [
+            -0.00243,
+            -0.05,
+            0.0
+          ]
+        },
+        "direction": "z",
+        "excite_v": 1.0,
+        "mesh_nodes_in_port_m": [
+          [
+            -0.00234,
+            -0.002010608108,
+            -0.001549459459,
+            -0.000903851351,
+            0.0,
+            0.000903851351,
+            0.001549459459,
+            0.002010608108,
+            0.00234
+          ],
+          [
+            -0.04991
+          ],
+          [
+            0.0,
+            0.000225,
+            0.00045,
+            0.000675,
+            0.0009,
+            0.001125,
+            0.00135,
+            0.001575
+          ]
+        ],
+        "placed_at_m": {
+          "max_m": [
+            0.00243,
+            -0.04991,
+            0.001575
+          ],
+          "min_m": [
+            -0.00243,
+            -0.04991,
+            0.0
+          ]
+        },
+        "resistance_ohm": 50.0
+      },
+      "raw_files": [
+        "raw/finer_2/raw_result.json",
+        "raw/finer_2/setup.log",
+        "raw/finer_2/setup_result.json",
+        "raw/finer_2/solver.log"
+      ],
+      "resonance": {
+        "discrete_minimum_hz": 2390000000.0,
+        "discrete_minimum_index": 195,
+        "f0_hz": 2389949227.1649146,
+        "f0_solver_script_hz": 2389949227.164913,
+        "s11_db_at_discrete_minimum": -41.386596585111,
+        "s11_db_at_f0": -41.814428991636,
+        "zin_im_ohm_at_discrete_minimum": -0.301252821637,
+        "zin_re_ohm_at_discrete_minimum": 49.209753916732
+      },
+      "setup_command_line": "<repo>/runtimes/openems/venv/Scripts/python.exe <repo>/tools/reference/solver_scripts/rf3d_patch_2g4_openems.py --deck <repo>/benchmarks/decks/03_patch.json --mesh-level finer_2 --workdir <external>/setup --out <repo>/fixtures/reference/rf3d_patch_2g4/runs/openems/raw/finer_2/setup_result.json --setup-only",
+      "setup_peak_rss_mb": 506.84765625,
+      "setup_wall_time_s": 9.400185899984,
+      "simulation": {
+        "boundary": [
+          "PML_8",
+          "PML_8",
+          "PML_8",
+          "PML_8",
+          "PML_8",
+          "PML_8"
+        ],
+        "end_criteria_db": -50.0,
+        "end_criteria_linear": 1e-05,
+        "end_criteria_reached": true,
+        "engine_threads": 7,
+        "excitation_length_ts": 15416,
+        "gauss_f0_hz": 2400000000.0,
+        "gauss_fc_hz": 400000000.0,
+        "last_progress_energy_decay_db": -51.14,
+        "last_progress_timestep": 47808,
+        "lumped_rlc_active_cells": 0,
+        "nr_ts_limit": 1000000,
+        "pec_edges": 22059,
+        "progress_speed_mc_s_max": 69.9,
+        "progress_speed_mc_s_min": 32.6,
+        "simulated_time_ns": 22.211309952,
+        "solver_reported_run_time_s": 2287.67,
+        "solver_reported_speed_mc_s": 66.14,
+        "timestep_method": "Rennings_2",
+        "timesteps_run": 47808,
+        "voltage_excitations": 63
+      },
+      "solver_wall_times_s": {
+        "fdtd_run": 2297.847884399991,
+        "postprocess_nf2ff": 14.710193599982,
+        "postprocess_port": 0.038058299979,
+        "setup_and_mesh": 0.03923330002,
+        "total": 2312.645674299973
+      },
+      "wall_time_s": 2313.102031599963
+    }
+  },
+  "mesh_levels_not_completed": {},
+  "mesh_settings": {
+    "cells_per_wavelength": 45.0,
+    "end_criteria_db": -50.0,
+    "max_cell_size_m": 0.00178,
+    "min_cell_size_m": 9e-05,
+    "thirds_rule": true
+  },
+  "notes": [
+    "S11 is uf_ref / uf_inc of the openEMS lumped port (DFT of the port voltage and current time series at the deck sweep points), referenced to the deck port z0_target_ohm = 50.0 ohm.",
+    "f0_openems_hz is computed from the stored sparam.json by the deck method (discrete |S11| dB minimum plus 3-point parabolic interpolation in dB). The far field is transformed at the f0 the solver script found with the same method before the 12-decimal rounding of the payload.",
+    "gain_dbi is IEEE gain, directivity * Prad / P_accepted (no mismatch loss), from the openEMS NF2FF transform at f0; efficiency is Prad / P_accepted. The deck calls the quantity 'realized/IEEE gain'; the realized gain (relative to incident power) is in mesh_levels.<level>.far_field.",
+    "PML: the deck's 8 layers are appended outside air_box (the air_box faces are the air/PML interface), because openEMS turns the outermost mesh cells into PML and the deck's NF2FF box is only 10 mm inside the air_box faces. The deck does not say on which side of the faces the PML lies.",
+    "Port: the deck's lumped port is a vertical sheet at y = -0.05 m (the substrate edge). It is placed on the nearest mesh plane (mesh_levels.<level>.port.placed_at_m), because no mesh line is forced on a metal edge under the thirds rule and openEMS needs a zero-thickness port on a mesh plane.",
+    "Substrate loss: tan_d is modelled as the conductivity kappa = 2*pi*f*eps0*eps_r*tan_d at the sweep centre frequency (2.643657e-04 S/m).",
+    "Directivity uses the radiated power openEMS integrates on the NF2FF box (near field). The integral of the far-field pattern over the sphere divided by that power is recorded per level (cross_checks.pattern_integral_over_prad); its distance from 1 measures the consistency of the near-to-far-field transform on that mesh.",
+    "Repeatability: openEMS tests the end criterion only at its progress checkpoints, whose spacing depends on the measured speed, so the number of timesteps differs from run to run; repeated runs of one mesh level differ in the last digits (observed on the recording host: up to about 400 Hz in f0 and 0.012 dB in peak gain).",
+    "Values the deck does not define are fallback constants of the solver script, listed in details.fallbacks: Gaussian pulse bandwidth, timestep cap, mesh grading ratio, cells across the substrate, thirds-rule edge cell size, port priority, far-field angular grid, NF2FF phase centre."
+  ],
+  "outputs": {
+    "mesh": "mesh.glb",
+    "radiation": "outputs/radiation.json",
+    "sparam": "outputs/sparam.json",
+    "touchstone": "outputs/sparam.s1p"
+  },
+  "pass_criteria": [
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_parity",
+      "measured": null,
+      "missing": [
+        "f0_emerge_hz"
+      ],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "f0_parity_rel_diff",
+      "quantity_mesh_levels": {
+        "f0_openems_hz": "finer_2"
+      },
+      "reference_id": null,
+      "reference_value": null,
+      "rule": "|f0_openems_hz - f0_emerge_hz| / (0.5 * (f0_openems_hz + f0_emerge_hz)) <= 0.015",
+      "rule_holds_at_evaluated_levels": null,
+      "status": "not_evaluated",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": null
+    },
+    {
+      "blocking": true,
+      "bound": 0.5,
+      "id": "pass_gain_parity",
+      "measured": null,
+      "missing": [
+        "peak_gain_emerge_dbi"
+      ],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "peak_gain_parity_diff_db",
+      "quantity_mesh_levels": {
+        "peak_gain_openems_dbi": "finer_2"
+      },
+      "reference_id": "ref_peak_gain",
+      "reference_value": null,
+      "rule": "|peak_gain_openems_dbi - peak_gain_emerge_dbi| <= 0.5",
+      "rule_holds_at_evaluated_levels": null,
+      "status": "not_evaluated",
+      "tolerance": 0.5,
+      "tolerance_unit": "dB",
+      "value": null
+    },
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_openems_vs_ref",
+      "measured": 2389949227.1649146,
+      "missing": [],
+      "operator": "<=",
+      "passed": true,
+      "quantity_id": "f0_openems_hz",
+      "quantity_mesh_levels": {
+        "f0_openems_hz": "finer_2"
+      },
+      "reference_id": "ref_f0",
+      "reference_value": 2400216600.264658,
+      "rule": "|f0_openems_hz - ref_f0| / ref_f0 <= 0.015",
+      "rule_holds_at_evaluated_levels": true,
+      "status": "evaluated",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": 0.004277686063
+    },
+    {
+      "blocking": true,
+      "bound": 0.015,
+      "id": "pass_f0_emerge_vs_ref",
+      "measured": null,
+      "missing": [
+        "f0_emerge_hz"
+      ],
+      "operator": "<=",
+      "passed": null,
+      "quantity_id": "f0_emerge_hz",
+      "quantity_mesh_levels": {},
+      "reference_id": "ref_f0",
+      "reference_value": 2400216600.264658,
+      "rule": "|f0_emerge_hz - ref_f0| / ref_f0 <= 0.015",
+      "rule_holds_at_evaluated_levels": null,
+      "status": "not_evaluated",
+      "tolerance": 0.015,
+      "tolerance_unit": "relative",
+      "value": null
+    }
+  ],
+  "peak_rss_completed_levels_mb": 506.78515625,
+  "peak_rss_mb": 506.84765625,
+  "platform": "Windows-11-10.0.26300-SP0 (AMD64)",
+  "provenance": "reference",
+  "record_format": "emengine.reference_run/1",
+  "references": [
+    {
+      "formula": "f0 = c0 / (2 * (L + 2 * dL) * sqrt(eps_reff)) with Hammerstad length extension dL",
+      "id": "ref_f0",
+      "inputs": {
+        "dl_m": 0.000830308472,
+        "eps_reff": 2.110246503025,
+        "er": 2.2,
+        "h_m": 0.001575,
+        "l_m": 0.04133,
+        "rin0_ohm": 244.736421431024,
+        "w50_exact_m": 0.004855393005,
+        "w_m": 0.04938,
+        "y0_exact_m": 0.014494915113
+      },
+      "kind": "analytical",
+      "note": "Computed directly for the deck dimensions and substrate er = 2.2; applies equally to both openEMS and EMerge.",
+      "quantity_id": "f0_openems_hz",
+      "source": "C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed., Wiley, 2016, ch. 14 (transmission-line model)",
+      "unit": "Hz",
+      "value": 2400216600.264658,
+      "verification_status": "computed"
+    },
+    {
+      "formula": "openEMS vs EMerge cross-solver parity check",
+      "id": "ref_peak_gain",
+      "inputs": {},
+      "kind": "parity",
+      "note": "No independently confirmed published measurement or commercial run matches this deck; openEMS-vs-EMerge parity is the only anchor until the human signs the register; Gate 4 limitation.",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Cross-solver parity anchor (pending human sign-off in benchmark-reference-register.md)",
+      "unit": "dBi",
+      "value": null,
+      "verification_status": "PENDING_HUMAN_SIGNOFF"
+    },
+    {
+      "formula": "D2 = 10 * log10(((2*pi*W/lambda0)^2 / (120*pi^2*G1)) * 2 / (1 + G12/G1))",
+      "id": "ref_balanis_directivity_info",
+      "inputs": {
+        "f0_hz": 2400216600.264658,
+        "g12_s": 0.000470119315,
+        "g1_s": 0.001572894949
+      },
+      "kind": "analytical",
+      "note": "Information-only reference: directivity is not gain (excludes dielectric loss and finite-ground diffraction).",
+      "quantity_id": "peak_gain_openems_dbi",
+      "source": "Balanis ch. 14 two-slot array directivity model",
+      "unit": "dBi",
+      "value": 7.075989775148,
+      "verification_status": "computed"
+    }
+  ],
+  "reported_level_is_deck_reported_level": true,
+  "runtime": {
+    "banner": "----------------------------------------------------------------------\n | openEMS 64bit -- version v0.37.0\n | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license\n ----------------------------------------------------------------------\n\tUsed external libraries:\n\t\tCSXCAD -- Version: v0.7.0\n\t\thdf5   -- Version: 2.2.0\n\t\t          compiled against: HDF5 library version: 2.2.0\n\t\ttinyxml -- compiled against: 2.6.2\n\t\tfparser\n\t\tboost  -- compiled against: 1_91\n\t\tvtk -- Version: 9.3.20231030\n\t\t       compiled against: 9.3.20231030",
+    "binary_dir": "<repo>/runtimes/openems/openEMS",
+    "binary_sha256": {
+      "CSXCAD.dll": "1fe4f22605ea634095542625a378905765ae4c0b74b81acadf9cc9bc3e1bf591",
+      "nf2ff.dll": "5960adced1286c312fc9e4304d1b1d3c0ca74c9abe6a0beae2ea16baaeaca015",
+      "openEMS.dll": "ccb8cb6c649cffb403f6f9cfdc9b0817a9c7cea9576daff9d64c8b0fddc99bd2"
+    },
+    "binary_sha256_matches_pinned": true,
+    "binary_sha256_pinned": {
+      "CSXCAD.dll": "1fe4f22605ea634095542625a378905765ae4c0b74b81acadf9cc9bc3e1bf591",
+      "nf2ff.dll": "5960adced1286c312fc9e4304d1b1d3c0ca74c9abe6a0beae2ea16baaeaca015",
+      "openEMS.dll": "ccb8cb6c649cffb403f6f9cfdc9b0817a9c7cea9576daff9d64c8b0fddc99bd2"
+    },
+    "interpreter": "<repo>/runtimes/openems/venv/Scripts/python.exe",
+    "interpreter_sha256": "9b7bffc26240463c965a2a2a5fada1d8e741c21c25cd2e977728c339b82d9977",
+    "python_package_versions": {
+      "CSXCAD": "0.7.0",
+      "numpy": "2.5.5",
+      "openEMS": "0.37.0",
+      "python": "3.14.7"
+    },
+    "release_zip_check": {
+      "file": "<repo>/runtimes/_downloads/openEMS_x64_v0.37.0_msvc.zip",
+      "present": true,
+      "sha256": "e4f14fd6e9be7d0c1fd9c244768c21c1c2b62b8aa81f08253ebf6e06040cda5a",
+      "sha256_pinned": "e4f14fd6e9be7d0c1fd9c244768c21c1c2b62b8aa81f08253ebf6e06040cda5a",
+      "verified_at_run_time": true
+    },
+    "release_zip_sha256_declared": "e4f14fd6e9be7d0c1fd9c244768c21c1c2b62b8aa81f08253ebf6e06040cda5a",
+    "release_zip_sha256_verified_at_run_time": true,
+    "solver_script": "<repo>/tools/reference/solver_scripts/rf3d_patch_2g4_openems.py",
+    "solver_script_sha256": "7985b054ec9c6d807e2f0ea4e366237e5a6da8ba155035da58f856783aca3238"
+  },
+  "schema_version": "1.0.1",
+  "solver": "openems",
+  "solver_version": "openEMS v0.37.0 (CSXCAD v0.7.0)",
+  "solver_version_source": "version banner printed by openEMS (WelcomeScreen) on stdout during the FDTD run",
+  "started": "2026-12-14T10:25:18Z",
+  "status": "completed",
+  "timestamp": "2026-12-14T11:21:30Z",
+  "verdict": {
+    "blocking_criteria_passed": null,
+    "convergence_failed": [],
+    "convergence_not_evaluated": [
+      "f0_emerge_hz",
+      "peak_gain_emerge_dbi"
+    ],
+    "convergence_passed": null,
+    "criteria_evaluated_below_reported_level": [],
+    "criteria_failed": [],
+    "criteria_not_evaluated": [
+      "pass_f0_emerge_vs_ref",
+      "pass_f0_parity",
+      "pass_gain_parity"
+    ]
+  },
+  "wall_time_completed_levels_s": 3361.813656899962,
+  "wall_time_s": 3371.213842799945
+}

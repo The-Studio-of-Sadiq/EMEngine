@@ -1,0 +1,30 @@
+{
+  "case_id": "rf3d_wr90_waveguide",
+  "error": {
+    "code": -32002,
+    "data": {
+      "diagnostics": [
+        {
+          "code": -32002,
+          "file_rel_path": "01_Geometry/parameters.json",
+          "json_pointer": "/parameters/0/expression",
+          "message": "Parameter 'wg_width_a' has an invalid expression: unexpected end of input after '22.86mm +'.",
+          "node_id": null,
+          "quick_fix": {
+            "id": "revert_expression",
+            "title": "Restore the last valid expression"
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    "message": "Parameter 'wg_width_a' has an invalid expression: unexpected end of input after '22.86mm +'."
+  },
+  "id": "errors-0002",
+  "kind": "request",
+  "method": "emengine/geometry/build",
+  "params": {
+    "changed_node_ids": null,
+    "project_dir": "/emengine-fixtures/rf3d_wr90_waveguide"
+  }
+}

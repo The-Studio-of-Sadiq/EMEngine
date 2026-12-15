@@ -1,0 +1,164 @@
+{
+  "nodes": [
+    {
+      "id": "01a271d9-5c00-76d8-811c-91ef76868e96",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7bf5-bb63-30a74dbf256c",
+      "name": "air_box",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": 0.0666,
+        "size_x_m": 0.34,
+        "size_y_m": 0.26,
+        "size_z_m": 0.2668
+      },
+      "primitive_type": "box",
+      "priority": 0,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7921-ba8f-d4bc49c633b4",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7c17-8aa1-3023a72dcf74",
+      "name": "phantom_shell",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.001,
+        "size_x_m": 0.24,
+        "size_y_m": 0.16,
+        "size_z_m": 0.002
+      },
+      "primitive_type": "box",
+      "priority": 1,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7960-8bab-bc229a293844",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7ee0-b323-2e756b94c7af",
+      "name": "head_liquid",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": "liquid_depth / 2",
+        "size_x_m": "liquid_x",
+        "size_y_m": "liquid_y",
+        "size_z_m": "liquid_depth"
+      },
+      "primitive_type": "box",
+      "priority": 1,
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-7962-be77-d5c358a9da96",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7c0c-9362-56972148e60a",
+      "name": "dipole_arm_pos_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.037,
+        "height_m": "dipole_arm_length",
+        "radius_m": "dipole_radius"
+      },
+      "primitive_type": "cylinder",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-754b-bdff-ed548b965fcf",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-7c0c-9362-56972148e60a",
+      "name": "dipole_arm_pos_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "target_id": "01a271d9-5c00-7962-be77-d5c358a9da96",
+      "transform_type": "rotate",
+      "translation_m": null,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-7098-9db9-7d0e0cfc68b0",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-7c0c-9362-56972148e60a",
+      "name": "dipole_arm_pos",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target_id": "01a271d9-5c00-754b-bdff-ed548b965fcf",
+      "transform_type": "translate",
+      "translation_m": [
+        0.0375,
+        0.0,
+        -0.015
+      ],
+      "visible": true
+    },
+    {
+      "id": "01a271d9-5c00-78b8-9a27-efb34c2c1101",
+      "kind": "primitive",
+      "material_id": "01a271d9-5c00-7c0c-9362-56972148e60a",
+      "name": "dipole_arm_neg_raw",
+      "params": {
+        "center_x_m": 0.0,
+        "center_y_m": 0.0,
+        "center_z_m": -0.037,
+        "height_m": 0.074,
+        "radius_m": 0.0018
+      },
+      "primitive_type": "cylinder",
+      "priority": 2,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-71d9-afba-7dd3cff85824",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-7c0c-9362-56972148e60a",
+      "name": "dipole_arm_neg_rot",
+      "priority": 2,
+      "rotation_angle_deg": 90.0,
+      "rotation_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "target_id": "01a271d9-5c00-78b8-9a27-efb34c2c1101",
+      "transform_type": "rotate",
+      "translation_m": null,
+      "visible": true
+    },
+    {
+      "array_count": null,
+      "array_spacing_m": null,
+      "id": "01a271d9-5c00-73ea-9ff3-9ea2bf452102",
+      "kind": "transform",
+      "material_id": "01a271d9-5c00-7c0c-9362-56972148e60a",
+      "name": "dipole_arm_neg",
+      "priority": 2,
+      "rotation_angle_deg": null,
+      "rotation_axis": null,
+      "target_id": "01a271d9-5c00-71d9-afba-7dd3cff85824",
+      "transform_type": "translate",
+      "translation_m": [
+        -0.0375,
+        0.0,
+        -0.015
+      ],
+      "visible": true
+    }
+  ],
+  "schema_version": "1.0.1"
+}

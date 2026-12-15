@@ -1,0 +1,6 @@
+(kicad_pcb (version 20240108) (generator "emengine_contract_fixture")
+  (general (thickness 1.524))
+  (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+  (gr_rect (start -25.000000 -15.000000) (end 25.000000 15.000000) (layer "B.Cu") (fill solid) (uuid "01a271d9-5c00-7e9b-acca-a9113aba0e9d"))
+  (gr_rect (start -25.000000 -1.705000) (end 25.000000 1.705000) (layer "F.Cu") (fill solid) (uuid "01a271d9-5c00-7110-a3d8-c534335456a7"))
+)
